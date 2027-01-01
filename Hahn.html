@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Hahn</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f2eb;color:#3b362f;font:16px/1.45 Manrope,system-ui,sans-serif}
+header{padding:14px 16px 4px;text-align:center}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
+h1{font-size:1.2rem;color:#7b7265} h2{font-size:1.15rem} h3{font-size:1rem}
+main{max-width:520px;margin:0 auto;padding:10px 14px 110px}
+section{background:#fff;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px #0000000a}
+section>*+*{margin-top:10px}
+p{margin:0}.small{font-size:.8rem;color:#8a8175}
+button{font:inherit;color:inherit;border:0;border-radius:99px;background:#f3eee6;padding:.6rem .9rem}
+button.on{background:#a96a52;color:#fff}
+.row{display:flex;gap:6px}.row>button{flex:1}
+.wrap{display:flex;flex-wrap:wrap;gap:6px}.wrap button{font-size:.82rem;padding:.35rem .7rem}
+input,textarea{font:inherit;width:100%;border:1px solid #e8ddc9;border-radius:14px;padding:.6rem;background:#fbf9f5}
+.q{border-top:1px solid #f0eae0;padding-top:10px}.q b{display:block;font-weight:600;margin-bottom:6px}
+.sage{background:#e6ece5}.sand{background:#fbf3e6}
+nav{position:fixed;left:10px;right:10px;bottom:10px;max-width:500px;margin:auto;display:flex;background:#fff;border-radius:99px;padding:6px;box-shadow:0 6px 24px #0002}
+nav button{flex:1;background:none;font-size:.8rem;font-weight:600}nav button.on{background:#f0e1d8;color:#8f533d}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;min-height:56vh;border-radius:28px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;background:#fff}
+.slide i{font-style:normal;font-size:3.6rem}.slide h2{font-size:1.5rem}
+.dots{display:flex;justify-content:center;gap:6px;margin:12px}.dots span{width:8px;height:8px;border-radius:9px;background:#dcd2c2}.dots span.on{background:#a96a52;width:22px}
+video{width:100%;border-radius:18px;background:#000}
+.days{display:flex;gap:4px}.days span{flex:1;height:28px;border-radius:8px;background:#efe9df}
+.sway-l,.sway-r{transform-box:fill-box;transform-origin:bottom center;animation:swl 4s ease-in-out infinite}.sway-r{animation-name:swr}
+@keyframes swl{50%{transform:rotate(-5deg)}}@keyframes swr{50%{transform:rotate(5deg)}}
+.help{background:#fbf3e6;border-radius:14px;padding:.7rem;margin-top:8px;font-size:.9rem}
+input[type=range]{padding:0;border:0;background:none;accent-color:#a96a52;height:36px}
+.bar{height:10px;border-radius:9px;background:#efe9df;overflow:hidden}.bar div{height:100%;background:#627d69}
+#leaf{background:#fff;border-radius:22px;overflow:hidden;text-align:center;box-shadow:0 8px 30px #0000001a;margin-bottom:12px;padding-bottom:14px}
+.leafhead{background:#a96a52;color:#fff;padding:12px;font-weight:800;border-bottom:4px dashed #fff}
+.big{font:600 5rem/1.1 Fraunces,Georgia,serif;margin:8px}.box{margin:10px 14px 0;border-radius:16px;padding:12px}
+#leaf.tear{animation:tear .6s ease-in forwards;transform-origin:top left}@keyframes tear{to{transform:translate(30px,120%) rotate(18deg);opacity:0}}
+</style>
+</head>
+<body>
+<header><h1>Team Hahn · H4</h1></header>
+<main id="main">Lädt …</main>
+<nav id="nav"></nav>
+<script type="module">
+// ===== 1. HIER ANPASSEN ======================================================
+// Ohne eigene Firebase-Daten läuft die App im Probemodus (nur auf diesem Handy).
+const FIREBASE = { apiKey:'', authDomain:'', projectId:'', appId:'' };
+const UIDS = ['', ''];   // UID von Elternteil 1 und 2
+const GIFT = { text:'Zwei kleine Wunder, zwei große Herzen. Diese App ist unser Geschenk für euch.', from:'Eure Freunde' };
+const VIDEO = 'video.mp4';   // Video im selben GitHub-Ordner ablegen
+// =============================================================================
+
+const Q = [ // [Schlüssel, Frage, Art, Bereich, Kurzform, kleine Idee]
+  ['schlaf','Ich konnte heute schlafen oder ausruhen.','s','Ich für mich','Ruhe','Teilt heute Nacht eine Schicht so auf, dass jeder einmal am Stück liegen kann.'],
+  ['moment','Ich hatte einen Moment nur für mich.','j','Ich für mich','Ein Moment für sich','Zehn Minuten allein zählen. Einer übernimmt, der andere geht kurz raus.'],
+  ['hilfe','Ich konnte um Hilfe bitten oder sie annehmen.','s','Ich für mich','Hilfe annehmen','Schreibt drei Menschen auf, die ihr um etwas Konkretes bitten könnt.'],
+  ['abgenommen','Ich habe dir etwas abgenommen.','j','Ich für dich','Sich etwas abnehmen','Frag: „Was kann ich dir gerade abnehmen?“'],
+  ['danke','Ich habe dir Danke oder etwas Liebes gesagt.','j','Ich für dich','Danke und liebe Worte','Ein Satz reicht. Oder ein Zettel.'],
+  ['ohr','Ich hatte ein offenes Ohr für dich.','s','Ich für dich','Offenes Ohr','Fragt euch: „Wie geht es dir wirklich?“ und lasst die Antwort stehen.'],
+  ['kinder','Ich konnte einen schönen Moment mit den Kindern genießen.','s','Wir und die beiden','Schöne Momente mit den Kindern','Haltet einen kleinen Moment fest, mit einem Foto oder einem Satz.'],
+  ['naehe','Wir hatten eine Umarmung oder einen kurzen Moment zu zweit.','j','Wir und die beiden','Momente zu zweit','Eine Umarmung für drei Atemzüge, auch zwischen zwei Fläschchen.'],
+  ['teilung','Die Aufgabenteilung war für mich in Ordnung.','s','Wir und die beiden','Aufgabenteilung','Sprecht kurz ab, wer morgen was übernimmt. Ohne Aufrechnen.'],
+  ['team','Wir waren heute ein Team.','s','Wir und die beiden','Teamgefühl','Sagt euch einen Satz dazu, was heute trotz allem geklappt hat.']];
+const WEEK = [['schoen','Was war ein schöner Moment mit den beiden?'],['brauche','Wobei brauchst du nächste Woche Hilfe, von mir oder von anderen?'],['stimmung','Wie ist die Stimmung bei dir wirklich?']];
+const SLIDES = [
+  ['🍼','Willkommen','Diese App hilft euch als Team durch die erste Zeit. Kein Optimieren, keine Noten.'],
+  ['✅','10 kurze Fragen','Jeden Tag ein paar Fingertipps. Auslassen ist völlig in Ordnung.'],
+  ['🔋','Euer Akku','Schiebe den Regler, wie voll du bist. Der andere sieht es sofort.'],
+  ['📅','Abreißkalender','60 Tage lang jeden Tag ein Blatt mit etwas Gutem und einer Frage an euch.'],
+  ['💌','Zettel','Tippe ein paar Wörter an, daraus wird ein Satz. Er erscheint am nächsten Morgen.'],
+  ['🌱','Rückblick','Ihr seht, was gut lief, und eine kleine Idee für die nächsten Tage.']];
+const TIPS = ['Nach der Geburt sinkt die Zufriedenheit in vielen Partnerschaften eine Zeit lang. Das ist häufig und kein Zeichen, dass etwas falsch läuft.', 'Eltern, die sich gegenseitig stützen, tun damit auch ihren Kindern gut.', 'Schlafmangel macht dünnhäutig. Ein gereizter Ton sagt oft mehr über die Nacht als über die Liebe.', 'Ein ausgesprochenes Danke stärkt das Gefühl, zusammenzugehören.', 'Gut genug ist für Kinder wirklich gut. Perfekte Eltern braucht niemand.', 'Sich über gute Nachrichten des anderen mitzufreuen, stärkt die Beziehung.', 'Freundlich mit sich selbst zu sein, macht es leichter, auch zum anderen freundlich zu sein.', 'Die Baby-Tage nach der Geburt mit Tränen und Stimmungsschwankungen sind häufig. Halten sie an, holt euch Hilfe.', 'Auch Väter können nach der Geburt eine Depression bekommen. Fragt euch beide, wie es geht.', 'Kinder dürfen kurz weinen, während ihr sicher ablegt und durchatmet. Nie ein Baby schütteln.', 'Hilfe wird leichter angenommen, wenn die Bitte konkret ist: „Bringst du Dienstag Suppe mit?“', 'Eine Hebamme begleitet euch auch nach der Klinik. Fragt sie alles, was euch beschäftigt.', 'Zwillingsgruppen in eurer Nähe kennen Tricks, die in keinem Buch stehen.', 'Ein kurzer Blick und ein Lächeln zählen auch als Zeit zu zweit.', 'Besuch darf helfen statt bewirtet zu werden.', 'Fair heißt nicht immer halbe-halbe. Fair heißt, dass es sich für beide tragbar anfühlt.', 'Wer fragt „Was brauchst du?“, muss nichts erraten.', 'Müde Gehirne vergessen mehr. Ein gemeinsamer Zettel am Kühlschrank entlastet.', 'Nachts ist kein guter Zeitpunkt für Grundsatzgespräche. Verschiebt sie auf den Tag.', 'Lachen über das Chaos verbindet.', 'Jedes Kind hat sein eigenes Tempo, auch Zwillinge. Vergleichen lohnt sich nicht.', 'Eine Umarmung kann an einem schweren Tag viel abfedern.', 'Ihr müsst nicht jede Nachricht sofort beantworten.', 'Kleine Rituale, wie ein fester Satz zum Abschied, geben Halt.', 'Zehn Minuten Ruhe sind nicht nichts. Nehmt sie ohne schlechtes Gewissen.', 'Haut-zu-Haut-Kontakt beruhigt viele Babys, bei Mama wie bei Papa.', 'Streit in dieser Zeit ist normal. Wichtig ist, dass ihr wieder aufeinander zugeht.', '„Ich bin gerade am Limit“ ist ein starker Satz, kein schwacher.', 'Der Haushalt darf Pause machen. Ihr auch.', 'Ihr lernt gerade einen neuen Beruf, und zwar gleich doppelt. Anfänger dürfen unsicher sein.', 'Wasser und ein Snack in Griffweite erleichtern lange Still- und Fläschchenzeiten.', 'Tageslicht am Morgen hilft, den eigenen Rhythmus wiederzufinden.', 'Ein kurzer Spaziergang kann den Kopf frei machen.', 'Gebt dem anderen beim Wickeln und Füttern Zeit, seinen eigenen Weg zu finden.', 'Wer etwas anders macht als du, macht es nicht automatisch falsch.', 'Ein Foto mit euch allen: Eltern fehlen auf vielen Bildern.', 'Schwere Tage und Liebe zu den Kindern schließen sich nicht aus.', 'Bindung wächst über viele kleine Momente und muss nicht sofort da sein.', 'Ihr dürft Ratschläge freundlich überhören.', 'Plant eine feste Pause für jeden, so wie einen Termin.', 'Ein vorbereitetes Essen ist ein Geschenk an euer Abend-Ich.', 'Erzählt euch eine Sache, die nichts mit den Kindern zu tun hat.', 'Sagt Kritik als Wunsch: „Ich wünsche mir …“ statt „Nie machst du …“.', 'Manchmal hilft Zuhören mehr als eine Lösung.', 'Auch ein „Nein, heute nicht“ schützt eure Familie.', 'Die Zeit wirkt endlos und ist doch eine Phase.', 'Stolz ist erlaubt: Ihr versorgt zwei kleine Menschen.', 'Wer sich Hilfe holt, handelt verantwortungsvoll.', 'Kurze Nickerchen sind wertvoll. Einer schläft, einer wacht.', 'Bedürfnisse ändern sich schnell. Sprecht Absprachen nach ein paar Wochen neu durch.', 'Eure Freunde freuen sich oft, wenn sie gebraucht werden.', 'Ein liebes Wort vor Zeugen tut doppelt gut.', 'Ihr müsst nicht jede Minute genießen.', 'Atmet länger aus als ein. Das kann beruhigen.', 'Ein gemeinsamer Kaffee zählt als Date.', 'Fragt beim nächsten Arzttermin auch nach euch, nicht nur nach den Kindern.', 'Was heute nicht klappt, klappt vielleicht nächste Woche.', 'Ihr kennt eure Kinder jeden Tag ein bisschen besser.', 'Feiert Kleines: eine ruhige Stunde, ein Lächeln, eine geschaffte Nacht.', 'Sechzig Tage: Ihr habt viel getragen und gelernt. Seid stolz aufeinander.'];
+const ASK = ['Was hat dich heute an mir überrascht?', 'Welcher Moment mit den beiden soll dir in Erinnerung bleiben?', 'Was würde deine Nacht gerade leichter machen?', 'Wofür bist du heute dankbar?', 'Was vermisst du und wie holen wir ein Stück davon zurück?', 'Wann hast du dich zuletzt gesehen gefühlt?', 'Was machst du als Elternteil schon richtig gut?', 'Wen könnten wir um Hilfe bitten?', 'Was hat dich zuletzt zum Lachen gebracht?', 'Was brauchst du morgens als Erstes?', 'Welche Aufgabe würdest du gern abgeben?', 'Worauf freust du dich, wenn die beiden laufen?', 'Was an unserem Alltag läuft besser als gedacht?', 'Was soll ich sagen, wenn dir alles zu viel wird?', 'Was willst du unseren Kindern einmal von dieser Zeit erzählen?', 'Was tut dir gut und dauert nur fünf Minuten?', 'Wobei fühlst du dich noch unsicher?', 'Was bewunderst du gerade an mir?', 'Welches Essen würde dich heute glücklich machen?', 'Welche Regel dürfen wir diese Woche streichen?', 'Was ist dir an jedem der beiden aufgefallen?', 'Wann brauchst du Nähe und wann Ruhe?', 'Was hat dir an deiner Familie früher gutgetan?', 'Was möchtest du anders machen als deine Eltern?', 'Welches Lied passt zu dieser Woche?', 'Was war heute schwer, ohne dass ich es gemerkt habe?', 'Wie sieht für dich eine gute Pause aus?', 'Was wollen wir in einem Jahr wieder tun?', 'Womit kann ich dir morgen eine Freude machen?', 'Was hast du heute geschafft, das niemand gesehen hat?', 'Welches Wort beschreibt deinen Tag?', 'Was möchtest du öfter von mir hören?', 'Welche Sorge darf ich mit dir tragen?', 'Was war dein schönster Augenblick seit der Geburt?', 'Was hat sich an dir verändert, das dir gefällt?', 'Welche Freundschaft möchtest du nicht aus dem Blick verlieren?', 'Was nervt dich gerade am meisten, außer mir?', 'Welches kleine Ritual wollen wir anfangen?', 'Was würdest du mit drei freien Stunden tun?', 'Wobei sind wir ein richtig gutes Team?', 'Was soll Besuch für uns tun?', 'Was hilft dir, wenn beide gleichzeitig weinen?', 'Wann warst du zuletzt stolz auf uns?', 'Was brauchst du, um besser abschalten zu können?', 'Welchen Ort möchtest du den beiden einmal zeigen?', 'Was an dir soll nicht zu kurz kommen?', 'Wie können wir Absprachen nachts einfacher machen?', 'Was hat dir heute Kraft gegeben?', 'Welche Erwartung an dich darfst du loslassen?', 'Was wünschst du dir für die nächsten Wochen?', 'Womit habe ich dir zuletzt geholfen?', 'Welche Frage von außen magst du nicht mehr hören?', 'Was wollen wir uns für die schweren Tage merken?', 'Was macht unsere Familie jetzt schon besonders?', 'Wie geht es dir wirklich, in einem Satz?', 'Was kann bis nächsten Monat warten?', 'Worüber möchtest du in Ruhe einmal sprechen?', 'Was war heute ein kleines Glück?', 'Welches Kompliment gibst du dir selbst?', 'Was nehmen wir aus diesen 60 Tagen mit?'];
+const HELP = {'schlaf': 'Zu wenig Schlaf ist mit Zwillingen fast unvermeidbar. Er macht reizbarer und vergesslicher, das liegt nicht an dir. Versucht, dass jeder ein möglichst langes Stück am Stück bekommt, und holt tagsüber Hilfe.', 'moment': 'Wenn alles sich um die Kinder dreht, verschwinden die eigenen Bedürfnisse leicht. Ein paar Minuten für dich sind kein Egoismus, sondern Auftanken.', 'hilfe': 'Um Hilfe zu bitten fällt vielen schwer. Niemand ist dafür gebaut, zwei Babys ganz allein zu tragen. Eine konkrete Bitte ist am leichtesten zu erfüllen.', 'abgenommen': 'An manchen Tagen reicht die Kraft nur für das Eigene. Das darf sein. Frag morgen: „Was kann ich dir abnehmen?“', 'danke': 'Im Funktionieren geht der Dank schnell unter. Dabei hält er die Verbindung wach. Ein Satz genügt.', 'ohr': 'Zuhören kostet Kraft, die gerade knapp ist. Du musst nichts lösen. „Das klingt anstrengend“ hilft oft schon.', 'kinder': 'Nicht jeder Tag fühlt sich schön an, und Bindung wächst bei manchen erst nach und nach. Bleibt die Freude länger weg, sprich mit Hebamme oder Arzt. Das ist gut behandelbar.', 'naehe': 'Nähe wird in dieser Zeit oft weniger. Das ist häufig und sagt nicht, dass die Liebe weg ist. Kleine Berührungen ohne Erwartung helfen.', 'teilung': 'Unmut über die Aufteilung ist normal, gerade wenn beide erschöpft sind. Sprecht tagsüber darüber, als Wunsch statt als Vorwurf, und verteilt neu.', 'team': 'Sich nicht wie ein Team zu fühlen, heißt meist, dass beide überlastet sind. Nicht ihr seid das Problem, die Lage ist schwer. Sagt euch das.'};
+const KW = [['Danke','Danke, dass du da bist.'],['Du machst das gut','Du machst das richtig gut.'],['Stolz','Ich bin stolz auf dich.'],['Liebe','Ich liebe dich.'],['Team','Wir zwei sind ein gutes Team.'],['Nachtschicht','Danke für deine Nachtschicht.'],['Ausschlafen','Schlaf morgen aus, ich übernehme den Start.'],['Pause','Nimm dir heute eine Pause, ich halte die Stellung.'],['Kaffee','Ich bringe dir nachher einen Kaffee oder Tee.'],['Essen','Ums Essen kümmere ich mich.'],['Umarmung','Ich freue mich auf eine Umarmung von dir.'],['Vermissen','Ich vermisse Zeit mit dir und freue mich darauf.'],['Geduld','Danke für deine Geduld.'],['Zuhören','Danke, dass du mir zugehört hast.'],['Schön','Du siehst für mich wunderschön aus, auch müde.'],['Lachen','Ich wünsche dir heute einen Grund zum Lachen.'],['Nicht perfekt','Heute muss nichts perfekt sein.'],['Durchhalten','Wir schaffen das zusammen.'],['Frische Luft','Geh kurz an die frische Luft, ich bin da.'],['Entschuldigung','Tut mir leid, dass ich vorhin gereizt war.']];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const ago = hours => iso(new Date(Date.now() - hours*36e5));
+const shift = (day, n) => { const d = new Date(day+'T12:00'); d.setDate(d.getDate()+n); return iso(d); };
+const today = () => ago(3), morning = () => ago(5);
+const monday = () => { const d = new Date(today()+'T12:00'); return shift(today(), -((d.getDay()+6)%7)); };
+const store = { get(k){ try { return JSON.parse(localStorage.getItem('zw_'+k)); } catch { return null; } }, set(k,v){ try { localStorage.setItem('zw_'+k, JSON.stringify(v)); } catch {} } };
+const LIVE = !!(FIREBASE.apiKey && UIDS[0] && UIDS[1]);
+let data = {}, me = 'p1', view = store.get('seen') ? 'day' : 'video', ready = false, loginNeeded = false, loginError = '', sel = [], dirty = false, save, login, logout;
+const other = () => me === 'p1' ? 'p2' : 'p1';
+const name = p => data.names?.[p] || (p === 'p1' ? 'Elternteil 1' : 'Elternteil 2');
+const kids = () => [data.names?.k1, data.names?.k2].filter(Boolean).join(' und ') || 'euren zwei';
+const hashNames = (() => { try { const m = location.hash.match(/n=([^&]+)/); return m ? m[1].split(',').map(decodeURIComponent) : []; } catch { return []; } })();
+if (hashNames.length) store.set('hash', hashNames);
+const preset = hashNames.length ? hashNames : store.get('hash') || [];
+const merge = (a, b) => { for (const [k,v] of Object.entries(b)) if (v && typeof v === 'object') merge(a[k] ||= {}, v); else a[k] = v; };
+function put(obj) { merge(data, obj); save(obj); }
+
+if (LIVE) {
+  const V = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+  const [A, Au, F] = await Promise.all(['app','auth','firestore'].map(m => import(V+m+'.js')));
+  const app = A.initializeApp(FIREBASE), auth = Au.getAuth(app);
+  const db = F.initializeFirestore(app, { localCache: F.persistentLocalCache() }), ref = F.doc(db,'paar','daten');
+  let stop;
+  save = o => F.setDoc(ref, o, { merge:true }).catch(e => alert('Nicht gespeichert: ' + e.code));
+  logout = () => Au.signOut(auth);
+  login = (m,p) => Au.signInWithEmailAndPassword(auth, m, p).catch(() => { loginError = 'Anmeldung hat nicht geklappt.'; render(); });
+  Au.onAuthStateChanged(auth, u => {
+    stop?.(); loginNeeded = !u; ready = !u;
+    if (u) { me = UIDS.indexOf(u.uid) === 1 ? 'p2' : 'p1'; stop = F.onSnapshot(ref, s => { data = s.data() || {}; ready = true; render(); }, e => { loginNeeded = true; loginError = 'Kein Zugriff: ' + e.code; ready = true; render(); }); }
+    render();
+  });
+} else {
+  data = store.get('data') || {}; me = store.get('me') || 'p1'; ready = true;
+  save = () => store.set('data', data);
+}
+
+// Face-ID-Sperre (Passkey auf diesem Gerät): schützt vor neugierigen Blicken, verschlüsselt nichts
+let locked = !!store.get('lock'), lockError = '', hiddenAt = 0;
+const canLock = () => !!window.PublicKeyCredential;
+const rnd = () => crypto.getRandomValues(new Uint8Array(32));
+async function lockOn() {
+  try {
+    const c = await navigator.credentials.create({ publicKey:{ challenge:rnd(), rp:{ name:'Team Hahn' }, user:{ id:rnd(), name:'Team Hahn Sperre', displayName:'Team Hahn Sperre' },
+      pubKeyCredParams:[{ type:'public-key', alg:-7 },{ type:'public-key', alg:-257 }], authenticatorSelection:{ authenticatorAttachment:'platform', userVerification:'required' }, timeout:60000 } });
+    store.set('lock', btoa(String.fromCharCode(...new Uint8Array(c.rawId)))); render();
+  } catch { alert('Face ID konnte nicht eingerichtet werden.'); }
+}
+async function unlock() {
+  try {
+    const id = Uint8Array.from(atob(store.get('lock')), c => c.charCodeAt(0));
+    await navigator.credentials.get({ publicKey:{ challenge:rnd(), allowCredentials:[{ type:'public-key', id }], userVerification:'required', timeout:60000 } });
+    locked = false; lockError = '';
+  } catch { lockError = 'Nicht erkannt. Versuch es noch einmal.'; }
+  render();
+}
+async function lockReset() {
+  if (!confirm(LIVE ? 'Sperre entfernen? Danach meldet ihr euch mit E-Mail und Passwort neu an.' : 'Sperre entfernen?')) return;
+  if (LIVE) await logout();
+  store.set('lock', null); locked = false; render();
+}
+const lockView = () => card(`<h2>🔒 Gesperrt</h2><p class="small">${esc(lockError)}</p><div class="row">${b(true,'data-unlock="1"','Mit Face ID öffnen')}</div><div class="row">${b(false,'data-lockreset="1"','Face ID geht nicht')}</div>`);
+const card = (h, c='') => `<section class="${c}">${h}</section>`;
+const b = (on, attr, label) => `<button class="${on ? 'on' : ''}" ${attr}>${label}</button>`;
+
+function videoView() {
+  return card(`<h2>💝 ${preset.length > 1 ? 'Für ' + esc(preset[0]) + ' und ' + esc(preset[1]) : 'Für euch'}</h2><p>${esc(GIFT.text)}</p><p class="small">${esc(GIFT.from)}</p>`, 'sand')
+    + card(`<div id="vbox"><video src="${VIDEO}" controls playsinline preload="metadata"></video><p class="small">Etwa 3 Minuten. Tippe auf ▶ und schalte den Ton ein.</p></div>`)
+    + `<div class="row">${b(true,'data-go="intro"','Weiter zur Einführung →')}</div>`;
+}
+function introView() {
+  return `<div class="slides" id="slides">${SLIDES.map((s,i) => `<div class="slide"><i>${s[0]}</i><h2>${s[1]}</h2><p>${s[2]}</p>${i === SLIDES.length-1 ? b(true,'data-go="day"','Los geht’s') : '<p class="small">Wischen →</p>'}</div>`).join('')}</div>
+    <div class="dots" id="dots">${SLIDES.map((_,i) => `<span class="${i ? '' : 'on'}"></span>`).join('')}</div>
+    <div class="row">${b(false,'data-go="day"','Überspringen')}</div>`;
+}
+function namesCard() {
+  return card(`<h2>Wer seid ihr?</h2>${[['p1','Elternteil 1'],['p2','Elternteil 2'],['k1','Erstes Kind'],['k2','Zweites Kind']].map(([k,l]) => `<input data-name="${k}" placeholder="${l}" value="${esc(data.names?.[k] ?? preset[['p1','p2','k1','k2'].indexOf(k)])}">`).join('')}<div class="row">${b(true,'data-names="1"','Speichern')}</div>`);
+}
+const good = v => v === 'J' || v >= 4;
+function bear(x, fur, muzzle, she) {
+  return `<g transform="translate(${x} 0)"><g class="${she ? 'sway-r' : 'sway-l'}"><ellipse cy="118" rx="34" ry="32" fill="${fur}"/><ellipse cy="124" rx="19" ry="21" fill="${muzzle}"/>
+    <circle cx="-27" cy="39" r="14" fill="${fur}"/><circle cx="27" cy="39" r="14" fill="${fur}"/><circle cy="66" r="37" fill="${fur}"/><ellipse cy="80" rx="18" ry="14" fill="${muzzle}"/>
+    <circle cx="-13" cy="62" r="4" fill="#3b362f"/><circle cx="13" cy="62" r="4" fill="#3b362f"/><ellipse cy="74" rx="6" ry="4.5" fill="#3b362f"/><path d="M-7 84q7 7 14 0" fill="none" stroke="#3b362f" stroke-width="2"/>
+    ${she ? '<path d="M22 34l-12-8v16zM22 34l12-8v16z" fill="#d9808c"/>' : '<path d="M0 98l-13-7v14zM0 98l13-7v14z" fill="#627d69"/>'}</g></g>`;
+}
+const baby = (x, c) => `<g transform="translate(${x} 130)"><g class="sway-l"><circle cy="6" r="15" fill="${c}"/><circle cx="-10" cy="-8" r="5" fill="#b78a68"/><circle cx="10" cy="-8" r="5" fill="#b78a68"/><circle cy="-1" r="12" fill="#d8ad88"/><circle cx="-4" cy="-2" r="1.6"/><circle cx="4" cy="-2" r="1.6"/></g></g>`;
+function bearCard() {
+  const y = data.days?.[shift(today(),-1)], shared = Q.filter(q => good(y?.p1?.[q[0]]) && good(y?.p2?.[q[0]]));
+  return card(`<h2>${shared.length ? 'Gestern war gut' : 'Schön, dass ihr da seid'}</h2><svg viewBox="0 0 240 162" width="100%" role="img" aria-label="Bärenfamilie mit zwei Babys"><ellipse cx="120" cy="154" rx="110" ry="7" fill="#e8ddc9"/>${bear(52,'#c89a72','#f3e0c8',true)}${bear(188,'#8f674b','#e6cbae',false)}${baby(103,'#b9cbb9')}${baby(137,'#eab9b0')}</svg>
+    ${shared.length ? `<p>Das habt ihr beide so erlebt: <b>${shared.map(q => q[4]).join(', ')}</b></p>` : ''}`, 'sand');
+}
+const word = v => v === undefined || v === null ? 'noch nicht eingestellt' : v < 25 ? '🔴 fast leer' : v < 50 ? '🟠 wird knapp' : v < 75 ? '🟡 geht so' : '🟢 gut geladen';
+const akkuOf = p => { const a = data.akku?.[p]; return a && Date.now() - a.at < 12*36e5 ? a : {}; };
+function akkuCard() {
+  const mine = akkuOf(me), theirs = akkuOf(other());
+  return card(`<h2>🔋 Akku</h2><p>${esc(name(other()))}: <b>${word(theirs.level)}</b>${theirs.pause ? ' · <b>braucht eine Pause</b>' : ''}</p><div class="bar"><div style="width:${theirs.level ?? 0}%"></div></div>
+    <p>Du: <b id="akkutext">${word(mine.level)}</b></p><input type="range" id="akku" min="0" max="100" step="5" value="${mine.level ?? 50}" aria-label="Dein Akku"><div class="row">${b(mine.pause, 'data-pause="1"', 'Ich brauche eine Pause')}</div>
+    ${mine.level !== undefined && mine.level !== null && mine.level < 25 ? '<p class="help">Wenn der Akku fast leer ist, ist das kein Versagen. Sag es laut, gib eine Aufgabe ab und ruh dich kurz aus. Wirst du wütend oder verzweifelt: Babys sicher ins Bett legen, Raum kurz verlassen, durchatmen und jemanden anrufen.</p>' : ''}`);
+}
+function questions() {
+  const mine = data.days?.[today()]?.[me] || {};
+  let area = '';
+  return card(`<h2>Heute</h2><p class="small">Skala: 1 = gar nicht, 5 = voll und ganz. Auslassen ist in Ordnung.</p>` + Q.map(([k,text,kind,a]) => {
+    const head = a !== area ? `<h3>${area = a}</h3>` : '';
+    const opts = kind === 'j' ? [['J','Ja'],['N','Nein']] : [1,2,3,4,5].map(n => [n,n]);
+    return `${head}<div class="q"><b>${text}</b><div class="row">${opts.map(([v,l]) => b(mine[k] === v, `data-q="${k}" data-v="${v}"`, l)).join('')}</div>${mine[k] === 'N' || (kind === 's' && mine[k] && mine[k] <= 2) ? `<p class="help">${HELP[k]}</p>` : ''}</div>`;
+  }).join(''));
+}
+function dayView() {
+  if (!data.names?.p1) return namesCard();
+  const got = data.notes?.[shift(morning(),-1)]?.[other()], mine = data.notes?.[today()]?.[me];
+  return (LIVE ? '' : card(`<p class="small"><b>Probemodus:</b> Alles bleibt auf diesem Handy. Du bist <b>${esc(name(me))}</b>.</p><div class="row">${b(false,'data-switch="1"','Person wechseln')}</div>`))
+    + bearCard() + akkuCard()
+    + card(`<h2>💌 Zettel</h2>${got ? `<p><b>${esc(name(other()))}:</b> ${esc(got)}</p>` : ''}<div class="row">${b(true,'data-go="note"', mine ? 'Zettel ändern' : 'Zettel für ' + esc(name(other())) + ' schreiben')}</div>`)
+    + questions();
+}
+function noteView() {
+  return card(`<h2>💌 Für ${esc(name(other()))}</h2><textarea data-note="1" rows="4" placeholder="Tippe bis zu 3 Wörter an oder schreib selbst …">${esc(data.notes?.[today()]?.[me])}</textarea>
+    <div class="wrap">${KW.map((k,i) => b(sel.includes(i), `data-kw="${i}"`, k[0])).join('')}</div><div class="row">${b(true,'data-go="day"','Fertig')}</div><p class="small">${esc(name(other()))} sieht ihn erst morgen früh.</p>`);
+}
+let back = 0;
+const dayNo = () => Math.floor((Date.parse(today()) - Date.parse(data.start || today())) / 864e5) + 1;
+function calView() {
+  const n = dayNo(), torn = store.get('torn') === today(), max = Math.min(torn ? n : n-1, 60), shown = Math.max(0, max - back);
+  const date = shift(data.start || today(), shown-1), d = new Date(date+'T12:00');
+  const leaf = shown === 0 ? `<div class="leafhead">Euer Abreißkalender</div><p class="big">60</p><p>Tage für euch und ${esc(kids())}.</p>`
+    : `<div class="leafhead">Blatt ${shown} von 60</div><p class="small">${d.toLocaleDateString('de-DE',{weekday:'long'}) + ' · ' + d.toLocaleDateString('de-DE',{month:'long', year:'numeric'})}</p><p class="big">${d.getDate()}</p>
+      <div class="box sage"><p class="small">Gut zu wissen</p><p>${TIPS[shown-1]}</p></div><div class="box sand"><p class="small">Frage an euch</p><p>${ASK[shown-1]}</p></div>`;
+  return `<div id="leaf">${leaf}</div><div class="row">${max > 0 && shown > 1 ? b(false,'data-cal="back"','‹ Zurückblättern') : ''}${back ? b(false,'data-cal="now"','Zum neuesten') : ''}${!torn && n <= 60 ? b(true,'data-cal="tear"','Blatt abreißen ✂️') : ''}</div>`;
+}
+function weekView() {
+  const w = data.weekly?.[monday()] || {};
+  return card(`<h2>Diese Woche</h2><p class="small">Freiwillig. Ihr seht eure Antworten gegenseitig.</p>${WEEK.map(([k,t]) => `<div class="q"><b>${t}</b><textarea data-week="${k}" rows="2">${esc(w[me]?.[k])}</textarea>${w[other()]?.[k] ? `<p class="small"><b>${esc(name(other()))}:</b> ${esc(w[other()][k])}</p>` : ''}</div>`).join('')}`)
+    + card(`<h3>Wenn es schwer bleibt</h3><p class="small">Hält ein Stimmungstief länger als zwei Wochen an, sprecht mit Hebamme, Ärztin oder Arzt. Das kann Mütter und Väter treffen. Bei Gedanken, sich oder den Kindern etwas anzutun: sofort 112. Zum Reden, Tag und Nacht: Telefonseelsorge 0800 111 0 111.</p>`, 'sage');
+}
+const extras = () => `<div class="row">${b(false,'data-go="video"','Video und Einführung ansehen')}</div>` + (canLock() ? `<div class="row" style="margin-top:8px">${store.get('lock') ? b(true,'data-lockoff="1"','🔒 Face-ID-Sperre ist an · ausschalten') : b(false,'data-lockon="1"','🔒 Mit Face ID sperren')}</div>` : '');
+function lookView() {
+  const days = [...Array(14)].map((_,i) => shift(today(), i-13));
+  const share = k => { const v = days.slice(-7).flatMap(d => ['p1','p2'].map(p => data.days?.[d]?.[p]?.[k])).filter(x => x !== undefined && x !== null); return v.length ? { s: v.filter(good).length / v.length, n: v.length } : null; };
+  const rows = Q.map(q => ({ q, r: share(q[0]) })).filter(x => x.r).sort((a,c) => c.r.s - a.r.s);
+  if (!rows.length) return card(`<h2>Rückblick</h2><p>Sobald ihr etwas angetippt habt, erscheint hier, was gut lief.</p>`) + extras();
+  const top = rows.filter(x => x.r.s >= .5).slice(0,3), hard = rows.filter(x => x.r.s < .5).reverse().slice(0,3);
+  const team = d => { const v = ['p1','p2'].map(p => data.days?.[d]?.[p]?.team).filter(Boolean); return v.length ? v.reduce((a,c) => a+c)/v.length : 0; };
+  return card(`<h2>🌱 Das lief gut</h2>${top.length ? top.map(x => `<p>✓ ${x.q[4]}</p>`).join('') : '<p>Ihr seid noch da und macht weiter. Das zählt.</p>'}<p class="small">Aus den letzten 7 Tagen, von euch beiden.</p>`, 'sand')
+    + (hard.length ? card(`<h2>Gerade schwer, und das ist verständlich</h2>${hard.map(x => `<div class="q"><b>${x.q[4]}</b><p>${HELP[x.q[0]]}</p><p class="small">Kleine Idee: ${x.q[5]}</p></div>`).join('')}`, 'sage') : '')
+    + card(`<h2>Teamgefühl, 14 Tage</h2><div class="days">${days.map(d => `<span style="${team(d) ? `background:rgba(98,125,105,${team(d)/5})` : ''}"></span>`).join('')}</div><p class="small">Je dunkler, desto mehr Team. Helle Felder sind einfach leer.</p>`)
+    + extras();
+}
+function render() {
+  if (dragging) { dirty = true; return; }
+  if (document.activeElement?.matches('textarea, input')) { dirty = true; return; }
+  dirty = false;
+  const views = { video:videoView, intro:introView, day:dayView, note:noteView, cal:calView, week:weekView, look:lookView };
+  let html;
+  if (view === 'video' || view === 'intro') html = views[view]();
+  else if (loginNeeded) html = card(`<h2>Anmelden</h2><input id="mail" type="email" placeholder="E-Mail"><input id="pw" type="password" placeholder="Passwort"><p class="small">${esc(loginError)}</p><div class="row">${b(true,'data-login="1"','Anmelden')}</div>`);
+  else html = ready ? views[view]() : 'Lädt …';
+  if (locked) html = lockView();
+  $('main').innerHTML = html;
+  $('nav').style.display = locked || ['video','intro'].includes(view) ? 'none' : '';
+  $('nav').innerHTML = [['day','Heute'],['cal','Kalender'],['week','Woche'],['look','Rückblick']].map(([v,l]) => b(view === v || (v === 'day' && view === 'note'), `data-go="${v}"`, l)).join('');
+  const video = document.querySelector('video');
+  if (video) video.onerror = () => $('vbox').innerHTML = '<p class="small">🎬 Hier erscheint euer Video, sobald die Datei „video.mp4“ hochgeladen ist.</p>';
+  const s = $('slides');
+  if (s) s.onscroll = () => { const i = Math.round(s.scrollLeft / (s.clientWidth + 12)); [...($('dots')?.children || [])].forEach((d,n) => d.className = n === i ? 'on' : ''); };
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const d = t.dataset;
+  document.activeElement?.blur?.();
+  if (d.unlock) return unlock();
+  if (d.lockreset) return lockReset();
+  if (d.lockon) return lockOn();
+  if (d.lockoff) { store.set('lock', null); render(); return; }
+  if (d.go) { view = d.go; if (view === 'day') store.set('seen', 1); back = 0; if (view === 'note') sel = []; render(); scrollTo(0,0); return; }
+  if (d.login) { login($('mail').value.trim(), $('pw').value); return; }
+  if (d.cal) { if (d.cal === 'tear') { const l = $('leaf'); l.classList.add('tear'); setTimeout(() => { store.set('torn', today()); back = 0; render(); }, 600); return; } back = d.cal === 'back' ? back+1 : 0; }
+  if (d.names) { const n = {}; document.querySelectorAll('[data-name]').forEach(i => n[i.dataset.name] = i.value.trim()); if (!n.p1 || !n.p2) return alert('Bitte beide Eltern eintragen.'); put(data.start ? { names:n } : { names:n, start:today() }); }
+  if (d.switch) { me = other(); store.set('me', me); }
+  if (d.q) { const v = d.v === 'J' || d.v === 'N' ? d.v : Number(d.v), cur = data.days?.[today()]?.[me]?.[d.q]; put({ days:{ [today()]:{ [me]:{ [d.q]: cur === v ? null : v } } } }); }
+  if (d.pause) { const a = akkuOf(me); put({ akku:{ [me]:{ level: a.level ?? null, pause: !a.pause, at: Date.now() } } }); }
+  if (d.kw !== undefined) {
+    const i = Number(d.kw), join = a => a.map(x => KW[x][1]).join(' '), cur = data.notes?.[today()]?.[me] || '', old = join(sel);
+    const own = old && cur.endsWith(old) ? cur.slice(0,-old.length).trim() : cur.trim();
+    sel = sel.includes(i) ? sel.filter(x => x !== i) : [...sel, i].slice(-3);
+    put({ notes:{ [today()]:{ [me]: [own, join(sel)].filter(Boolean).join(' ') } } });
+  }
+  render();
+});
+let dragging = false;
+document.addEventListener('input', e => { if (e.target.id === 'akku') { dragging = true; $('akkutext').textContent = word(Number(e.target.value)); } });
+document.addEventListener('change', e => { if (e.target.id !== 'akku') return; dragging = false; e.target.blur(); put({ akku:{ [me]:{ level:Number(e.target.value), pause:!!akkuOf(me).pause, at:Date.now() } } }); render(); });
+let timer;
+document.addEventListener('input', e => {
+  const d = e.target.dataset, v = e.target.value;
+  const obj = d.note ? { notes:{ [today()]:{ [me]: v } } } : d.week ? { weekly:{ [monday()]:{ [me]:{ [d.week]: v } } } } : null;
+  if (!obj) return;
+  merge(data, obj); clearTimeout(timer); timer = setTimeout(() => save(obj), 500);
+});
+document.addEventListener('focusout', () => setTimeout(() => { if (dirty) render(); }, 200));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (store.get('lock') && Date.now() - hiddenAt > 60000) { locked = true; dragging = false; document.activeElement?.blur?.(); }
+  render();
+});
+render();
+</script>
+</body>
+</html>
