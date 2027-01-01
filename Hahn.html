@@ -42,7 +42,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#a96a52;height
 </style>
 </head>
 <body>
-<header><h1>Team Hahn · H4</h1></header>
+<header><h1>Team Hahn · H5</h1></header>
 <main id="main">Lädt …</main>
 <nav id="nav"></nav>
 <script type="module">
@@ -51,7 +51,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#a96a52;height
 const FIREBASE = { apiKey:'', authDomain:'', projectId:'', appId:'' };
 const UIDS = ['', ''];   // UID von Elternteil 1 und 2
 const GIFT = { text:'Zwei kleine Wunder, zwei große Herzen. Diese App ist unser Geschenk für euch.', from:'Eure Freunde' };
-const VIDEO = 'video.mp4';   // Video im selben GitHub-Ordner ablegen
+const VIDEO = ['video.mp4', 'video.mp4.MP4', 'video.MP4'];   // Video im selben GitHub-Ordner ablegen
 // =============================================================================
 
 const Q = [ // [Schlüssel, Frage, Art, Bereich, Kurzform, kleine Idee]
@@ -146,7 +146,7 @@ const b = (on, attr, label) => `<button class="${on ? 'on' : ''}" ${attr}>${labe
 
 function videoView() {
   return card(`<h2>💝 ${preset.length > 1 ? 'Für ' + esc(preset[0]) + ' und ' + esc(preset[1]) : 'Für euch'}</h2><p>${esc(GIFT.text)}</p><p class="small">${esc(GIFT.from)}</p>`, 'sand')
-    + card(`<div id="vbox"><video src="${VIDEO}" controls playsinline preload="metadata"></video><p class="small">Etwa 3 Minuten. Tippe auf ▶ und schalte den Ton ein.</p></div>`)
+    + card(`<div id="vbox"><video controls playsinline preload="metadata">${VIDEO.map(v => `<source src="${v}" type="video/mp4">`).join('')}</video><p class="small">Etwa 3 Minuten. Tippe auf ▶ und schalte den Ton ein.</p></div>`)
     + `<div class="row">${b(true,'data-go="intro"','Weiter zur Einführung →')}</div>`;
 }
 function introView() {
@@ -240,8 +240,8 @@ function render() {
   $('main').innerHTML = html;
   $('nav').style.display = locked || ['video','intro'].includes(view) ? 'none' : '';
   $('nav').innerHTML = [['day','Heute'],['cal','Kalender'],['week','Woche'],['look','Rückblick']].map(([v,l]) => b(view === v || (v === 'day' && view === 'note'), `data-go="${v}"`, l)).join('');
-  const video = document.querySelector('video');
-  if (video) video.onerror = () => $('vbox').innerHTML = '<p class="small">🎬 Hier erscheint euer Video, sobald die Datei „video.mp4“ hochgeladen ist.</p>';
+  const last = document.querySelector('video source:last-child'); // Fehler erst, wenn kein Name passt
+  if (last) last.onerror = () => $('vbox').innerHTML = '<p class="small">🎬 Hier erscheint euer Video, sobald die Datei „video.mp4“ hochgeladen ist.</p>';
   const s = $('slides');
   if (s) s.onscroll = () => { const i = Math.round(s.scrollLeft / (s.clientWidth + 12)); [...($('dots')?.children || [])].forEach((d,n) => d.className = n === i ? 'on' : ''); };
 }
