@@ -296,6 +296,28 @@ button.on,html.dark button.on{background:var(--brand);color:#fff}html.dark .them
 #nav.mini,html.dark #nav.mini{left:calc(50% - 62px);right:calc(50% - 62px);padding:5px}
 #nav.mini button,html.dark #nav.mini button{display:none}#nav.mini button.on,html.dark #nav.mini button.on{display:flex}
 #nav.mini button[data-go=tools] i{margin-top:0}
+.route{list-style:none;margin:12px 0 4px;padding:0 18px}
+.route li{position:relative;text-align:center}
+.route .leg{min-height:44px;display:flex;align-items:center;justify-content:center}
+.route .leg::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1.5px dashed var(--brand);opacity:.55}
+.route .leg span{position:relative;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:.72rem;color:var(--soft);letter-spacing:.03em}
+.shot::before{content:"";display:block;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--brand);background:var(--card);margin:0 auto 6px}
+.frame{position:relative}.frame .photo{display:block;width:100%;padding:5px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.frame img{display:block;width:100%;border-radius:13px;min-height:90px;max-height:420px;object-fit:cover}
+.frame .photo i{position:absolute;left:14px;bottom:14px;background:#000000a0;color:#fff;font-style:normal;border-radius:99px;padding:1px 10px;font-size:.85rem}
+.frame .bin,html.dark .frame .bin{position:absolute;right:12px;top:12px;width:38px;height:38px;padding:0;border-radius:50%;background:#000000a0;color:#fff}
+.shot small{display:block;color:var(--soft);padding-top:4px}
+.note{text-align:left;background:var(--field);border-radius:16px;padding:12px;margin-top:8px}.note>p{white-space:pre-wrap;overflow-wrap:anywhere;font:italic 1.02rem/1.5 Fraunces,Georgia,serif;margin-bottom:8px}.note .row{margin-top:8px}
+.noplace{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}.noplace button{font-size:.78rem;padding:.35rem .8rem;background:none;border:1px solid var(--line)}
+.note .noplace button{background:var(--card)}
+.chfoot{padding:0 18px 16px}.chfoot .row{padding:0}
+#picker{position:fixed;inset:0;z-index:65;background:var(--paper);display:flex;flex-direction:column}
+.pickhead{padding:calc(14px + env(safe-area-inset-top)) 16px 10px;text-align:center;font-weight:600;font-size:.9rem}
+#tiles{flex:1;position:relative;overflow:hidden;touch-action:none;background:#e8e4dc}#tiles img{position:absolute;left:0;top:0;width:256px;height:256px;max-width:none;user-select:none;-webkit-user-drag:none}
+.needle{position:absolute;left:50%;top:50%;transform:translate(-50%,-90%);font-size:2.4rem;pointer-events:none}
+.zoom{position:absolute;right:12px;top:calc(70px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px}.zoom button{width:44px;height:44px;padding:0;background:var(--card);box-shadow:0 2px 8px #0003;font-size:1.2rem}
+.osm{position:absolute;right:6px;bottom:calc(76px + env(safe-area-inset-bottom));font-size:.65rem;background:#ffffffd0;color:#333;padding:1px 6px;border-radius:6px}
+.pickfoot{display:flex;gap:6px;padding:10px 12px calc(16px + env(safe-area-inset-bottom))}.pickfoot button{flex:1;font-weight:600;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -543,7 +565,7 @@ function lookView() {
 // ===== Werkzeuge =====
 const TOOLS = [['atem','🫁','Beruhigung','#e4eef0'],['medi','🕯️','Meditation','#ebe6f2'],['pause','☕','Pause','#f6ecdd'],['detox','📵','Social-Media-Pause','#e4e9f0'],['achtsam','🌸','Achtsamkeit','#f7e6ea'],
   ['dank','🙏','Dankbarkeit','#fbf0d9'],['gelassen','🌊','Gelassenheit','#e0edf2'],['genug','🍃','Genügsamkeit','#e6efe2'],['ort','🏝️','Sicherer Ort','#e3f0ea'],
-  ['reden','💬','Kommunikation','#f3e4dc'],['mediator','🤝','Mediator','#efe5d6'],['abend','🗓️','Fester Abend','#eae4f0'],['album','🗺️','Reisetagebuch','#f3e7dd'],['angebote','🤱','Eltern-Angebote','#f6e4e4'],
+  ['reden','💬','Kommunikation','#f3e4dc'],['mediator','🤝','Mediator','#efe5d6'],['abend','🗓️','Fester Abend','#eae4f0'],['album','🗺️','Familienbuch','#f3e7dd'],['angebote','🤱','Eltern-Angebote','#f6e4e4'],
   ['spiel','🎲','Spiele','#fdeecb'],['listen','🛒','Einkauf & To-do','#e6ebf3'],['medien','📚','Lesen & Schauen','#e9e7df'],['lieder','🎶','Kinderlieder','#f8e8d8'],['kinderspiele','🪁','Kinderspiele','#e4f0e4'],['klang','🌙','Einschlafen','#e6e4f2'],['stoa','🏛️','Stoisch denken','#ebe8e2']];
 const toolName = k => TOOLS.find(t => t[0] === k)?.[2] || k;
 const GROUPS = [['Mit Baby',['klang','lieder','kinderspiele','album','angebote']], ['Alltag & Wissen',['listen','medien']], ['Zur Ruhe kommen',['atem','medi','pause','achtsam','detox']],['Innere Haltung',['dank','gelassen','genug','ort','stoa']],['Wir zwei',['reden','mediator','abend','spiel']]];
@@ -629,7 +651,7 @@ function noise(kind) {
 }
 function stopAll() {
   timers.forEach(clearTimeout); timers = []; nodes.forEach(n => { try { n.stop(); } catch {} }); nodes = []; busy = false;
-  document.getElementById('full')?.remove(); sleepOut = null; if ($('sleepleft')) $('sleepleft').textContent = ''; lock?.release?.().catch(() => {}); lock = null;
+  document.getElementById('full')?.remove(); document.getElementById('picker')?.remove(); sleepOut = null; if ($('sleepleft')) $('sleepleft').textContent = ''; lock?.release?.().catch(() => {}); lock = null;
 }
 
 // --- Atmen
@@ -886,7 +908,7 @@ function toolBody() {
   if (tool === 'medi') return card(`${SOUNDHINT}<h3>Worauf möchtest du achten?</h3>${chips('data-act','med:'+(ui.med || 'atem'), MEDI.map(m => ['med:'+m[0], m[1]]))}<p class="small">${MEDI.find(m => m[0] === (ui.med || 'atem'))[2]}</p><h3>Klang</h3>${chips('data-act','sound:'+(ui.sound || 'regen'), SOUNDS.map(x => ['sound:'+x[0], x[1]]))}<h3>Bild</h3>${chips('data-act','vis:'+(ui.vis || 'kreis'), VIS.map(x => ['vis:'+x[0], x[1]]))}<h3>Dauer</h3>${chips('data-act','min:'+(ui.min || 5), [1,3,5,10,20].map(n => ['min:'+n, n+' Min.']))}${row(b(true,'data-meditate="1"','▶ Im Vollbild starten'))}<p class="small">Keine Stimme, nur Klang und Bild. Bleibt das Display an, läuft auch der Ton weiter.</p>`);
   if (tool === 'pause') return card(`<h3>Wie viel Zeit hast du?</h3>${chips('data-act','pdur:'+(ui.pdur || '5 Minuten'), Object.keys(PAUSE).map(k => ['pdur:'+k, k]))}<p class="draw">${esc(ui.draw_pause || '🎁 Zieh deine Überraschung.')}</p>${row(act('draw:pause','Pause ziehen'))}`, 'sand') + card(`<h3>🆘 Wenn das Schreien zu viel wird</h3><p>Leg das Baby sicher auf den Rücken ins Bettchen, geh kurz aus dem Zimmer und atme. Schau nach ein paar Minuten wieder nach. <b>Niemals schütteln.</b> Hol dir Hilfe.</p>`, 'sage') + doneRow('pause');
   if (tool === 'achtsam') return drawCard('mind','Übung des Augenblicks',null,'Übung ziehen') + card(`<h3>👶 Mit Kind</h3>${WITHKID.map(m => fold(m[0], `<p>${m[1]}</p>`)).join('')}`, 'sand') + card(`<p class="small">Achtsamkeit ist gut erforscht, diese kleinen Übungen einzeln nicht.</p>${MINDFUL.map(m => fold(m[0], `<p>${m[1]}</p>`)).join('')}`) + doneRow('achtsam');
-  if (tool === 'dank') return drawCard('thanks','Dank-Impuls',null,'Neue Frage') + card(`<h3>🫙 Euer Dankglas</h3><div class="jar">${list('dank').slice(-24).map((_,i) => `<i style="--h:${(i*47)%360}"></i>`).join('')}</div><p class="small" style="text-align:center">${list('dank').length} Einträge gesammelt</p>${inp('dankin','Heute bin ich dankbar für …',2)}${row(act('save:dank','Ins Glas'))}${list('dank').length ? `<details open><summary>Alle Einträge</summary>${list('dank').slice().reverse().map(e => `<p><span class="small">${longDate(e.d)}</span><br>${esc(e.t)}</p>`).join('')}</details>` : ''}<p class="small">Alles bleibt gespeichert, nur auf deinem Handy. Die Sicherung im Reisetagebuch nimmt es mit.</p>`)
+  if (tool === 'dank') return drawCard('thanks','Dank-Impuls',null,'Neue Frage') + card(`<h3>🫙 Euer Dankglas</h3><div class="jar">${list('dank').slice(-24).map((_,i) => `<i style="--h:${(i*47)%360}"></i>`).join('')}</div><p class="small" style="text-align:center">${list('dank').length} Einträge gesammelt</p>${inp('dankin','Heute bin ich dankbar für …',2)}${row(act('save:dank','Ins Glas'))}${list('dank').length ? `<details open><summary>Alle Einträge</summary>${list('dank').slice().reverse().map(e => `<p><span class="small">${longDate(e.d)}</span><br>${esc(e.t)}</p>`).join('')}</details>` : ''}<p class="small">Alles bleibt gespeichert, nur auf deinem Handy. Die Sicherung im Familienbuch nimmt es mit.</p>`)
     + card(`${fold('Dank-ABC','<p>Nehmt einen Buchstaben und findet drei Dinge damit, für die ihr dankbar seid.</p>')}${fold('Das Gegenteil denken','<p>Stell dir vor, etwas Selbstverständliches wäre weg. Was fehlt dir sofort?</p>')}${fold('Dank-Spaziergang','<p>Bei jeder Straßenecke eine Sache nennen.</p>')}`);
   if (tool === 'gelassen') { const c = ui.circle || { in:[], out:[] };
     return card(`<h3>☁️ Sorgen ziehen lassen</h3>${inp('worry','Was kreist gerade?')}${row(act('cloud','Loslassen'))}<div class="sky">${ui.cloud ? `<span>${esc(ui.cloud)}</span>` : ''}</div><p class="small">Wird nirgends gespeichert.</p>`)
@@ -929,8 +951,19 @@ function actClick(a) {
   if (cmd === 'lamp') { nightLight(); return; }
   if (cmd === 'light') { ui.light = x; nightLight(); return; }
   if (cmd === 'lampoff') { $('lamp')?.remove(); return; }
-  if (cmd === 'edit') { ui.edit = x; drafts['cap_'+x] = data.album?.[x]?.t || ''; return; }
-  if (cmd === 'capsave') { put({ album:{ [x]:{ t:val('cap_'+x) } } }); ui.edit = null; return; }
+  if (cmd === 'noteedit') { ui.noteEdit = x; drafts['cap_'+x] = data.album?.[x]?.t || ''; return; }
+  if (cmd === 'open') { ui.noteEdit = null; ui.open = ui.open === x ? null : x; if (ui.open) drafts['cap_'+x] = data.album?.[x]?.t || ''; return; }
+  if (cmd === 'capsave') { put({ album:{ [x]:{ t:val('cap_'+x).trim() } } }); ui.open = null; ui.noteEdit = null; return; }
+  if (cmd === 'chwhere') { ui.chwhere = x; return; }
+  if (cmd === 'home') { put({ album:{ [x]:{ lat:HOME.lat, lon:HOME.lon, home:true, place:'' } } }); return; }
+  if (cmd === 'map') { openMap(x); return; }
+  if (cmd === 'zoom') { pin.z = Math.min(17, Math.max(6, pin.z + Number(x))); $('tiles').innerHTML = ''; drawMap(); return; }
+  if (cmd === 'mapoff') { closeMap(); return; }
+  if (cmd === 'mapset') { setPlace(pin.id, pin.lat, pin.lon); closeMap(); return; }
+  if (cmd === 'mapgps') { navigator.geolocation?.getCurrentPosition(p => { if (!pin) return; pin.lat = p.coords.latitude; pin.lon = p.coords.longitude; pin.z = 15; $('tiles').innerHTML = ''; drawMap(); }, () => toast('Standort nicht verfügbar.')); return; }
+  if (cmd === 'ren') { ui.rename = Number(x); drafts.rename = chTitle(trips()[ui.rename]); return; }
+  if (cmd === 'rensave') { const title = val('rename').trim().slice(0, 60); if (title) { const ch = ensureChapter(Number(x)); put({ chapters:{ [ch]:{ name:title } } }); } ui.rename = null; return; }
+  if (cmd === 'chdel') { const t = trips()[Number(x)]; if (!confirm(`Kapitel „${chTitle(t)}“ mit ${t.length} Foto(s) endgültig löschen?`)) return; t.forEach(([id,e]) => { put({ album:{ [id]:null } }); photos.del(id); }); if (t[0][1].ch) put({ chapters:{ [t[0][1].ch]:null } }); ui.rename = null; return; }
   if (cmd === 'story') { story = { trip:Number(x), i:0 }; showStory(); return; }
   if (cmd === 'step') { const t = trips()[story.trip]; story.i += Number(x); if (story.i >= t.length) { $('full')?.remove(); return; } story.i = Math.max(0, story.i); showStory(); return; }
   if (cmd === 'storyoff') { $('full')?.remove(); return; }
@@ -960,7 +993,7 @@ function actClick(a) {
   else if (cmd === 'albsave') { const t = val('albtext'), img = ui.photo; if (!t && !img) return toast('Schreib etwas oder wähle ein Foto.'); const id = Date.now().toString(36);
     const save_ = () => { put({ album:{ [id]:{ t, d:today(), by:me, photo:!!img } } }); drafts.albtext = ''; ui.photo = null; used('album'); render(); };
     if (img) photos.put(id, img).then(save_, () => toast('Foto konnte nicht gespeichert werden.')); else save_(); }
-  else if (cmd === 'albdel') { if (!confirm('Diesen Moment löschen?')) return; put({ album:{ [x]:null } }); photos.del(x); }
+  else if (cmd === 'albdel') { if (!confirm('Dieses Foto samt Notiz löschen?')) return; put({ album:{ [x]:null } }); photos.del(x); }
   else if (cmd === 'backup') backup();
   else if (cmd === 'theme') { store.set('theme', x); applyTheme(); }
   else if (cmd === 'part') ui.part = Number(x);
@@ -1072,10 +1105,10 @@ async function restore(file) {
   put(s.data); toast('Wiederhergestellt.'); render();
 }
 document.addEventListener('change', async e => {
-  const t = e.target; if (!['albfoto','restore'].includes(t.id)) return;
+  const t = e.target; if (t.id !== 'restore' && t.dataset.chap === undefined) return;
   const files = [...(t.files || [])]; t.value = ''; t.blur(); document.activeElement?.blur?.(); if (!files.length) return;
   if (t.id === 'restore') return restore(files[0]);
-  toast('Lade Fotos …'); await addPhotos(files);
+  toast('Lade Fotos …'); await addPhotos(files, t.dataset.chap);
 });
 
 // --- Hell / Dunkel
@@ -1260,7 +1293,7 @@ const klangBody = () => card(`${SOUNDHINT}<h3>Klang</h3>${chips('data-act','slee
   + card(`<h3>💡 Nachtlicht</h3><p class="small">Der Bildschirm wird zur sanften Lampe. Helligkeit und Farbe stellst du direkt dort ein.</p>${row(act('lamp','Licht einschalten'))}`, 'sand')
   + card(`<h3>Sicher beim Baby</h3><p>• Handy mindestens 2 Meter vom Bett entfernt, nie ins Bett.</p><p>• So leise wie möglich, höchstens wie ein ruhiges Gespräch.</p><p>• Nicht die ganze Nacht, nutzt den Timer.</p><p class="small">Angelehnt an Hinweise der US-Kinderärzte (AAP, 2023). Der Bildschirm muss an bleiben, sonst stoppt der Ton.</p>`, 'sage');
 
-// --- Reisetagebuch
+// --- Familienbuch
 const HOME = { name:'Groß Lindow', lat:52.19, lon:14.53 };
 const PLACES = [HOME, { name:'Brieskow-Finkenheerd', lat:52.25, lon:14.57 }, { name:'Müllrose', lat:52.247, lon:14.42 }, { name:'Schlaubetal', lat:52.13, lon:14.47 }, { name:'Frankfurt (Oder)', lat:52.345, lon:14.55 }, { name:'Eisenhüttenstadt', lat:52.145, lon:14.64 }, { name:'Neuzelle', lat:52.09, lon:14.65 }, { name:'Beeskow', lat:52.17, lon:14.25 }, { name:'Bad Saarow', lat:52.29, lon:14.06 }, { name:'Cottbus', lat:51.76, lon:14.33 }, { name:'Lübbenau (Spreewald)', lat:51.87, lon:13.96 }, { name:'Berlin', lat:52.52, lon:13.405 }, { name:'Usedom', lat:53.95, lon:14.1 }];
 const km = (a, c) => { const r = Math.PI/180, x = (c.lon-a.lon)*r*Math.cos((a.lat+c.lat)/2*r), y = (c.lat-a.lat)*r; return Math.hypot(x,y)*6371; };
@@ -1290,28 +1323,33 @@ function exif(buf) {
   }
   return {};
 }
-async function addPhotos(files) {
-  let n = 0, geo = 0, fail = 0;
+async function addPhotos(files, target) {
+  let n = 0, geo = 0, fail = 0, ch = target, home = false;
+  if (target === 'new') { ch = 'k' + Date.now().toString(36); home = ui.chwhere === 'heim'; const title = (drafts.chname || '').trim().slice(0, 60); put({ chapters:{ [ch]:{ name:title || (home ? 'Zuhause' : '') } } }); }
+  else { if (target.startsWith('auto:')) ch = ensureChapter(Number(target.slice(5))); const own = entries().filter(e => e[1].ch === ch); home = own.length > 0 && own.every(e => e[1].home); }
   for (const file of files.slice(0, 20)) {
     try { let meta = {}; try { meta = exif(await file.slice(0, 262144).arrayBuffer()); } catch {}
       const img = await shrink(file), id = Date.now().toString(36) + n; await photos.put(id, img);
-      put({ album:{ [id]:{ t:'', d:meta.d || today(), time:meta.time || '', lat:meta.lat ?? null, lon:meta.lon ?? null, by:me, photo:true } } }); n++; if (meta.lat !== undefined) geo++;
+      if (home) { meta.lat = HOME.lat; meta.lon = HOME.lon; }
+      put({ album:{ [id]:{ t:'', d:meta.d || today(), time:meta.time || '', lat:meta.lat ?? null, lon:meta.lon ?? null, home, ch, by:me, photo:true } } }); n++; if (meta.lat !== undefined) geo++;
     } catch { fail++; }
   }
-  if (n) used('album');
-  ui.added = n ? `${n} ${n === 1 ? 'Foto' : 'Fotos'} gespeichert, ${geo} mit Ort.${geo < n ? ' Bei den anderen kannst du den Ort unten wählen.' : ''}` : '';
+  if (n) { used('album'); if (target === 'new') drafts.chname = ''; }
+  ui.added = n ? `${n} ${n === 1 ? 'Foto' : 'Fotos'} gespeichert, ${geo} mit Ort.${geo < n ? ' Bei den anderen kannst du den Ort auf der Karte setzen.' : ''}` : '';
   if (fail) toast(`${fail} Bild(er) konnte ich nicht lesen.`);
   render();
 }
 const order = (a, c) => (a[1].d + (a[1].time || '99')).localeCompare(c[1].d + (c[1].time || '99')) || a[0].localeCompare(c[0]);
 const entries = () => Object.entries(data.album || {}).filter(e => e[1]?.d).sort(order);
-function trips() { const out = []; entries().forEach(e => { const last = out.at(-1), gap = last ? (Date.parse(e[1].d) - Date.parse(last.at(-1)[1].d))/864e5 : 99; if (gap <= 1) last.push(e); else out.push([e]); }); return out.reverse(); }
+function trips() { const own = {}, out = []; let last = null;
+  entries().forEach(e => { if (e[1].ch) return (own[e[1].ch] ||= []).push(e); const gap = last ? (Date.parse(e[1].d) - Date.parse(last.at(-1)[1].d))/864e5 : 99; if (gap <= 1) last.push(e); else out.push(last = [e]); });
+  return [...out, ...Object.values(own)].sort((a,c) => order(c[0], a[0])); }
 const tripTitle = t => { const names = [...new Set(t.map(e => placeName(e[1])).filter(n => n && n !== HOME.name))]; return names.length ? names.slice(0,2).join(' & ') : t.some(e => hasGeo(e[1])) ? 'Unterwegs' : 'Momente'; };
 const tripDates = t => t[0][1].d === t.at(-1)[1].d ? longDate(t[0][1].d) : `${shortDate(t[0][1].d)} – ${longDate(t.at(-1)[1].d)}`;
 const tripKm = t => { const p = [HOME, ...t.map(e => e[1]).filter(hasGeo)]; return p.slice(1).reduce((s,x,i) => s + km(p[i], x), 0); };
 // Fein gezeichnete Karte: Punkte maßstäblich, Weg als gestrichelte Linie
 function routeMap(t, upto = Infinity) {
-  const stops = t.map((e,i) => ({ ...e[1], n:i+1 })).filter(hasGeo); if (!stops.length) return '';
+  const stops = t.map((e,i) => ({ ...e[1], n:i+1 })).filter(p => hasGeo(p) && !p.home); if (!stops.length) return '';
   const all = [HOME, ...stops], k = Math.cos(HOME.lat*Math.PI/180), xs = all.map(p => p.lon*k), ys = all.map(p => p.lat);
   const cx = (Math.min(...xs)+Math.max(...xs))/2, cy = (Math.min(...ys)+Math.max(...ys))/2, span_ = Math.max(Math.max(...xs)-Math.min(...xs), (Math.max(...ys)-Math.min(...ys))*1.45, .03);
   const P = p => [170 + (p.lon*k-cx)/span_*250, 115 - (p.lat-cy)/span_*250];
@@ -1327,30 +1365,78 @@ function routeMap(t, upto = Infinity) {
   </svg>`;
 }
 function albumBody() {
-  const editor = ([id,x]) => ui.edit === id ? `${inp('cap_'+id,'Was war schön?',2)}<select data-place="${esc(id)}"><option value="">${hasGeo(x) ? 'Ort ändern …' : 'Ort wählen …'}</option>${PLACES.map((p,i) => `<option value="${i}">${p.name}</option>`).join('')}<option value="here">Mein Standort jetzt</option></select>${row(act('capsave:'+esc(id),'Speichern'), b(false,`data-act="albdel:${esc(id)}"`,'Löschen'))}` : `<button class="textbtn" data-act="edit:${esc(id)}">${x.t ? 'Bearbeiten' : 'Text oder Ort ergänzen'}</button>`;
-  return card(`<h3>Eure Reise beginnt hier</h3><p class="small">Wählt mehrere Fotos aus. Aus Zeit und Ort entsteht ein Reisetagebuch, Start ist ${HOME.name}.</p><label class="filebtn">📷 Fotos hinzufügen<input type="file" id="albfoto" accept="image/*" multiple hidden></label>${ui.added ? `<p class="small">${ui.added}</p>` : ''}${fold('Damit der Ort mitkommt (iPhone)', '<p>Tippe in der Fotoauswahl oben auf <b>„Optionen“</b> und schalte <b>„Standort“</b> ein. Alternativ das Foto zuerst in „Dateien“ sichern und über „Datei auswählen“ laden.</p><p class="small">Ort und Fotos bleiben in eurer App. Es wird keine Karte aus dem Internet geladen.</p>')}`)
-    + (trips().map((t,ti) => `<section class="trip"><div class="triphead"><small>${tripDates(t)}</small><h2>${esc(tripTitle(t))}</h2><p>${t.length} ${t.length === 1 ? 'Moment' : 'Momente'}${tripKm(t) >= .3 && t.some(e => hasGeo(e[1])) ? ` · rund ${kmText(tripKm(t))}` : ''}</p></div>${routeMap(t)}${row(act('story:'+ti,'▶ Reise ansehen'))}
-      <ol class="log">${t.map(e => { const [id,x] = e; return `<li>${x.photo ? `<img data-photo="${esc(id)}" alt="">` : ''}<small>${shortDate(x.d)}${x.time ? ' · ' + esc(x.time) : ''}${placeName(x) ? ' · ' + esc(placeName(x)) : ''}</small>${x.t ? `<p>${esc(x.t)}</p>` : ''}${editor(e)}</li>`; }).join('')}</ol></section>`).join('') || '<p class="stoa">Noch keine Reise. Ein Spaziergang am Kanal zählt auch.</p>')
-    + card(`<h3>💾 Sicherung</h3><p class="small">Speichert alle Einträge und Fotos in einer Datei, auch deine privaten Notizen von diesem Handy.</p>${row(act('backup','Sicherung speichern'))}<label class="filebtn">Sicherung wiederherstellen<input type="file" id="restore" accept=".json,application/json" hidden></label>${store.get('backup') ? `<p class="small">Zuletzt gesichert: ${longDate(store.get('backup'))}</p>` : ''}`, 'sage');
+  const pick_ = (ch, label, cls = 'filebtn') => `<label class="${cls}">${label}<input type="file" data-chap="${esc(ch)}" accept="image/*" multiple hidden></label>`;
+  const where = ui.chwhere || 'weg';
+  const add = card(`<h3>＋ Neues Kapitel</h3><p class="small">Ein Ausflug, ein Urlaub oder ein ganz normaler Tag zuhause.</p>${inp('chname','Titel, z. B. Erste Woche zuhause',1)}${chips('data-act','chwhere:'+where,[['chwhere:heim','🏠 Zuhause'],['chwhere:weg','🧭 Unterwegs']])}${pick_('new','📷 Fotos wählen')}${ui.added ? `<p class="small">${ui.added}</p>` : ''}
+    ${where === 'weg' ? fold('Damit der Ort mitkommt (iPhone)', '<p>In der Fotoauswahl oben auf <b>„Optionen“</b> tippen und <b>„Standort“</b> einschalten. Fehlt der Ort, könnt ihr ihn danach auf der Karte setzen.</p>') : ''}
+    <p class="small">🔒 ${LIVE ? 'Die Fotos liegen in eurem Online-Speicher bei Google, mit Zugang nur für euch beide. Das ist nicht Ende-zu-Ende verschlüsselt.' : 'Die Fotos bleiben nur auf diesem Handy.'} Seid ihr unsicher oder wollt etwas weitergeben, nehmt am besten Bilder ohne Gesicht: kleine Hände, Füße, von hinten.</p>`);
+  const leg = (from, x, first) => { const d = hasGeo(from) && hasGeo(x) ? km(from, x) : null;
+    const text = x.home && (first || from?.home) ? '' : d === null || d < .05 ? '' : `${kmText(d)}${first ? ' von ' + HOME.name : ''}`;
+    return first && !text ? '' : `<li class="leg">${text ? `<span>${text}</span>` : ''}</li>`; };
+  const moment = ([id,x]) => { const open = ui.open === id, place = x.home ? 'Zuhause' : placeName(x);
+    return `<li class="shot"><div class="frame"><button class="photo" data-act="open:${esc(id)}" aria-expanded="${open}" aria-label="Notiz zum Foto">${x.photo ? `<img data-photo="${esc(id)}" alt="">` : ''}${x.t && !open ? '<i>✎</i>' : ''}</button><button class="bin" data-act="albdel:${esc(id)}" aria-label="Foto löschen">🗑️</button></div>
+      <small>${shortDate(x.d)}${x.time ? ' · ' + esc(x.time) : ''}${place ? ' · ' + esc(place) : ''}</small>
+      ${!hasGeo(x) ? `<div class="noplace"><button data-act="map:${esc(id)}">📍 Ort auf Karte setzen</button><button data-act="home:${esc(id)}">🏠 Zuhause</button></div>` : ''}
+      ${open ? `<div class="note">${x.t && ui.noteEdit !== id ? `<p>${esc(x.t)}</p>` : inp('cap_'+id,'Was war schön?', 2) + row(act('capsave:'+esc(id),'Notiz speichern'))}<div class="noplace">${x.t && ui.noteEdit !== id ? `<button data-act="noteedit:${esc(id)}">✎ Notiz ändern</button>` : ''}<button data-act="map:${esc(id)}">📍 Ort ändern</button>${x.home ? '' : `<button data-act="home:${esc(id)}">🏠 Zuhause</button>`}</div></div>` : ''}</li>`; };
+  const chapter = (t, ti) => { const title = chTitle(t), dist = tripKm(t.filter(e => !e[1].home)), away = t.some(e => hasGeo(e[1]) && !e[1].home);
+    let prev = HOME;
+    const list = t.map((e,i) => { const out = leg(prev, e[1], i === 0) + moment(e); prev = e[1]; return out; }).join('');
+    return `<section class="trip"><div class="triphead"><small>${tripDates(t)}</small><h2>${esc(title)}</h2><p>${t.length} ${t.length === 1 ? 'Foto' : 'Fotos'}${away && dist >= .3 ? ` · rund ${kmText(dist)}` : ''}</p></div>${routeMap(t)}
+      <ol class="route">${list}</ol>
+      <div class="chfoot">${row(act('story:'+ti,'▶ Ansehen'))}${pick_(t[0][1].ch || 'auto:'+ti,'＋ Fotos dazu')}${ui.rename === ti ? inp('rename','Neuer Titel',1) + row(act('rensave:'+ti,'Titel speichern')) : ''}<div class="noplace"><button data-act="ren:${ti}">Titel ändern</button><button data-act="chdel:${ti}">Kapitel löschen</button></div></div></section>`; };
+  return add + (trips().map(chapter).join('') || '<p class="stoa">Noch kein Kapitel. Auch ein stiller Nachmittag zuhause zählt.</p>')
+    + card(`<h3>💾 Sicherung</h3><p class="small">Speichert alle Einträge und Fotos in einer Datei, auch deine privaten Notizen von diesem Handy. Die Datei ist nicht verschlüsselt, also nicht weitergeben.</p>${row(act('backup','Sicherung speichern'))}<label class="filebtn">Sicherung wiederherstellen<input type="file" id="restore" accept=".json,application/json" hidden></label>${store.get('backup') ? `<p class="small">Zuletzt gesichert: ${longDate(store.get('backup'))}</p>` : ''}`, 'sage');
 }
+const chTitle = t => data.chapters?.[t[0][1].ch]?.name || (t.every(e => e[1].home) ? 'Zuhause' : tripTitle(t));
+// Ein Kapitel ohne eigenen Eintrag (ältere Fotos) bekommt beim Bearbeiten einen
+function ensureChapter(ti) {
+  const t = trips()[ti], have = t[0][1].ch; if (have) return have;
+  const ch = 'k' + Date.now().toString(36);
+  put({ chapters:{ [ch]:{ name:chTitle(t) } }, album:Object.fromEntries(t.map(([id]) => [id, { ch }])) });
+  return ch;
+}
+// --- Karte zum Ort setzen (Kartenbilder von OpenStreetMap, erst nach Zustimmung)
+let pin = null;
+function openMap(id) {
+  if (!store.get('mapok')) { if (!confirm('Für die Karte werden Kartenbilder von OpenStreetMap aus dem Internet geladen. Deren Server sieht dabei eure IP-Adresse und den Kartenausschnitt, aber keine Fotos. Karte laden?')) return; store.set('mapok', true); }
+  const x = data.album[id], near = hasGeo(x) ? x : entries().map(e => e[1]).filter(e => e.ch === x.ch && hasGeo(e)).at(-1) || HOME;
+  pin = { id, lat:near.lat, lon:near.lon, z:12 };
+  const el = document.createElement('div'); el.id = 'picker';
+  el.innerHTML = `<div class="pickhead">Schiebt die Karte, bis die Nadel richtig sitzt.</div><div id="tiles"></div><b class="needle">📍</b><div class="zoom"><button data-act="zoom:1" aria-label="Näher">＋</button><button data-act="zoom:-1" aria-label="Weiter weg">－</button></div><a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a><div class="pickfoot"><button data-act="mapoff">Abbrechen</button><button data-act="mapgps">🎯 Mein Standort</button><button class="on" data-act="mapset">Hier setzen</button></div>`;
+  document.body.append(el); drawMap();
+  const box = $('tiles'); let from = null;
+  box.onpointerdown = e => { from = { x:e.clientX, y:e.clientY, c:project(pin) }; box.setPointerCapture(e.pointerId); };
+  box.onpointermove = e => { if (!from) return; unproject(from.c.x - (e.clientX-from.x), from.c.y - (e.clientY-from.y)); drawMap(); };
+  box.onpointerup = box.onpointercancel = () => from = null;
+}
+const project = p => { const s = 256*2**pin.z, r = p.lat*Math.PI/180; return { x:(p.lon+180)/360*s, y:(1 - Math.log(Math.tan(r) + 1/Math.cos(r))/Math.PI)/2*s }; };
+function unproject(x, y) { const s = 256*2**pin.z; pin.lon = x/s*360 - 180; pin.lat = Math.atan(Math.sinh(Math.PI*(1 - 2*Math.min(s-1, Math.max(1, y))/s)))*180/Math.PI; }
+function drawMap() {
+  const box = $('tiles'); if (!box) return; const w = box.clientWidth, h = box.clientHeight, c = project(pin), left = c.x - w/2, top = c.y - h/2, n = 2**pin.z, keep_ = new Set();
+  for (let tx = Math.floor(left/256); tx <= Math.floor((left+w)/256); tx++) for (let ty = Math.floor(top/256); ty <= Math.floor((top+h)/256); ty++) {
+    if (ty < 0 || ty >= n) continue; const key = `${pin.z}/${((tx%n)+n)%n}/${ty}`; keep_.add(key);
+    let img = box.querySelector(`img[data-key="${key}"]`);
+    if (!img) { img = new Image(); img.dataset.key = key; img.alt = ''; img.draggable = false; img.referrerPolicy = 'strict-origin-when-cross-origin'; img.src = `https://tile.openstreetmap.org/${key}.png`; box.append(img); }
+    img.style.transform = `translate(${Math.round(tx*256-left)}px,${Math.round(ty*256-top)}px)`;
+  }
+  box.querySelectorAll('img').forEach(i => { if (!keep_.has(i.dataset.key)) i.remove(); });
+}
+function closeMap() { document.getElementById('picker')?.remove(); pin = null; }
+function setPlace(id, lat, lon) { put({ album:{ [id]:{ lat:+lat.toFixed(5), lon:+lon.toFixed(5), place:'', home:false } } }); }
 let story = null;
 function showStory() {
   document.getElementById('full')?.remove();
   const t = trips()[story.trip]; if (!t) return;
-  const i = story.i, [id,x] = t[i], prev = [HOME, ...t.slice(0,i).map(e => e[1]).filter(hasGeo)].at(-1), where = placeName(x), when = x.time ? `um ${x.time} Uhr` : '';
+  const i = story.i, [id,x] = t[i], prev = [HOME, ...t.slice(0,i).map(e => e[1]).filter(hasGeo)].at(-1), where = x.home ? '' : placeName(x), when = x.time ? `um ${x.time} Uhr` : '';
   let text = i === 0 ? `Los ging es am ${longDate(x.d)}${when ? ' ' + when : ''}` : x.d !== t[i-1][1].d ? `Am nächsten Tag${when ? ' ' + when : ''} ging es weiter` : `${when ? 'Um ' + x.time + ' Uhr' : 'Dann'} ging es weiter`;
   if (where) text += ` in Richtung ${where}`; text += '.';
-  if (hasGeo(x)) { const dist = km(prev, x); if (dist >= .1) text += ` ${kmText(dist)} Luftlinie ${i === 0 ? 'von ' + HOME.name : 'seit dem letzten Halt'}.`; }
+  if (x.home) text = `Zuhause, am ${longDate(x.d)}${when ? ' ' + when : ''}.`;
+  if (hasGeo(x) && !x.home) { const dist = km(prev, x); if (dist >= .1) text += ` ${kmText(dist)} Luftlinie ${i === 0 ? 'von ' + HOME.name : 'seit dem letzten Halt'}.`; }
   const el = document.createElement('div'); el.id = 'full'; el.className = 'story';
-  el.innerHTML = `<div class="storybar">${t.map((_,n) => `<i class="${n <= i ? 'on' : ''}"></i>`).join('')}</div><div class="storyin">${routeMap(t, i+1)}${x.photo ? `<img data-photo="${esc(id)}" alt="">` : ''}<p class="narr">${esc(text)}</p>${x.t ? `<p class="cap">„${esc(x.t)}“</p>` : ''}${hasGeo(x) ? `<a href="https://maps.apple.com/?ll=${Number(x.lat)},${Number(x.lon)}&q=Foto" target="_blank" rel="noopener">In Karten öffnen</a>` : ''}</div>
+  el.innerHTML = `<div class="storybar">${t.map((_,n) => `<i class="${n <= i ? 'on' : ''}"></i>`).join('')}</div><div class="storyin">${routeMap(t, i+1)}${x.photo ? `<img data-photo="${esc(id)}" alt="">` : ''}<p class="narr">${esc(text)}</p>${x.t ? `<p class="cap">„${esc(x.t)}“</p>` : ''}${hasGeo(x) && !x.home ? `<a href="https://maps.apple.com/?ll=${Number(x.lat)},${Number(x.lon)}&q=Foto" target="_blank" rel="noopener">In Karten öffnen</a>` : ''}</div>
     <div class="storyfoot"><button data-act="step:-1" ${i === 0 ? 'disabled' : ''}>‹</button><button data-act="storyoff">Schließen</button><button data-act="step:1">${i === t.length-1 ? '✓' : '›'}</button></div>`;
   document.body.append(el); fillPhotos();
 }
-document.addEventListener('change', async e => {
-  const id = e.target.dataset?.place; if (!id) return; const v = e.target.value; e.target.blur();
-  if (v === 'here') navigator.geolocation?.getCurrentPosition(p => { put({ album:{ [id]:{ lat:+p.coords.latitude.toFixed(5), lon:+p.coords.longitude.toFixed(5), place:'' } } }); render(); }, () => toast('Standort nicht verfügbar.'));
-  else if (PLACES[v]) { const p = PLACES[v]; put({ album:{ [id]:{ lat:p.lat, lon:p.lon, place:p.name } } }); render(); }
-});
 function render() {
   if (busy) { dirty = true; return; }
   if (dragging) { dirty = true; return; }
@@ -1363,7 +1449,7 @@ function render() {
   if (view === 'video' || view === 'intro') html = views[view]();
   else if (loginNeeded) html = card(`<h2>Anmelden</h2><input id="mail" type="email" placeholder="E-Mail"><input id="pw" type="password" placeholder="Passwort"><p class="small">${esc(loginError)}</p><div class="row">${b(true,'data-login="1"','Anmelden')}</div>`);
   else html = ready ? views[view]() : 'Lädt …';
-  $('main').innerHTML = html + (['video','intro'].includes(view) ? '' : themeBar()) + '<p class="version">Version H15</p>';
+  $('main').innerHTML = html + (['video','intro'].includes(view) ? '' : themeBar()) + '<p class="version">Version H16</p>';
   fillPhotos();
   $('nav').style.display = ['video','intro'].includes(view) ? 'none' : '';
   const back = view === 'tools' && !!tool;
