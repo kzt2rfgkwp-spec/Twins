@@ -109,8 +109,8 @@ details{border-top:1px solid #f0eae0;padding:.55rem 0}summary{font-weight:700;cu
 .steps{display:flex;gap:4px;margin-bottom:10px}.steps i{flex:1;height:6px;border-radius:9px;background:#efe9df}.steps i.on{background:#a96a52}
 .nums{width:100%;border-collapse:collapse;font-size:.9rem}.nums td,.nums th{padding:4px;border-top:1px solid #f0eae0;text-align:left}
 header{padding-top:calc(14px + env(safe-area-inset-top))}
-nav{bottom:calc(30px + env(safe-area-inset-bottom));z-index:30}
-body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(30px + env(safe-area-inset-bottom));background:#f6f2eb;z-index:25}
+nav{bottom:calc(17px + env(safe-area-inset-bottom));z-index:30;transition:left .2s,right .2s,padding .2s}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(17px + env(safe-area-inset-bottom));background:#f6f2eb;z-index:25}
 main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 .version{text-align:center;font-size:.7rem;color:#a59d92;margin:18px 0 0}
 section.area{border-radius:26px;padding:0 14px 12px;margin:0 0 22px;border:2px solid var(--c);background:var(--bg);box-shadow:none}
@@ -209,6 +209,16 @@ html.dark{color-scheme:dark;background:#171412}
 html.dark .tiles button,html.dark .banner{background:color-mix(in srgb,var(--tile) 16%,#27231f)}
 html.dark input,html.dark textarea{background:#221f1b;color:#eee9e1}
 html.dark svg [fill="#faf7f1"]{fill:#26221e}html.dark svg [stroke="#efe9df"],html.dark svg [stroke="#e8ddc9"]{stroke:#4a433a}html.dark svg text[fill="#5d554a"]{fill:#cfc6b8}html.dark #cursor{stroke:#eee9e1}html.dark svg ellipse[fill="#e8ddc9"]{fill:#453d33}
+#nav.mini{left:calc(50% - 62px);right:calc(50% - 62px);padding:3px}
+#nav.mini button{display:none;margin:0!important;border:0;box-shadow:none;border-radius:99px;padding:.4rem .2rem;line-height:1.2;font-size:.75rem}
+#nav.mini button.on{display:block}
+#nav.mini button br{display:none}
+.row+.row{margin-top:8px}
+.datefield{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;font-size:.88rem}.datefield span{flex:1;min-width:0}.datefield input{width:150px;flex:0 0 150px;margin:0;min-height:40px}
+.song{white-space:pre-line;font:500 1.02rem/1.6 Fraunces,Georgia,serif}
+.swipe{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;border-radius:24px;padding:18px;margin:10px 0;background:linear-gradient(160deg,#f7e9df,#fbf5ee);border:1px solid #ece0d2;transition:transform .12s}
+.swipe p{font:600 1.5rem/1.35 Fraunces,Georgia,serif;margin:auto 0}.swipe small{color:#8a8073}.swipe .hints{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;font-weight:700;color:#8f533d}
+html.dark .swipe{background:linear-gradient(160deg,#35261f,#241f1b);border-color:#433a31}html.dark .swipe .hints{color:#d99a80}
 </style>
 </head>
 <body>
@@ -258,7 +268,7 @@ const today = () => ago(3), morning = () => ago(5);
 const sunday = (day = today()) => shift(day, -new Date(day+'T12:00').getDay());
 const store = { get(k){ try { return JSON.parse(localStorage.getItem('zw_'+k)); } catch { return null; } }, set(k,v){ try { localStorage.setItem('zw_'+k, JSON.stringify(v)); } catch {} } };
 const LIVE = !!(FIREBASE.apiKey && UIDS[0] && UIDS[1]);
-let cloud = null, data = {}, me = 'p1', view = store.get('seen') ? 'day' : 'video', ready = false, loginNeeded = false, loginError = '', sel = [], dirty = false, save, login;
+let cloud = null, data = {}, me = 'p1', view = store.get('seen') ? 'day' : 'intro', ready = false, loginNeeded = false, loginError = '', sel = [], dirty = false, save, login;
 const other = () => me === 'p1' ? 'p2' : 'p1';
 const name = p => data.names?.[p] || (p === 'p1' ? 'Elternteil 1' : 'Elternteil 2');
 const kids = () => [data.names?.k1, data.names?.k2].filter(Boolean).join(' und ') || 'euren zwei';
@@ -302,7 +312,7 @@ function introView() {
     <div class="row">${b(false,'data-go="day"','Überspringen')}</div>`;
 }
 function namesCard() {
-  return card(`<h2>Wer seid ihr?</h2>${[['p1','Elternteil 1'],['p2','Elternteil 2'],['k1','Erstes Kind'],['k2','Zweites Kind']].map(([k,l]) => `<input data-name="${k}" placeholder="${l}" value="${esc(data.names?.[k] ?? preset[['p1','p2','k1','k2'].indexOf(k)])}">`).join('')}<div class="row">${b(true,'data-names="1"','Speichern')}</div>`);
+  return card(`<h2>Wer seid ihr?</h2>${[['p1','Elternteil 1'],['p2','Elternteil 2'],['k1','Erstes Kind'],['k2','Zweites Kind']].map(([k,l]) => `<input data-name="${k}" placeholder="${l}" value="${esc(data.names?.[k] ?? preset[['p1','p2','k1','k2'].indexOf(k)])}">`).join('')}<p class="small">Besondere Tage (freiwillig)</p>${dateInputs()}<div class="row">${b(true,'data-names="1"','Speichern')}</div>`);
 }
 const good = v => v === 'J' || v >= 4;
 function bear(x, fur, muzzle, she) {
@@ -339,7 +349,7 @@ function dayView() {
   if (!data.names?.p1) return namesCard();
   const got = data.notes?.[shift(morning(),-1)]?.[other()], mine = data.notes?.[today()]?.[me];
   return (LIVE ? '' : card(`<p class="small"><b>Probemodus:</b> Alles bleibt auf diesem Handy. Du bist <b>${esc(name(me))}</b>.</p><div class="row">${b(false,'data-switch="1"','Person wechseln')}</div>`))
-    + bearCard() + askCard() + akkuCard()
+    + upcomingCard() + datesHint() + bearCard() + askCard() + akkuCard()
     + (data.date?.every && nextText() ? card(`<p>🗓️ Euer nächster Abend: <b>${nextText()}</b></p>`) : '')
     + card(`<h2>💌 Zettel</h2>${got ? `<p><b>${esc(name(other()))}:</b> ${esc(got)}</p>` : ''}<div class="row">${b(true,'data-go="note"', mine ? 'Zettel ändern' : 'Zettel für ' + esc(name(other())) + ' schreiben')}</div>`)
     + `<div id="qs">${questions()}</div>`;
@@ -356,7 +366,7 @@ function calView() {
   const leaf = shown === 0 ? `<div class="leafhead">Euer Abreißkalender</div><p class="big">60</p><p>Tage für euch und ${esc(kids())}.</p>`
     : `<div class="leafhead">Blatt ${shown} von 60</div><p class="small">${d.toLocaleDateString('de-DE',{weekday:'long'}) + ' · ' + d.toLocaleDateString('de-DE',{month:'long', year:'numeric'})}</p><p class="big">${d.getDate()}</p>
       <div class="box sage"><p class="small">Das macht Hoffnung</p><p>${LEAF[shown-1][0]}</p><p class="small">📖 ${LEAF[shown-1][1]}</p></div><div class="box sand"><p class="small">Zum Nachdenken</p><p>${ASK[shown-1]}</p></div>`;
-  return `<div id="leaf">${leaf}</div><div class="row">${max > 0 && shown > 1 ? b(false,'data-cal="back"','‹ Zurückblättern') : ''}${back ? b(false,'data-cal="now"','Zum neuesten') : ''}${!torn && n <= 60 ? b(true,'data-cal="tear"','Blatt abreißen ✂️') : ''}</div>`;
+  return upcomingCard() + `<div id="leaf">${leaf}</div><div class="row">${max > 0 && shown > 1 ? b(false,'data-cal="back"','‹ Zurückblättern') : ''}${back ? b(false,'data-cal="now"','Zum neuesten') : ''}${!torn && n <= 60 ? b(true,'data-cal="tear"','Blatt abreißen ✂️') : ''}</div>` + socialCard();
 }
 const weekSet = sun => WEEKS[Math.max(0, Math.round((Date.parse(sun) - Date.parse(sunday(data.start || today()))) / 6048e5)) % WEEKS.length];
 function weekView() {
@@ -366,7 +376,7 @@ function weekView() {
   return reveal + card(`<h2>Fragen dieser Woche</h2><p class="small">Freiwillig. ${esc(name(other()))} sieht deine Antworten erst am Sonntag, dann kommen auch neue Fragen.</p>${weekSet(now).map((t,i) => `<div class="q"><b>${t}</b><textarea data-week="f${i}" rows="2">${esc(w['f'+i])}</textarea></div>`).join('')}<p class="small">Ist etwas dringend, sag es direkt und warte nicht bis Sonntag.</p>`)
     + card(`<h3>Wenn es schwer bleibt</h3><p class="small">Hält ein Stimmungstief länger als zwei Wochen an, sprecht mit Hebamme, Ärztin oder Arzt. Das kann Mütter und Väter treffen. Bei Gedanken, sich oder den Kindern etwas anzutun: sofort 112. Zum Reden, Tag und Nacht: Telefonseelsorge 0800 111 0 111.</p>`, 'sage') + stoa(3);
 }
-const extras = () => `<div class="row">${b(false,'data-go="video"','Video und Einführung ansehen')}</div>`;
+const extras = () => card(`<h2>💝 ${preset.length > 1 ? 'Für ' + esc(preset[0]) + ' und ' + esc(preset[1]) : 'Für euch'}</h2><p>${esc(GIFT.text)}</p><p class="small">${esc(GIFT.from)}</p><div id="vbox"><video controls playsinline preload="metadata">${VIDEO.map(v => `<source src="${v}" type="video/mp4">`).join('')}</video></div>`, 'sand') + row(b(false,'data-go="intro"','Einführung ansehen'), b(false,'data-go="dates"','Besondere Tage'));
 const num = v => v === 'J' ? 1 : v === 'N' ? 0 : v > 0 ? (v-1)/4 : null;   // "–" und leer zählen nicht
 const avg = a => { const v = a.filter(x => x !== null); return v.length ? v.reduce((x,y) => x+y, 0)/v.length : null; };
 const span = (from, n) => [...Array(n)].map((_,i) => shift(today(), -(from+i)));
@@ -412,12 +422,12 @@ function lookView() {
     + usageCard() + extras();
 }
 // ===== Werkzeuge =====
-const TOOLS = [['atem','🫁','Beruhigung','#e4eef0'],['medi','🕯️','Meditation','#ebe6f2'],['pause','☕','Pause','#f6ecdd'],['achtsam','🌸','Achtsamkeit','#f7e6ea'],
+const TOOLS = [['atem','🫁','Beruhigung','#e4eef0'],['medi','🕯️','Meditation','#ebe6f2'],['pause','☕','Pause','#f6ecdd'],['detox','📵','Social-Media-Pause','#e4e9f0'],['achtsam','🌸','Achtsamkeit','#f7e6ea'],
   ['dank','🙏','Dankbarkeit','#fbf0d9'],['gelassen','🌊','Gelassenheit','#e0edf2'],['genug','🍃','Genügsamkeit','#e6efe2'],['ort','🏝️','Sicherer Ort','#e3f0ea'],
   ['reden','💬','Kommunikation','#f3e4dc'],['mediator','🤝','Mediator','#efe5d6'],['abend','🗓️','Fester Abend','#eae4f0'],['album','📸','Album & Sicherung','#f3e7dd'],['angebote','🤱','Eltern-Angebote','#f6e4e4'],
-  ['spiel','🎲','Spiele','#fdeecb'],['listen','🛒','Einkauf & To-do','#e6ebf3'],['medien','📚','Lesen & Schauen','#e9e7df'],['stoa','🏛️','Stoisch denken','#ebe8e2']];
+  ['spiel','🎲','Spiele','#fdeecb'],['listen','🛒','Einkauf & To-do','#e6ebf3'],['medien','📚','Lesen & Schauen','#e9e7df'],['lieder','🎶','Lieder & Spiele','#f8e8d8'],['stoa','🏛️','Stoisch denken','#ebe8e2']];
 const toolName = k => TOOLS.find(t => t[0] === k)?.[2] || k;
-const GROUPS = [['Alltag & Wissen',['listen','angebote','medien']], ['Zur Ruhe kommen',['atem','medi','pause','achtsam']],['Innere Haltung',['dank','gelassen','genug','ort','stoa']],['Wir zwei',['reden','mediator','abend','album','spiel']]];
+const GROUPS = [['Alltag & Wissen',['listen','lieder','angebote','medien']], ['Zur Ruhe kommen',['atem','medi','pause','achtsam','detox']],['Innere Haltung',['dank','gelassen','genug','ort','stoa']],['Wir zwei',['reden','mediator','abend','album','spiel']]];
 let tool = null, game = null, busy = false, timers = [], ac = null, nodes = [], lock = null;
 const later = (f, ms) => timers.push(setTimeout(f, ms));
 const pick = a => a[Math.floor(Math.random()*a.length)];
@@ -706,17 +716,10 @@ function newGame(g) {
 }
 function flash(seq, i = 0) { if (i >= seq.length) { G.wait = false; G.msg = 'Du bist dran.'; return render(); }
   later(() => { G.lit = seq[i]; tone([262,330,392,523][seq[i]], .08, .02, .35); render(); later(() => { G.lit = null; render(); flash(seq, i+1); }, 420); }, 320); }
-const GAMES = [['Zu zweit',[['kennen','💘 Kennst du mich?'],['wer','👉 Wer von uns?'],['lieber','🤔 Lieber dies oder das?'],['story','📖 Geschichte erfinden'],['wuerfel','🎲 Gesten-Würfel'],['ttt','❌ Keks gegen Muffin'],['blitz','⏱️ Kategorien-Blitz'],['emoji','🧩 Emoji-Rätsel']]],['Für dich allein',[['memory','🃏 Memory'],['simon','🌈 Farbfolge merken'],['reakt','⚡ Blitzreaktion'],['blasen','🫧 Blasen platzen']]]];
+const GAMES = [['Zu zweit',[['kennen','💘 Kennst du mich?'],['wer','👉 Wer von uns?'],['werbinich','🕵️ Wer bin ich?'],['lieber','🤔 Lieber dies oder das?'],['story','📖 Geschichte erfinden'],['wuerfel','🎲 Gesten-Würfel'],['ttt','❌ Keks gegen Muffin'],['blitz','⏱️ Kategorien-Blitz'],['emoji','🧩 Emoji-Rätsel']]],['Für dich allein',[['memory','🃏 Memory'],['simon','🌈 Farbfolge merken'],['reakt','⚡ Blitzreaktion'],['blasen','🫧 Blasen platzen']]]];
 function gameView() {
   const back = row(b(false,'data-game=""','‹ Alle Spiele')), o = other();
-  if (game === 'kennen') { const mine = data.game?.self?.[me] || {}, guess = data.game?.guess?.[me] || {}, theirs = data.game?.self?.[o] || {};
-    const block = (title, cur, kind) => card(`<h3>${title}</h3>${KNOW.map((k,i) => `<div class="row">${k.map((l,v) => b(cur[i] === v, `data-${kind}="${i}" data-v="${v}"`, l)).join('')}</div>`).join('')}`);
-    const full = x => KNOW.every((_,i) => x[i] !== undefined && x[i] !== null);
-    return block('Wie tickst du?', mine, 'self') + block(`Was meinst du, wie tickt ${esc(name(o))}?`, guess, 'guess') + card(full(theirs) && full(guess) ? `<h2>${KNOW.filter((_,i) => guess[i] === theirs[i]).length} von ${KNOW.length} richtig</h2><p>Redet über das, was euch überrascht hat.</p>` : `<p>Das Ergebnis erscheint, sobald ${esc(name(o))} über sich geantwortet hat und du alles getippt hast.</p>`, 'sand') + back; }
-  if (game === 'wer') { const mine = data.game?.who?.[me] || {}, theirs = data.game?.who?.[o] || {};
-    const same = WHO.filter((_,i) => mine[i] && mine[i] === theirs[i]).length, both = WHO.filter((_,i) => mine[i] && theirs[i]).length;
-    return card(`<h2>Wer von uns?</h2>${WHO.map((q,i) => `<div class="q"><b>${q}</b><div class="row">${['p1','p2'].map(p => b(mine[i] === p, `data-who="${i}" data-v="${p}"`, esc(name(p)))).join('')}</div></div>`).join('')}<p>${both ? `Einig bei ${same} von ${both}.` : 'Sobald ihr beide getippt habt, seht ihr, wo ihr euch einig seid.'}</p>`) + back; }
-  if (game === 'lieber') return card(`<h2>Lieber dies oder das?</h2><p class="draw">${G.q || 'Beide antworten gleichzeitig auf drei.'}</p>${row(act('g:lieber','Neue Frage'))}`) + back;
+  if (['kennen','wer','lieber','werbinich'].includes(game)) return swipeGame(back);
   if (game === 'story') return card(`<h2>Geschichte erfinden</h2><p class="draw">${G.q || 'Zieht einen Anfang und erzählt abwechselnd je einen Satz.'}</p>${row(act('g:story','Neuer Anfang'))}`) + back;
   if (game === 'wuerfel') return card(`<h2>🎲 Kleine Gesten</h2><p class="big">🎲</p><p>${dice || 'Würfelt und macht, was kommt.'}</p>${row(b(true,'data-roll="1"','Würfeln'))}`) + back;
   if (game === 'ttt') { const w = winner(G.f), fullb = G.f.every(Boolean);
@@ -763,7 +766,7 @@ function toolBody() {
     return card(`${chips('data-act','breath:'+m, [['breath:kasten','Kasten 4-4-4-4'],['breath:seufzer','Seufzer'],['breath:ruhig','4 ein, 6 aus']])}<div class="box4"><div id="bfill"></div>${m === 'kasten' ? '<i id="bdot"></i>' : ''}<span id="bcount"></span></div><h2 id="bword" style="text-align:center">Bereit?</h2>${row(b(true,'data-breathe="1"','Start'), b(false,'data-stop="1"','Stopp'))}<p class="small">Viele beruhigt das. In einer Studie (Balban 2023) hob die Seufzer-Atmung die Stimmung stärker als andere Muster. Wird dir schwindlig, atme normal weiter. Für den Ton den Lautlos-Modus ausschalten. Beim iPhone vibriert der Browser nicht.</p>`); }
   if (tool === 'medi') return card(`<h3>Worauf möchtest du achten?</h3>${chips('data-act','med:'+(ui.med || 'atem'), MEDI.map(m => ['med:'+m[0], m[1]]))}<p class="small">${MEDI.find(m => m[0] === (ui.med || 'atem'))[2]}</p><h3>Klang</h3>${chips('data-act','sound:'+(ui.sound || 'regen'), SOUNDS.map(x => ['sound:'+x[0], x[1]]))}<h3>Bild</h3>${chips('data-act','vis:'+(ui.vis || 'kreis'), VIS.map(x => ['vis:'+x[0], x[1]]))}<h3>Dauer</h3>${chips('data-act','min:'+(ui.min || 5), [1,3,5,10,20].map(n => ['min:'+n, n+' Min.']))}${row(b(true,'data-meditate="1"','▶ Im Vollbild starten'))}<p class="small">Keine Stimme, nur Klang und Bild. Bleibt das Display an, läuft auch der Ton weiter.</p>`);
   if (tool === 'pause') return drawCard('pause','Welche Pause heute?',null,'Pause ziehen') + card(Object.entries(PAUSE).map(([k,v]) => fold(`${k} <span class="count">${v.length}</span>`, v.map(t => `<p>• ${t}</p>`).join(''))).join('')) + card(`<h3>🆘 Wenn das Schreien zu viel wird</h3><p>Leg das Baby sicher auf den Rücken ins Bettchen, geh kurz aus dem Zimmer und atme. Schau nach ein paar Minuten wieder nach. <b>Niemals schütteln.</b> Hol dir Hilfe.</p>`, 'sage') + doneRow('pause');
-  if (tool === 'achtsam') return drawCard('mind','Übung des Augenblicks',null,'Übung ziehen') + card(`<p class="small">Achtsamkeit ist gut erforscht, diese kleinen Übungen einzeln nicht.</p>${MINDFUL.map(m => fold(m[0], `<p>${m[1]}</p>`)).join('')}`) + doneRow('achtsam');
+  if (tool === 'achtsam') return drawCard('mind','Übung des Augenblicks',null,'Übung ziehen') + card(`<h3>👶 Mit Kind</h3>${WITHKID.map(m => fold(m[0], `<p>${m[1]}</p>`)).join('')}`, 'sand') + card(`<p class="small">Achtsamkeit ist gut erforscht, diese kleinen Übungen einzeln nicht.</p>${MINDFUL.map(m => fold(m[0], `<p>${m[1]}</p>`)).join('')}`) + doneRow('achtsam');
   if (tool === 'dank') return drawCard('thanks','Dank-Impuls',null,'Neue Frage') + card(`<h3>🫙 Euer Dankglas</h3><div class="jar">${list('dank').slice(-24).map((_,i) => `<i style="--h:${(i*47)%360}"></i>`).join('')}</div>${inp('dankin','Heute bin ich dankbar für …',2)}${row(act('save:dank','Ins Glas'), act('draw:jar','Zettel ziehen', false))}<p class="draw">${esc(ui.draw_jar || '')}</p>${history('dank','Alle Zettel')}<p class="small">Bleibt nur auf deinem Handy.</p>`)
     + card(`<h3>💌 Dank an ${esc(name(other()))}</h3>${inp('thx','Danke, dass du …')}${row(act('thx','Als Zettel schicken'))}<p class="small">${esc(name(other()))} sieht ihn morgen früh.</p>`) + card(`${fold('Dank-ABC','<p>Nehmt einen Buchstaben und findet drei Dinge damit, für die ihr dankbar seid.</p>')}${fold('Das Gegenteil denken','<p>Stell dir vor, etwas Selbstverständliches wäre weg. Was fehlt dir sofort?</p>')}${fold('Dank-Spaziergang','<p>Bei jeder Straßenecke eine Sache nennen.</p>')}`);
   if (tool === 'gelassen') { const c = ui.circle || { in:[], out:[] };
@@ -783,17 +786,36 @@ function toolBody() {
   if (tool === 'spiel') return gameView();
   if (tool === 'listen') return listsView();
   if (tool === 'album') return albumBody();
+  if (tool === 'detox') return detoxBody();
+  if (tool === 'lieder') return liederBody();
   if (tool === 'medien') return medienBody();
   return '';
 }
 function toolsView() {
   if (!tool) return `<div class="toolhead">${scoreCard()}</div>` + GROUPS.map(g => `<h3 class="group">${g[0]}</h3><div class="grid tiles">${g[1].map(k => { const t = TOOLS.find(x => x[0] === k); return `<button data-tool="${k}" style="--tile:${t[3]}"><span>${t[1]}</span>${t[2]}</button>`; }).join('')}</div>`).join('') + stoa(1);
   const t = TOOLS.find(x => x[0] === tool);
-  return `<div class="banner" style="--tile:${t[3]}"><span>${t[1]}</span><h2>${t[2]}</h2></div>` + toolBody() + (['stoa','spiel','album'].includes(tool) ? '' : stoa(TOOLS.indexOf(t)))
+  return `<div class="banner" style="--tile:${t[3]}"><span>${t[1]}</span><h2>${t[2]}</h2></div>` + toolBody() + (['stoa','spiel','album','lieder'].includes(tool) ? '' : stoa(TOOLS.indexOf(t)))
     + row(b(false,'data-tool=""','‹ Alle Tools'));
 }
 function actClick(a) {
-  const [cmd, x, y] = a.split(':'), rest = a.slice(cmd.length+1);
+  const [cmd, x, y, z] = a.split(':'), rest = a.slice(cmd.length+1);
+  if (cmd === 'k') { if (x === 'reset') put({ game:{ self:{ [me]:Object.fromEntries(KNOW.map((_,i) => [i,null])) }, guess:{ [me]:Object.fromEntries(KNOW.map((_,i) => [i,null])) } } }); else put({ game:{ [x]:{ [me]:{ [y]:Number(z) } } } }); return; }
+  if (cmd === 'w') { put({ game:{ who:{ [me]: x === 'reset' ? Object.fromEntries(WHO.map((_,i) => [i,null])) : { [x]:y } } } }); return; }
+  if (cmd === 'wc') { ui.wc = x; return; }
+  if (cmd === 'wstart') { G = { deck:deck(ui.wc || 'mix'), i:0, score:0 }; return; }
+  if (cmd === 'wn') { G.score += Number(x); G.i++; return; }
+  if (cmd === 'wend') { G = {}; return; }
+  if (cmd === 'dates') { put({ dates:readDates() }); view = 'day'; toast('Gespeichert.'); return; }
+  if (cmd === 'nodates') { store.set('nodates', 1); return; }
+  if (cmd === 'detox') { const o = BREAKS.find(v => v[0] === x), now = new Date(), end = new Date(now);
+    if (x === 'abend') end.setHours(24,0,0,0); else if (x === 'we') end.setTime(now.getTime() + 2*864e5); else end.setTime(now.getTime() + o[2]*864e5);
+    store.set('detox', { label:o[1], end:end.getTime() }); return; }
+  if (cmd === 'detoxstop') { store.set('detox', null); return; }
+  if (cmd === 'detoxdone') { store.set('detox', null); used('detox'); return; }
+  if (cmd === 'songsave') { const title = val('songtitle'), text = val('songtext'), img = ui.songphoto; if (!title) return toast('Gib dem Eintrag einen Titel.'); const id = Date.now().toString(36);
+    const ok = () => { put({ songs:{ [id]:{ title, text, photo:!!img } } }); drafts.songtitle = drafts.songtext = ''; ui.songphoto = null; render(); };
+    if (img) photos.put(id, img).then(ok, () => toast('Foto konnte nicht gespeichert werden.')); else ok(); return; }
+  if (cmd === 'songdel') { if (confirm('Eintrag löschen?')) { put({ songs:{ [x]:null } }); photos.del(x); } return; }
   if (['ttt','g','simon','react'].includes(cmd)) return gameAct(cmd, x);
   if (cmd === 'breath' || cmd === 'med' || cmd === 'sound' || cmd === 'vis') { stopAll(); ui[cmd] = x; }
   else if (cmd === 'min') ui.min = Number(x);
@@ -909,7 +931,7 @@ const PRIVATE = k => /^(dank|ort|wunsch|torn|genug_\d{4}-\d\d-\d\d)$/.test(k);
 async function backup() {
   const local = {}; Object.keys(localStorage).forEach(k => { if (k.startsWith('zw_') && PRIVATE(k.slice(3))) local[k.slice(3)] = store.get(k.slice(3)); });
   const pics = {}; let missing = 0;
-  for (const [id,x] of albumList()) if (x.photo) { try { const img = await photos.get(id); if (img) pics[id] = img; else missing++; } catch { missing++; } }
+  for (const [id,x] of [...albumList(), ...Object.entries(data.songs || {})]) if (x?.photo) { try { const img = await photos.get(id); if (img) pics[id] = img; else missing++; } catch { missing++; } }
   const file = new File([JSON.stringify({ app:'kruemelfamilie', date:today(), data, local, photos:pics })], `Kruemelfamilie Sicherung ${today()}.json`, { type:'application/json' });
   const done = () => { store.set('backup', today()); toast(missing ? `Gesichert. ${missing} Foto(s) fehlen.` : 'Sicherung erstellt.'); render(); };
   if (navigator.canShare?.({ files:[file] })) { try { await navigator.share({ files:[file] }); done(); return; } catch (e) { if (e.name === 'AbortError') return; } }
@@ -924,10 +946,10 @@ async function restore(file) {
   put(s.data); toast('Wiederhergestellt.'); render();
 }
 document.addEventListener('change', async e => {
-  const t = e.target; if (t.id !== 'albfoto' && t.id !== 'restore') return;
+  const t = e.target; if (!['albfoto','songfoto','restore'].includes(t.id)) return;
   const file = t.files?.[0]; t.value = ''; t.blur(); if (!file) return;
   if (t.id === 'restore') return restore(file);
-  try { ui.photo = await shrink(file); } catch { toast('Dieses Bild konnte ich nicht lesen.'); }
+  try { ui[t.id === 'songfoto' ? 'songphoto' : 'photo'] = await shrink(file); } catch { toast('Dieses Bild konnte ich nicht lesen.'); }
   document.activeElement?.blur?.();
   render();
 });
@@ -939,20 +961,112 @@ function applyTheme() { const t = store.get('theme') || 'auto', dark = t === 'du
 darkQuery.addEventListener?.('change', applyTheme); applyTheme();
 const themeBar = () => { const t = store.get('theme') || 'auto'; return `<div class="themes">${[['auto','🌗 Automatisch'],['hell','☀️ Hell'],['dunkel','🌙 Dunkel']].map(([v,l]) => b(t === v, `data-act="theme:${v}"`, l)).join('')}</div>`; };
 
+// --- Besondere Tage
+const DATES = [['jahrestag','Jahrestag'],['hochzeit','Hochzeitstag'],['p1','Geburtstag Elternteil 1'],['p2','Geburtstag Elternteil 2'],['k1','Geburtstag erstes Kind'],['k2','Geburtstag zweites Kind']];
+const dateLabel = k => k === 'jahrestag' ? 'Euer Jahrestag' : k === 'hochzeit' ? 'Euer Hochzeitstag' : `Geburtstag ${data.names?.[k] || ''}`.trim();
+const dateInputs = () => DATES.map(([k,l]) => `<label class="datefield"><span>${esc(data.names?.[k] ? `Geburtstag ${data.names[k]}` : l)}</span><input type="date" data-date="${k}" value="${esc(data.dates?.[k] || '')}"></label>`).join('');
+const readDates = () => Object.fromEntries([...document.querySelectorAll('[data-date]')].map(i => [i.dataset.date, i.value || null]));
+function datesView() { return card(`<h2>Eure besonderen Tage</h2><p class="small">Alles freiwillig. Die App erinnert euch beim Öffnen daran.</p>${dateInputs()}${row(act('dates','Speichern'), b(false,'data-go="day"','Zurück'))}`); }
+function upcoming() {
+  const now = new Date(today()+'T12:00');
+  return Object.entries(data.dates || {}).filter(([,v]) => /^\d{4}-\d\d-\d\d$/.test(v || '')).map(([k,v]) => { const [y,m,d] = v.split('-').map(Number); let next = new Date(now.getFullYear(), m-1, d, 12); if (next < now) next = new Date(now.getFullYear()+1, m-1, d, 12);
+    return { k, days: Math.round((next - now)/864e5), years: next.getFullYear() - y }; }).filter(x => x.days <= 14 && x.years >= 0).sort((a,c) => a.days - c.days);
+}
+const upcomingCard = () => upcoming().length ? card(upcoming().map(x => `<p>🎉 <b>${esc(dateLabel(x.k))}</b> ${x.days === 0 ? 'ist heute!' : x.days === 1 ? 'ist morgen' : `in ${x.days} Tagen`}${x.years ? ` <span class="small">(${x.years}.)</span>` : ''}</p>`).join(''), 'sand') : '';
+const datesHint = () => data.dates || store.get('nodates') ? '' : card(`<h3>🎂 Eure besonderen Tage</h3><p class="small">Jahrestag, Hochzeitstag und Geburtstage eintragen.</p>${row(b(true,'data-go="dates"','Eintragen'), act('nodates','Später nicht mehr fragen', false))}`);
+
+// --- Social-Media-Pause
+const BREAKS = [['abend','Heute Abend',0],['tag','24 Stunden',1],['we','Wochenende',2],['woche','1 Woche',7]];
+const socialCard = () => card(`<h3>📵 Heute mal ohne Feed?</h3><p class="small">${store.get('detox') ? 'Eure Pause läuft. Du machst das gut.' : 'Schon ein Abend ohne Social Media schafft Platz für euch.'}</p>${row(b(false,'data-tool="detox"', store.get('detox') ? 'Zur Pause' : 'Pause starten'))}`, 'sage');
+function detoxBody() {
+  const d = store.get('detox'), left = d ? d.end - Date.now() : 0;
+  const head = !d ? card(`<h3>Wie lange?</h3><div class="wrap">${BREAKS.map(x => act('detox:'+x[0], x[1], false)).join('')}</div><p class="small">Gemeint sind Apps zum Scrollen. Nachrichten an Familie und Freunde bleiben erlaubt.</p>`)
+    : card(`<h2>📵 ${esc(d.label)}</h2><p class="draw">${left <= 0 ? 'Geschafft! 🎉' : left > 864e5 ? `Noch ${Math.ceil(left/864e5)} Tage` : `Noch ${Math.ceil(left/36e5)} Std.`}</p>${row(left <= 0 ? act('detoxdone','Abschließen') : act('detoxstop','Beenden', false))}${left > 0 ? '<p class="small">Abbrechen ist okay. Jede Stunde zählt.</p>' : ''}`, 'sand');
+  return head + card(`<h3>So klappt es leichter</h3>${['Apps vom Startbildschirm nehmen oder ausloggen.','Das Handy nachts außerhalb des Schlafzimmers laden, falls das Babyfon das erlaubt.','Beim Füttern: Musik, Hörbuch oder einfach schauen.','Sagt euch, wann ihr zum Handy greifen wolltet.','Eine Sache bereitlegen: Buch, Zettel, Kopfhörer.'].map(t => `<p>• ${t}</p>`).join('')}`)
+    + card(`<p class="small">In einer Studie mit 154 Erwachsenen (Lambert u. a. 2022) ging es denen, die eine Woche pausierten, besser als der Vergleichsgruppe: mehr Wohlbefinden, weniger Angst und Niedergeschlagenheit. Eltern wurden nicht gezielt untersucht, und andere Studien fallen gemischt aus.</p>`);
+}
+
+// --- Achtsamkeit mit Kind
+const WITHKID = [['Hautkontakt-Minute','Baby auf die Brust legen und nur den Atem spüren. Nur wenn du wach bist; nicht auf dem Sofa damit einschlafen.'],['Kleine Hände','Schau dir eine Hand ganz genau an: Falten, Nägel, Griff.'],['Gemeinsam lauschen','Still werden und schauen, bei welchem Geräusch das Kind aufmerkt.'],['Dem Blick folgen','Schau dorthin, wohin dein Kind schaut. Was sieht es?'],['Summen','Summe leise beim Tragen und spür das Vibrieren in deiner Brust.'],['Langsame Massage','Mit warmen Händen über Beine und Füße streichen. Aufhören, wenn das Kind nicht mag.'],['Fensterblick','Zusammen eine Minute Bäume, Wolken oder Regen anschauen und leise erzählen.']];
+
+// --- Lieder & Spiele (alte, gemeinfreie Texte)
+const SONGS = [['🎵 Alle meine Entchen','Alle meine Entchen schwimmen auf dem See,\nschwimmen auf dem See,\nKöpfchen in das Wasser,\nSchwänzchen in die Höh’.'],
+  ['🎵 Summ, summ, summ','Summ, summ, summ!\nBienchen, summ herum!\nEi, wir tun dir nichts zuleide,\nflieg nur aus in Wald und Heide!\nSumm, summ, summ!\nBienchen, summ herum!'],
+  ['🎵 Kommt ein Vogel geflogen','Kommt ein Vogel geflogen,\nsetzt sich nieder auf mein’ Fuß,\nhat ein’ Zettel im Schnabel,\nvon der Mutter ein’ Gruß.'],
+  ['🌙 Schlaf, Kindlein, schlaf','Schlaf, Kindlein, schlaf!\nDer Vater hüt’ die Schaf,\ndie Mutter schüttelt’s Bäumelein,\nda fällt herab ein Träumelein.\nSchlaf, Kindlein, schlaf!'],
+  ['🌙 Der Mond ist aufgegangen','Der Mond ist aufgegangen,\ndie goldnen Sternlein prangen\nam Himmel hell und klar;\nder Wald steht schwarz und schweiget,\nund aus den Wiesen steiget\nder weiße Nebel wunderbar.'],
+  ['🌙 Guten Abend, gut’ Nacht','Guten Abend, gut’ Nacht,\nmit Rosen bedacht,\nmit Näglein besteckt,\nschlupf unter die Deck’.\nMorgen früh, wenn Gott will,\nwirst du wieder geweckt.'],
+  ['🖐️ Das ist der Daumen','Das ist der Daumen,\nder schüttelt die Pflaumen,\nder hebt sie auf,\nder trägt sie nach Haus,\nund der Kleine isst sie alle auf.\n\nSo geht’s: Beim Sprechen Finger für Finger sanft antippen.'],
+  ['🥨 Backe, backe Kuchen','Backe, backe Kuchen,\nder Bäcker hat gerufen.\nWer will guten Kuchen backen,\nder muss haben sieben Sachen:\nEier und Schmalz,\nButter und Salz,\nMilch und Mehl,\nSafran macht den Kuchen gehl.\nSchieb, schieb in’n Ofen ’nein.\n\nSo geht’s: Hände sanft zusammenklatschen.'],
+  ['🙈 Guck-guck','Gesicht hinter den Händen verstecken, dann „Guck-guck, da!“ Warten, wie das Kind schaut.'],
+  ['🐇 Häschen in der Grube','Häschen in der Grube\nsaß und schlief, saß und schlief.\n„Armes Häschen, bist du krank,\ndass du nicht mehr hüpfen kannst?\nHäschen, hüpf! Häschen, hüpf!“\n\nFür später, wenn die Kinder hüpfen können.']];
+function liederBody() {
+  const own = Object.entries(data.songs || {}).filter(e => e[1]?.title).sort((a,c) => a[1].title.localeCompare(c[1].title,'de'));
+  return card(`<h3>Alte Lieder und Spiele</h3><p class="small">Bei Babys immer sanft: Kopf stützen, nicht wippen oder werfen, niemals schütteln.</p>${SONGS.map(s => fold(s[0], `<p class="song">${s[1]}</p>`)).join('')}`)
+    + card(`<h3>📖 Aus eurem Buch</h3><p class="small">Tippt eure Lieblingsstücke ab oder fotografiert die Seite. Nur für euch beide.</p>${own.map(([id,x]) => fold(esc(x.title), `${x.text ? `<p class="song">${esc(x.text)}</p>` : ''}${x.photo ? `<img class="preview" data-photo="${esc(id)}" alt="">` : ''}<button class="textbtn" data-act="songdel:${esc(id)}">Löschen</button>`)).join('')}
+      ${inp('songtitle','Titel')}${inp('songtext','Text oder Spielanleitung (freiwillig)',3)}<label class="filebtn">📷 Seite fotografieren<input type="file" id="songfoto" accept="image/*" hidden></label>${ui.songphoto ? `<img class="preview" src="${ui.songphoto}" alt="Vorschau">` : ''}${row(act('songsave','Hinzufügen'))}`, 'sand');
+}
+
+// --- Wischkarten
+const swipeCard = (text, left, right, la, ra, sub = '') => `<div class="swipe" data-l="${la}" data-r="${ra}"><small>${sub}</small><p>${text}</p><div class="hints"><span>‹ ${left}</span><span>${right} ›</span></div></div><div class="row">${b(false,`data-act="${la}"`, left)}${b(false,`data-act="${ra}"`, right)}</div>`;
+const has = x => x !== undefined && x !== null;
+function swipeGame(back) {
+  const o = other(), on = esc(name(o));
+  if (game === 'kennen') {
+    const mine = data.game?.self?.[me] || {}, guess = data.game?.guess?.[me] || {}, theirs = data.game?.self?.[o] || {}, n = KNOW.length;
+    let i = KNOW.findIndex((_,i) => !has(mine[i])), kind = 'self';
+    if (i < 0) { i = KNOW.findIndex((_,i) => !has(guess[i])); kind = 'guess'; }
+    if (i >= 0) { const done = (kind === 'self' ? 0 : n) + i;
+      return card(`<h2>Kennst du mich?</h2><p class="small">Karte ${done+1} von ${n*2}. Wische oder tippe.</p>${swipeCard(kind === 'self' ? 'Was passt zu dir?' : `Was passt zu ${on}?`, KNOW[i][0], KNOW[i][1], `k:${kind}:${i}:0`, `k:${kind}:${i}:1`, kind === 'self' ? 'Über dich' : 'Dein Tipp')}`) + back; }
+    const full = KNOW.every((_,i) => has(theirs[i]));
+    return card(full ? `<h2>${KNOW.filter((_,i) => guess[i] === theirs[i]).length} von ${n} richtig</h2>${KNOW.map((k,i) => `<p>${guess[i] === theirs[i] ? '✅' : '❌'} ${on}: <b>${k[theirs[i]]}</b></p>`).join('')}<p>Redet über das, was euch überrascht hat.</p>` : `<h2>Fertig!</h2><p>Das Ergebnis erscheint, sobald ${on} über sich geantwortet hat.</p>`, 'sand') + row(act('k:reset','Nochmal spielen', false)) + back;
+  }
+  if (game === 'wer') {
+    const mine = data.game?.who?.[me] || {}, theirs = data.game?.who?.[o] || {}, i = WHO.findIndex((_,i) => !has(mine[i]));
+    if (i >= 0) return card(`<h2>Wer von uns?</h2><p class="small">Karte ${i+1} von ${WHO.length}</p>${swipeCard(WHO[i], esc(name('p1')), esc(name('p2')), `w:${i}:p1`, `w:${i}:p2`)}`) + back;
+    const both = WHO.map((_,i) => i).filter(i => has(theirs[i]));
+    return card(`<h2>${both.length ? `Einig bei ${both.filter(i => mine[i] === theirs[i]).length} von ${both.length}` : 'Fertig!'}</h2>${both.length ? WHO.map((q,i) => has(theirs[i]) ? `<div class="q"><b>${q}</b><p>Du: ${esc(name(mine[i]))} · ${on}: ${esc(name(theirs[i]))}</p></div>` : '').join('') : `<p>Sobald ${on} getippt hat, vergleicht die App.</p>`}`, 'sand') + row(act('w:reset','Nochmal spielen', false)) + back;
+  }
+  if (game === 'lieber') { G.q ||= pick(RATHER); return card(`<h2>Lieber dies oder das?</h2><p class="small">Beide antworten laut auf drei. Dann wischen.</p><div class="swipe" data-l="g:lieber" data-r="g:lieber"><p>${G.q}</p><div class="hints"><span>‹ wischen</span><span>wischen ›</span></div></div>${row(act('g:lieber','Neue Frage'))}`) + back; }
+  // Wer bin ich?
+  if (!G.deck) return card(`<h2>🕵️ Wer bin ich?</h2><p>Halte das Handy an die Stirn, ohne hinzusehen. Dein Gegenüber sieht den Namen. Stell Ja-Nein-Fragen, bis du es weißt.</p><h3>Welche Welt?</h3>${chips('data-act','wc:'+(ui.wc || 'mix'), [['wc:mix','Alles'], ...Object.keys(PEOPLE).map(k => ['wc:'+k, k])])}${row(act('wstart','Los'))}`) + back;
+  const who = G.deck[G.i % G.deck.length];
+  return card(`<p class="small">Erraten: ${G.score} · Wische nach rechts, wenn es erraten ist.</p>${swipeCard(who[0], 'Weiter', 'Erraten', 'wn:0', 'wn:1', who[1])}${row(act('wend','Andere Welt', false))}`) + back;
+}
+const PEOPLE = { 'Game of Thrones':['Jon Schnee','Daenerys Targaryen','Tyrion Lennister','Arya Stark','Sansa Stark','Cersei Lennister','Jaime Lennister','Ned Stark','Hodor','Brienne von Tarth'],
+  'Harry Potter':['Harry Potter','Hermine Granger','Ron Weasley','Albus Dumbledore','Severus Snape','Hagrid','Lord Voldemort','Draco Malfoy','Dobby','Professor McGonagall','Luna Lovegood','Neville Longbottom'],
+  'Bosch':['Harry Bosch','Jerry Edgar','Maddie Bosch','Grace Billets','Irvin Irving','Honey „Money“ Chandler'],
+  'Serien':['Walter White','Jesse Pinkman','Sherlock Holmes','Dr. House','Sheldon Cooper','Rachel Green','Joey Tribbiani','Michael Scott','Homer Simpson','Tony Soprano','Lorelai Gilmore','Wednesday Addams','Eleven'],
+  'Filme':['Darth Vader','Yoda','Frodo','Gandalf','Gollum','James Bond','Indiana Jones','Forrest Gump','Jack Sparrow','Elsa','Simba','Shrek'] };
+const deck = cat => Object.entries(PEOPLE).filter(([k]) => cat === 'mix' || k === cat).flatMap(([k,l]) => l.map(n => [n,k])).sort(() => Math.random() - .5);
+let drag = null;
+document.addEventListener('pointerdown', e => { const el = e.target.closest?.('.swipe'); if (el) drag = { el, x:e.clientX, dx:0 }; });
+document.addEventListener('pointermove', e => { if (!drag) return; drag.dx = e.clientX - drag.x; drag.el.style.transform = `translateX(${drag.dx}px) rotate(${drag.dx/22}deg)`; });
+const release = ok => { if (!drag) return; const { el, dx } = drag; drag = null; if (ok && Math.abs(dx) > 70) { actClick(dx < 0 ? el.dataset.l : el.dataset.r); render(); } else el.style.transform = ''; };
+document.addEventListener('pointerup', () => release(true)); document.addEventListener('pointercancel', () => release(false));
+
+// --- Leiste wird beim Scrollen klein
+let barY = 0;
+const bar = mini => $('nav').classList.toggle('mini', mini);
+addEventListener('scroll', () => { const y = scrollY; if (y < 12) { bar(false); barY = 0; } else if (y > barY + 40) { bar(true); barY = y; } else if (y < barY) barY = y; }, { passive:true });
+document.addEventListener('click', e => { const n = $('nav'); if (n.classList.contains('mini') && n.contains(e.target)) { e.preventDefault(); e.stopPropagation(); barY = scrollY; bar(false); } }, true);
+
 function render() {
   if (busy) { dirty = true; return; }
   if (dragging) { dirty = true; return; }
   if (document.activeElement?.matches('textarea, input')) { dirty = true; return; }
+  const playing = document.querySelector('video');
+  if (playing && !playing.paused && view === 'look') { dirty = true; return; }
   dirty = false;
-  const views = { video:videoView, intro:introView, day:dayView, note:noteView, cal:calView, week:weekView, look:lookView, tools:toolsView, lists:listsView };
+  const views = { dates:datesView, video:videoView, intro:introView, day:dayView, note:noteView, cal:calView, week:weekView, look:lookView, tools:toolsView, lists:listsView };
   let html;
   if (view === 'video' || view === 'intro') html = views[view]();
   else if (loginNeeded) html = card(`<h2>Anmelden</h2><input id="mail" type="email" placeholder="E-Mail"><input id="pw" type="password" placeholder="Passwort"><p class="small">${esc(loginError)}</p><div class="row">${b(true,'data-login="1"','Anmelden')}</div>`);
   else html = ready ? views[view]() : 'Lädt …';
-  $('main').innerHTML = html + (['video','intro'].includes(view) ? '' : themeBar()) + '<p class="version">Version H11</p>';
+  $('main').innerHTML = html + (['video','intro'].includes(view) ? '' : themeBar()) + '<p class="version">Version H12</p>';
   fillPhotos();
   $('nav').style.display = ['video','intro'].includes(view) ? 'none' : '';
-  $('nav').innerHTML = [['day','Heute'],['cal','Kalender'],['tools','🧰<br>Tools'],['week','Woche'],['look','Rückblick']].map(([v,l]) => b(view === v || (v === 'day' && view === 'note'), `data-go="${v}"`, l)).join('')
+  $('nav').innerHTML = [['day','Heute'],['cal','Kalender'],['tools','🧰<br>Tools'],['week','Woche'],['look','Rückblick']].map(([v,l]) => b(view === v || (v === 'day' && (view === 'note' || view === 'dates')), `data-go="${v}"`, l)).join('')
   if (view === 'tools' && tool) { const m = document.querySelector('nav [data-go=tools]'); m.innerHTML = '‹<br>Zurück'; m.classList.add('back'); m.setAttribute('aria-label','Zurück zu allen Tools'); };
   const last = document.querySelector('video source:last-child'); // Fehler erst, wenn kein Name passt
   if (last) last.onerror = () => $('vbox').innerHTML = '<p class="small">🎬 Hier erscheint euer Video, sobald die Datei „video.mp4“ hochgeladen ist.</p>';
@@ -973,7 +1087,7 @@ document.addEventListener('click', e => {
   if (d.login) { login($('mail').value.trim(), $('pw').value); return; }
   if (d.cal) { if (d.cal === 'tear') { const l = $('leaf'); l.classList.add('tear'); setTimeout(() => { store.set('torn', today()); back = 0; render(); }, 600); return; } back = d.cal === 'back' ? back+1 : 0; }
   if (d.range) range = Number(d.range);
-  if (d.names) { const n = {}; document.querySelectorAll('[data-name]').forEach(i => n[i.dataset.name] = i.value.trim()); if (!n.p1 || !n.p2) return alert('Bitte beide Eltern eintragen.'); put(data.start ? { names:n } : { names:n, start:today() }); }
+  if (d.names) { const n = {}; document.querySelectorAll('[data-name]').forEach(i => n[i.dataset.name] = i.value.trim()); if (!n.p1 || !n.p2) return alert('Bitte beide Eltern eintragen.'); put(data.start ? { names:n, dates:readDates() } : { names:n, dates:readDates(), start:today() }); }
   if (d.switch) { me = other(); store.set('me', me); }
   if (d.q) { const v = d.v === 'J' || d.v === 'N' ? d.v : Number(d.v), cur = data.days?.[today()]?.[me]?.[d.q]; put({ days:{ [today()]:{ [me]:{ [d.q]: cur === v ? null : v } } } }); }
   if (d.kw !== undefined) {
