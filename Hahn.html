@@ -755,6 +755,7 @@ function angeboteBody() {
 // --- Lesen & Schauen
 const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
 const MEDIA = [
+  ['👶 Zwillinge & Drillinge', [], [['NDR-Doku: Plötzlich Zwillinge und Drillinge (Die Nordreportage, 30 Min.)','https://www.ardmediathek.de/suche/'+encodeURIComponent('Plötzlich Zwillinge und Drillinge')]]],
   ['💞 Paar & Liebe', ['John Gottman: Die 7 Geheimnisse der glücklichen Ehe','Hans Jellouschek und Bettina Jellouschek-Otto: Familie werden – Paar bleiben','Stefanie Stahl: Jeder ist beziehungsfähig','Sue Johnson: Halt mich fest','Esther Perel: Was Liebe braucht','Guy Bodenmann: Was Paare stark macht'],
     [['ZDF Terra X: Liebe','https://www.zdf.de/dokus/terra-x-liebe-mit-leon-windscheid-100'],['Terra Xplore: Sind wir beziehungsunfähig?','https://www.zdf.de/glueckliche-beziehung-trotz-kindheitstrauma-100.html'],['John Gottman über glückliche Paare',yt('Gottman TEDx making marriage work')],['Vortrag über Beziehungsmuster',yt('Stefanie Stahl Beziehung Vortrag')],['Esther Perel: Liebe und Nähe',yt('Esther Perel TED deutsch Untertitel')]]],
   ['💬 Reden & Streiten', ['Marshall Rosenberg: Gewaltfreie Kommunikation','Michael Lukas Moeller: Die Wahrheit beginnt zu zweit','Friedemann Schulz von Thun: Miteinander reden 1','Gary Chapman: Die 5 Sprachen der Liebe (beliebt, wenig belegt)'],
@@ -765,7 +766,7 @@ const MEDIA = [
     [['Progressive Muskelentspannung',yt('progressive Muskelentspannung 10 Minuten deutsch')],['Bodyscan zum Einschlafen',yt('Bodyscan Schlaf deutsch 10 Minuten')],['Selbstmitgefühl üben',yt('Kristin Neff Selbstmitgefühl Übung deutsch')],['Stoizismus einfach erklärt',yt('Stoizismus einfach erklärt')]]],
   ['👶 Baby & Elternsein', ['Petra Lersch: Zwillinge (TRIAS)','Remo H. Largo: Babyjahre','Herbert Renz-Polster: Kinder verstehen','Nora Imlau und Herbert Renz-Polster: Schlaf gut, Baby!','Danielle Graf und Katja Seide: Das gewünschteste Wunschkind (für die Trotzphase)'],
     [['Babymassage Anleitung',yt('Babymassage Anleitung Hebamme')],['Tandemstillen und Füttern bei Zwillingen',yt('Zwillinge stillen füttern Hebamme')],['Wenn das Baby schreit: nie schütteln',yt('Schütteltrauma Aufklärung Baby schreit')],['Alltag mit Zwillingen',yt('Alltag mit Zwillingsbabys Tipps')]]]];
-const medienBody = () => card(`<p class="small">Nach Themen sortiert, zum Aufklappen. YouTube-Links öffnen eine Suche, die Treffer habe ich nicht geprüft. Mediathek-Beiträge können ablaufen.</p>${MEDIA.map(m => fold(`${m[0]} <span class="count">${m[1].length + m[2].length}</span>`, `<h3>📚 Lesen</h3>${m[1].map(t => `<p>• ${t}</p>`).join('')}<h3>▶️ Schauen & Hören</h3>${m[2].map(v => `<p>${ext(v[1], v[0])}</p>`).join('')}`)).join('')}`);
+const medienBody = () => card(`<p class="small">Nach Themen sortiert, zum Aufklappen. YouTube-Links öffnen eine Suche, die Treffer habe ich nicht geprüft. Mediathek-Beiträge können ablaufen.</p>${MEDIA.map(m => fold(`${m[0]} <span class="count">${m[1].length + m[2].length}</span>`, `${m[1].length ? '<h3>📚 Lesen</h3>' + m[1].map(t => `<p>• ${t}</p>`).join('') : ''}<h3>▶️ Schauen & Hören</h3>${m[2].map(v => `<p>${ext(v[1], v[0])}</p>`).join('')}`)).join('')}`);
 
 // --- Mediator
 const TOPICS = { schlaf:['😴 Schlaf & Nächte',['Schichten fest einteilen, z. B. bis 2 Uhr und ab 2 Uhr.','Jeder bekommt zwei Nächte pro Woche mit längerem Block.','Am Wochenende schläft abwechselnd einer aus.'],'pause','Nora Imlau und Herbert Renz-Polster: Schlaf gut, Baby!',['Nächte mit Zwillingen aufteilen','Zwillinge Nächte aufteilen Eltern']],
@@ -1362,7 +1363,7 @@ function render() {
   if (view === 'video' || view === 'intro') html = views[view]();
   else if (loginNeeded) html = card(`<h2>Anmelden</h2><input id="mail" type="email" placeholder="E-Mail"><input id="pw" type="password" placeholder="Passwort"><p class="small">${esc(loginError)}</p><div class="row">${b(true,'data-login="1"','Anmelden')}</div>`);
   else html = ready ? views[view]() : 'Lädt …';
-  $('main').innerHTML = html + (['video','intro'].includes(view) ? '' : themeBar()) + '<p class="version">Version H14</p>';
+  $('main').innerHTML = html + (['video','intro'].includes(view) ? '' : themeBar()) + '<p class="version">Version H15</p>';
   fillPhotos();
   $('nav').style.display = ['video','intro'].includes(view) ? 'none' : '';
   const back = view === 'tools' && !!tool;
