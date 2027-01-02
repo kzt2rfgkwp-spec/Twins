@@ -339,6 +339,26 @@ html.dark .mich,html.dark #main.day .mich{--c:#d98a6c}html.dark .dich,html.dark 
 main section.slim,html.dark main section.slim{padding:2px 16px;margin-bottom:8px;border-radius:16px;background:var(--card);border-color:var(--line)}
 .slim>details{border:0!important;margin:0}.slim>details>summary{padding:.75rem 0;font-weight:600}.slim>details[open]{padding-bottom:12px}
 main section.footnote,html.dark main section.footnote{background:none;border:0;padding:0 6px;margin-bottom:6px}
+
+#main .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#main .tiles .tcard,html.dark #main .tiles .tcard,.thead{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#06100b 12%,#2c4233);border:1px solid #ffffff14;border-radius:28px;text-align:center}
+#main .tiles .tcard,html.dark #main .tiles .tcard{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;min-height:224px;padding:22px 10px 40px;margin:0;line-height:1.35}
+#main .tiles .tcard.night,html.dark #main .tiles .tcard.night,.thead.night{background:linear-gradient(#0b1d22,#3c5a5c)}
+#main .tiles .tcard.dusk,html.dark #main .tiles .tcard.dusk,.thead.dusk{background:linear-gradient(#28372f,#8a8f72)}
+.art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tcard b,.tcard small{position:relative;display:block;max-width:100%;overflow-wrap:break-word;hyphens:auto}
+.tcard b{font-size:.98rem;font-weight:600}
+.tcard small{margin-top:8px;font-size:.8rem;font-weight:400;color:#ffffffa6;text-shadow:0 1px 6px #0009}
+.tcard i{position:absolute;right:16px;bottom:8px;font-style:normal;font-size:1.5rem;font-weight:300}
+.thead{height:190px;margin-bottom:10px;padding:26px 16px}.thead h2,.thead p{position:relative;margin:0;color:#fff}.thead p{margin-top:6px;font-size:.85rem;color:#ffffffa6;text-shadow:0 1px 6px #0009}
+.thead{height:200px}.thead .art{-webkit-mask-image:linear-gradient(transparent 30%,#000 82%);mask-image:linear-gradient(transparent 30%,#000 82%)}
+.lvl svg{width:46px;height:46px;fill:none;stroke:var(--brand);stroke-width:1;display:block;margin:auto}
+.pic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 4px}
+.tabs button em{display:block}.parthead i .pic{width:34px;height:34px;margin:0}
+#main h3.group{font-weight:600;letter-spacing:.1em}
+#nav,html.dark #nav{-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+#nav{background:#f1f4f0cc}html.dark #nav{background:#1c231ecc}
+#nav .ic{stroke-width:1.4}
 </style>
 </head>
 <body>
@@ -471,7 +491,7 @@ const ICON = { day:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M
   week:'<path d="M4 7h16M4 12h16M4 17h10"/>', look:'<path d="M4 19.5h16M6 15.5l4-5 3.5 3 5-7"/>', mail:'<rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M4 7.5l8 6 8-6"/>', next:'<path d="M9 5l7 7-7 7"/>' };
 const svg = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 const PARTS = [['Ich für mich','Für mich','mich','Nur du: Wie ging es dir selbst?'],['Ich für dich','Für dich','dich','Was du heute für @ getan hast.'],['Wir und die beiden','Wir','wir','Ihr zusammen und die Kinder.']];
-const PICS = ['🙋','🎁','👨‍👩‍👧‍👦'];
+const PICS = ['<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5c0-4.2 3-6.5 7-6.5s7 2.300 7 6.500"/>','<path d="M12 19.500c-5-3.200-8-6-8-9.500a4 4 0 0 1 8-1.500 4 4 0 0 1 8 1.500c0 3.500-3 6.300-8 9.500z"/>','<circle cx="8" cy="7" r="2.800"/><circle cx="16" cy="7" r="2.800"/><circle cx="12" cy="14" r="2"/><path d="M2.500 19c0-4 2.300-6 5.500-6M21.500 19c0-4-2.300-6-5.500-6M8.500 21c0-2.500 1.500-3.500 3.500-3.500s3.500 1 3.500 3.500"/>'].map(p => `<svg class="pic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`);
 function fineQuestions() {
   const mine = data.days?.[today()]?.[me] || {}, done = q => mine[q[0]] !== undefined && mine[q[0]] !== null;
   const cur = ui.part || 0, part = PARTS[cur], list = Q.filter(q => q[3] === part[0]), total = Q.filter(done).length;
@@ -632,7 +652,7 @@ function scoreCard() {
   const total = totalPoints('p1') + totalPoints('p2'), week = weekPoints('p1') + weekPoints('p2');
   let i = LEVELS.length-1; while (total < LEVELS[i][0]) i--;
   const next = LEVELS[i+1];
-  return `<div class="hero"><div class="lvl">${LEVELS[i][1]}</div><div><b>${LEVELS[i][2]}</b><p>${total} Team-Punkte${next ? ` · noch ${next[0]-total} bis ${next[2]} ${next[1]}` : ''}</p></div></div>
+  return `<div class="hero"><div class="lvl"><svg viewBox="0 0 48 48" aria-hidden="true">${[5,11,17,22].map((r,n) => `<circle cx="24" cy="24" r="${r}" opacity="${1-n*.22}"/>`).join('')}</svg></div><div><b>${LEVELS[i][2]}</b><p>${total} Team-Punkte${next ? ` · noch ${next[0]-total} bis ${next[2]}` : ''}</p></div></div>
     <div class="goal"><div style="width:${Math.min(100, week)}%"></div></div><p class="small">Wochenziel: ${week} von 100 Punkten${week >= 100 ? ' – geschafft! 🎉' : ''}. Gemeinsam, kein Wettkampf. Eine ruhige Woche ist auch in Ordnung.</p>`
     + fold('Abzeichen und Punkteregeln', `<div class="badges">${badges().map(x => `<div class="${x[3] ? 'got' : ''}"><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div><p class="small">Übung 10 Punkte, Spiel 3 Punkte, je Tool höchstens zweimal am Tag.</p>`);
 }
@@ -841,7 +861,7 @@ const TOPICS = { schlaf:['😴 Schlaf & Nächte',['Schichten fest einteilen, z. 
 const HOW = { 'erschöpft':['pause','Erschöpft? Erst eine Pause, dann reden.'], 'überfordert':['atem','Überfordert? Atmet gemeinsam eine Runde.'], 'gereizt':['atem','Gereizt? Drei lange Ausatmer vor der Antwort.'], 'ängstlich':['ort','Ängstlich? Der „Sichere Ort“ kann erden.'], 'traurig':['angebote','Traurig? Wenn es länger als zwei Wochen bleibt, holt euch Hilfe.'], 'einsam':['abend','Einsam? Plant einen festen Abend.'], 'enttäuscht':['dank','Enttäuscht? Nennt auch eine Sache, die gut läuft.'], 'angespannt':['medi','Angespannt? Fünf Minuten Meditation.'] };
 let mStep = 0, mA = {};
 const STEPS = ['thema','p1a','p1b','p2a','p2b','spiegeln','ideen','abmachung'];
-const toolLink = k => b(false, `data-tool="${k}"`, `${TOOLS.find(t => t[0] === k)[1]} ${toolName(k)}`);
+const toolLink = k => b(false, `data-tool="${k}"`, toolName(k));
 function mediatorBody() {
   if (mStep === 0) return card(`<h3>So funktioniert es</h3><p>Setzt euch zusammen und reicht das Handy weiter. Ich führe euch in ${STEPS.length} Schritten zu einer Abmachung.</p><p class="small">Regeln: ausreden lassen, kein Aufrechnen, jederzeit Pause. Bei Angst, Drohungen oder Gewalt gehört das nicht in eine App, sondern zu einer Beratungsstelle.</p>${row(b(true,'data-med="1"','Gespräch beginnen'))}`, 'sand')
     + (Object.keys(data.deals || {}).length ? card(`<h3>Eure Abmachungen</h3>${Object.entries(data.deals).filter(e => e[1]?.t).sort().reverse().map(([id,x]) => `<div class="item"><span><b>${TOPICS[x.topic]?.[0] || ''}</b><br>${esc(x.t)}<br><small>vom ${shortDate(x.date)} · nach einer Woche prüfen</small></span><button data-del="deals" data-id="${id}" aria-label="Löschen">✕</button></div>`).join('')}`) : '');
@@ -1001,11 +1021,53 @@ function slim(html) {
   return box.innerHTML;
 }
 document.addEventListener('toggle', e => { const k = e.target.dataset?.more; if (k) (ui.more ||= {})[k] = e.target.open; }, true);
-const ACCENT = ['#c4704f','#6b7fa8','#4d7358','#9a7bb0','#c08a2e'];
+// --- Stille Karten
+function plain(root) {
+  root.querySelectorAll('h2,h3,summary,[data-act^="sleep:"]').forEach(e => { const t = e.firstChild; if (t?.nodeType === 3) t.nodeValue = t.nodeValue.replace(/^(?:[\p{Extended_Pictographic}\uFE0F\u200D]|\p{Emoji_Modifier})+\s*/u, ''); });
+}
+const SUB = { klang:'Klänge für ruhige Nächte.', lieder:'Leise zum Mitsingen.', kinderspiele:'Kleine Spiele, viel Nähe.', album:'Euer Weg in Bildern.', angebote:'Hilfe und Treffen für Eltern.', listen:'Alles Wichtige an einem Ort.', medien:'Bücher und Videos.', atem:'Wenn alles zu viel wird.', medi:'Still werden in drei Schritten.', pause:'Ein Moment nur für dich.', achtsam:'Mit allen Sinnen da sein.', detox:'Zeit ohne Bildschirm.', dank:'Sammeln, was schön war.', gelassen:'Gedanken ziehen lassen.', genug:'Gut ist gut genug.', ort:'Dein innerer Ruheplatz.', reden:'Einander wirklich hören.', mediator:'Fair durch den Streit.', abend:'Zeit nur für euch zwei.', spiel:'Zusammen lachen.' };
+const ART = (() => {
+  const f = n => n.toFixed(1), many = (n,g) => Array.from({length:n}, (_,i) => g(i)).join('');
+  const ln = (d,o) => `<path d="${d}" fill="none" stroke="#fff" stroke-width=".8" stroke-linecap="round" opacity="${f(o)}"/>`;
+  const ci = (x,y,r,o) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="none" stroke="#fff" stroke-width=".8" opacity="${f(o)}"/>`;
+  const dot = (x,y,r,o,c='#fff') => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c}" opacity="${f(o)}"/>`;
+  const gold = (x,y,r=2.4) => dot(x,y,r,1,'#ecd2ac');
+  let seed = 7; const rnd = () => (seed = seed*16807 % 2147483647) / 2147483647;
+  const stars = n => many(n, () => dot(rnd()*160, rnd()*150, rnd()*.8+.2, rnd()*.7+.2));
+  const hills = '<path d="M0 142L22 132L44 138L70 120L92 134L118 124L140 136L160 128V200H0Z" fill="#000" opacity=".22"/><path d="M0 162L30 152L58 160L90 144L122 158L160 148V200H0Z" fill="#000" opacity=".32"/><path d="M0 180L40 172L80 184L120 170L160 180V200H0Z" fill="#000" opacity=".45"/>';
+  const cloud = [[25,196,55,18],[80,188,32,16],[135,200,55,15]].map(([x,y,a,b]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="url(#fog)"/>`).join('');
+  const petals = (n,rx,ry,off,cx,cy) => many(n, i => `<ellipse cx="${cx}" cy="${cy-off}" rx="${rx}" ry="${ry}" fill="none" stroke="#fff" stroke-width=".7" opacity=".26" transform="rotate(${f(i*360/n)} ${cx} ${cy})"/>`);
+  return {
+    klang: stars(75) + cloud,
+    atem: [6,16,34,62,100,142].map((r,i) => ci(80,196,r,.38-i*.045)).join(''),
+    lieder: many(9, i => ln(`M0 ${115+i*7}C40 ${85+i*9} 100 ${175+i*3} 160 ${105+i*8}`, .08+.22*Math.sin(Math.PI*i/8))),
+    album: hills + ln('M42 192C60 176 112 184 96 166C86 152 64 158 78 142',.75) + dot(42,192,2,.9) + dot(96,166,2,.9) + gold(78,142),
+    pause: many(11, i => ln(`M${8+i*2} ${f(152+i*i*.42)}H${152-i*2}`, .3-i*.025)) + many(4, i => ln(`M${48-i*13} 152A${32+i*13} ${32+i*13} 0 0 1 ${112+i*13} 152`, .45-i*.1)),
+    gelassen: many(12, i => ln(`M-5 ${118+i*7}q20 ${f(-9+i*.5)} 42 0t42 0t42 0t42 0`, .34-i*.022)),
+    medi: petals(12,13,34,27,80,148) + gold(80,148,2),
+    dank: many(34, i => { const a = i*2.4, r = 6*Math.sqrt(i+1); return dot(80+r*Math.cos(a), 146+r*Math.sin(a), 2.6-i*.055, .75-i*.015, '#ecd2ac'); }),
+    genug: ci(80,146,40,.5) + ci(80,158,28,.3) + ci(80,168,18,.2) + ln('M14 187H146',.3),
+    ort: hills + gold(116,96,9) + ci(116,96,17,.25) + ci(116,96,27,.12),
+    achtsam: ln('M80 200C78 170 84 140 80 108',.5) + many(5, i => { const y = 190-i*18, w = 38-i*5; return ln(`M80 ${y}Q${80-w} ${y-2} ${80-w} ${y-22}Q${80-8} ${y-20} 80 ${y}Q${80+w} ${y-2} ${80+w} ${y-22}Q${88} ${y-20} 80 ${y}`, .45-i*.05); }),
+    detox: stars(22) + '<path d="M96 108a28 28 0 1 0 22 44 23 23 0 0 1-22-44z" fill="#fff" opacity=".16"/>' + ln('M0 178H160',.25) + ln('M24 188H136',.15),
+    kinderspiele: many(7, i => ci(30+(i*47)%104, 190-i*15, 20-i*2, .42-i*.035)),
+    angebote: many(3, i => ci(58+i*22, 152+(i%2)*18, 30, .38) + ci(58+i*22, 152+(i%2)*18, 44, .12)),
+    listen: many(6, i => ln(`M44 ${112+i*15}H${132-(i*23)%40}`, .34) + ci(31, 112+i*15, 3.5, .5)),
+    medien: many(13, i => ln(`M80 190Q${f(80-(i-6)*3)} ${f(150+Math.abs(i-6)*2)} ${f(16+i*10.7)} ${f(122+Math.abs(i-6)*3)}`, .34)) + ln('M80 190V126',.5),
+    reden: many(4, i => ci(52,158,12+i*12,.36-i*.07) + ci(108,158,12+i*12,.36-i*.07)),
+    mediator: many(8, i => ln(`M0 ${108+i*12}C50 ${108+i*12} 60 152 80 152S110 ${192-i*12} 160 ${192-i*12}`, .22)) + gold(80,152),
+    abend: stars(30) + ci(68,150,26,.6) + ci(94,150,26,.6) + gold(81,128,1.8),
+    spiel: petals(9,18,30,16,80,150)
+  };
+})();
+const FOG = '<radialGradient id="fog"><stop offset="0" stop-color="#d5dee0" stop-opacity=".75"/><stop offset="1" stop-color="#d5dee0" stop-opacity="0"/></radialGradient>';
+const art = k => `<svg class="art" viewBox="0 0 160 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>${FOG}</defs>${ART[k] || ''}</svg>`;
+const TONE = { klang:'night', detox:'night', abend:'night', album:'dusk', ort:'dusk' };
+const tcard = k => `<button class="tcard ${TONE[k] || ''}" data-tool="${k}">${art(k)}<b>${toolName(k)}</b><small>${SUB[k] || ''}</small><i aria-hidden="true">›</i></button>`;
 function toolsView() {
-  if (!tool) return `<div class="toolhead">${scoreCard()}</div>` + GROUPS.map((g,gi) => `<h3 class="group" style="--g:${ACCENT[gi]}">${g[0]}</h3><div class="grid tiles" style="--g:${ACCENT[gi]}">${g[1].map(k => { const t = TOOLS.find(x => x[0] === k); return `<button data-tool="${k}" style="--tile:${t[3]}"><span>${t[1]}</span>${t[2]}</button>`; }).join('')}</div>`).join('') + stoa(1);
+  if (!tool) return `<div class="toolhead">${scoreCard()}</div>` + GROUPS.map(g => `<h3 class="group">${g[0]}</h3><div class="grid tiles">${g[1].map(tcard).join('')}</div>`).join('') + stoa(1);
   const t = TOOLS.find(x => x[0] === tool);
-  return `<div class="banner" style="--tile:${t[3]}"><span>${t[1]}</span><h2>${t[2]}</h2></div>` + slim(toolBody()) + (['stoa','spiel','album','lieder','kinderspiele','klang'].includes(tool) ? '' : stoa(TOOLS.indexOf(t)))
+  return `<div class="thead ${TONE[tool] || ''}">${art(tool)}<h2>${t[2]}</h2><p>${SUB[tool] || ''}</p></div>` + slim(toolBody()) + (['stoa','spiel','album','lieder','kinderspiele','klang'].includes(tool) ? '' : stoa(TOOLS.indexOf(t)))
     + row(b(false,'data-tool=""','‹ Alle Tools'));
 }
 function actClick(a) {
@@ -1525,7 +1587,8 @@ function render() {
   if (view === 'video' || view === 'intro') html = views[view]();
   else if (loginNeeded) html = card(`<h2>Anmelden</h2><input id="mail" type="email" placeholder="E-Mail"><input id="pw" type="password" placeholder="Passwort"><p class="small">${esc(loginError)}</p><div class="row">${b(true,'data-login="1"','Anmelden')}</div>`);
   else html = ready ? views[view]() : 'Lädt …';
-  $('main').innerHTML = html + (['video','intro'].includes(view) ? '' : themeBar()) + '<p class="version">Version H18</p>';
+  $('main').innerHTML = html + (['video','intro'].includes(view) ? '' : themeBar()) + '<p class="version">Version H19</p>';
+  plain($('main'));
   fillPhotos();
   $('nav').style.display = ['video','intro'].includes(view) ? 'none' : '';
   const back = view === 'tools' && !!tool;
