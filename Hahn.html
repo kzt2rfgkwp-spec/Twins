@@ -219,6 +219,22 @@ html.dark svg [fill="#faf7f1"]{fill:#26221e}html.dark svg [stroke="#efe9df"],htm
 .swipe{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;border-radius:24px;padding:18px;margin:10px 0;background:linear-gradient(160deg,#f7e9df,#fbf5ee);border:1px solid #ece0d2;transition:transform .12s}
 .swipe p{font:600 1.5rem/1.35 Fraunces,Georgia,serif;margin:auto 0}.swipe small{color:#8a8073}.swipe .hints{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;font-weight:700;color:#8f533d}
 html.dark .swipe{background:linear-gradient(160deg,#35261f,#241f1b);border-color:#433a31}html.dark .swipe .hints{color:#d99a80}
+.soundhint{font-size:.8rem;font-weight:600;background:#fbf0d9;border-radius:12px;padding:8px 12px;margin:0 0 10px}html.dark .soundhint{background:#3b3222}
+.rtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.rtabs button{border:2px solid #a96a52;background:#fff;color:#8f533d;border-radius:18px;padding:.8rem .2rem;font-weight:700;font-size:.92rem}.rtabs span{display:block;font-size:1.6rem}.rtabs button.on{background:#a96a52;color:#fff;box-shadow:0 6px 16px #a96a5255}html.dark .rtabs button{background:#262220;color:#e0a88e}html.dark .rtabs button.on{background:#a96a52;color:#fff}
+select{width:100%;font:inherit;padding:.6rem;border-radius:12px;border:1px solid #e8ddc9;background:#fff;color:inherit;margin:6px 0}html.dark select{background:#221f1b;border-color:#433a31}
+.trip{background:#fff;padding:0!important;overflow:hidden}html.dark .trip{background:#26221f}.triphead{padding:18px 18px 4px}.triphead small{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#8a8073}.triphead h2{font-size:1.35rem;margin:2px 0}.triphead p{margin:0;font-size:.8rem;color:#8a8073}.trip .row{padding:0 18px}
+.map{display:block;width:100%;--ink:#8f533d;--paper:#fbf6ee;background:var(--paper)}html.dark .map,#full .map{--ink:#e0a88e;--paper:#231f1b}
+.map .contour{fill:none;stroke:var(--ink);stroke-width:.5;opacity:.13}.map .route{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:1 5;stroke-linecap:round}
+.map .compass circle,.map .compass path{fill:none;stroke:var(--ink);stroke-width:.7;opacity:.6}.map .compass text{font-size:8px;fill:var(--ink)}
+.map .home circle,.map .pin circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}.map .home path{fill:none;stroke:var(--ink);stroke-width:1;stroke-linejoin:round}
+.map .pin text{font-size:9px;font-weight:700;fill:var(--ink)}.map .pin.now circle{fill:var(--ink)}.map .pin.now text{fill:var(--paper)}.map .pin.later{opacity:.25}
+.map .place{font:italic 11px Fraunces,Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+.log{list-style:none;margin:8px 18px 14px;padding:0 0 0 18px;border-left:1px dashed #c9a58f}.log li{position:relative;padding:8px 0}.log li::before{content:"";position:absolute;left:-23px;top:14px;width:9px;height:9px;border-radius:50%;background:#a96a52}.log img{display:block;width:100%;border-radius:14px;margin-bottom:6px;min-height:50px}.log .textbtn{display:block;padding:2px 0;text-align:left}.log small{color:#8a8073}.log p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#full.story{background:#171412;display:flex;flex-direction:column;overflow:hidden;touch-action:pan-y}.storybar{display:flex;gap:4px;padding:calc(14px + env(safe-area-inset-top)) 16px 8px}.storybar i{flex:1;height:3px;border-radius:3px;background:#ffffff33}.storybar i.on{background:#fff}
+.storyin{flex:1;overflow-y:auto;touch-action:pan-y;padding:0 16px;text-align:center}.storyin .map{border-radius:18px;max-height:32vh}.storyin img{max-width:100%;max-height:36vh;border-radius:18px;margin-top:10px}.narr{font:500 1.1rem/1.45 Fraunces,Georgia,serif}.cap{font-style:italic;opacity:.85}.storyin a{color:#e0a88e;font-size:.85rem}
+.storyfoot{display:flex;justify-content:space-between;gap:10px;padding:10px 16px calc(18px + env(safe-area-inset-bottom))}.storyfoot button{background:#ffffff1f;color:#fff;border-radius:99px;padding:.7rem 1.4rem}.storyfoot button:disabled{opacity:.25}
+#lamp{position:fixed;inset:0;z-index:65;background:#000;display:flex;flex-direction:column;justify-content:flex-end}#glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,var(--lamp),color-mix(in srgb,var(--lamp) 55%,#000))}
+.lampfoot{position:relative;background:#000000aa;color:#fff;padding:14px 16px calc(20px + env(safe-area-inset-bottom));text-align:center}.lampfoot input{width:100%}.lampfoot button{background:#ffffff22;color:#fff;border-radius:99px;padding:.5rem .9rem;margin:3px}.lampfoot button.on{background:#ffffff66}
 </style>
 </head>
 <body>
@@ -366,7 +382,7 @@ function calView() {
   const leaf = shown === 0 ? `<div class="leafhead">Euer Abreißkalender</div><p class="big">60</p><p>Tage für euch und ${esc(kids())}.</p>`
     : `<div class="leafhead">Blatt ${shown} von 60</div><p class="small">${d.toLocaleDateString('de-DE',{weekday:'long'}) + ' · ' + d.toLocaleDateString('de-DE',{month:'long', year:'numeric'})}</p><p class="big">${d.getDate()}</p>
       <div class="box sage"><p class="small">Das macht Hoffnung</p><p>${LEAF[shown-1][0]}</p><p class="small">📖 ${LEAF[shown-1][1]}</p></div><div class="box sand"><p class="small">Zum Nachdenken</p><p>${ASK[shown-1]}</p></div>`;
-  return upcomingCard() + `<div id="leaf">${leaf}</div><div class="row">${max > 0 && shown > 1 ? b(false,'data-cal="back"','‹ Zurückblättern') : ''}${back ? b(false,'data-cal="now"','Zum neuesten') : ''}${!torn && n <= 60 ? b(true,'data-cal="tear"','Blatt abreißen ✂️') : ''}</div>` + socialCard();
+  return upcomingCard() + `<div id="leaf">${leaf}</div><div class="row">${max > 0 && shown > 1 ? b(false,'data-cal="back"','‹ Zurückblättern') : ''}${back ? b(false,'data-cal="now"','Zum neuesten') : ''}${!torn && n <= 60 ? b(true,'data-cal="tear"','Blatt abreißen ✂️') : ''}</div>`;
 }
 const weekSet = sun => WEEKS[Math.max(0, Math.round((Date.parse(sun) - Date.parse(sunday(data.start || today()))) / 6048e5)) % WEEKS.length];
 function weekView() {
@@ -383,15 +399,17 @@ const span = (from, n) => [...Array(n)].map((_,i) => shift(today(), -(from+i)));
 const score = (days, keys, people = ['p1','p2']) => avg(days.flatMap(d => people.flatMap(p => keys.map(k => num(data.days?.[d]?.[p]?.[k])))));
 const pts = x => x === null ? '–' : (1+4*x).toFixed(1).replace('.',',');
 function radar() {
-  const who = ui.radar || 'beide', n = Q.length, C = 190, R = 112;
+  const who = ui.radar || 'beide', SQ = Q.filter(q => q[2] === 's'), n = SQ.length, C = 190, R = 112;
+  const LBL = { guteruh:'Schlaf', schlaf:'Ruhe', hilfe:'Hilfe', ohr:'Zuhören', kinder:'Kinder', teilung:'Aufteilung', team:'Team', moment:'Moment für sich', abgenommen:'Entlastet', danke:'Danke gesagt', naehe:'Nähe zu zweit' };
   const pos = (i, r) => { const a = i/n*2*Math.PI - Math.PI/2; return [C+Math.cos(a)*r, 160+Math.sin(a)*r]; };
-  const short = ['Schlaf','Ruhe','Für mich','Hilfe','Entlasten','Danke','Zuhören','Kinder','Nähe','Aufteilung','Team'];
-  const vals = p => Q.map(q => score(span(0,7), [q[0]], [p]));
+  const vals = p => SQ.map(q => score(span(0,7), [q[0]], [p]));
   const shape = (p, c) => { const v = vals(p); return `<polygon points="${v.map((x,i) => pos(i, (x ?? 0)*R)).join(' ')}" fill="${c}" fill-opacity="${who === 'beide' ? .12 : .25}" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>` + v.map((x,i) => x === null ? '' : `<circle cx="${pos(i,x*R)[0]}" cy="${pos(i,x*R)[1]}" r="4" fill="${c}"/>`).join(''); };
-  const dot = (x, c) => `<b style="color:${c}">${pts(x)}</b>`;
   const a = vals('p1'), c = vals('p2');
-  return card(`<h2>Radar</h2>${chips('data-radar', who, [['beide','Beide'],['p1',esc(name('p1'))],['p2',esc(name('p2'))]])}<svg viewBox="0 0 380 320" width="100%" role="img" aria-label="Radardiagramm">${[1,.5].map(f => `<circle cx="${C}" cy="160" r="${R*f}" fill="${f === 1 ? '#faf7f1' : 'none'}" stroke="#e8ddc9"/>`).join('')}${Q.map((_,i) => { const [x,y] = pos(i,R), [tx,ty] = pos(i,R+16); return `<line x1="${C}" y1="160" x2="${x}" y2="${y}" stroke="#efe9df"/><text x="${tx}" y="${ty+4}" font-size="13" fill="#5d554a" text-anchor="${tx < C-10 ? 'end' : tx > C+10 ? 'start' : 'middle'}">${short[i]}</text>`; }).join('')}${who !== 'p2' ? shape('p1','#a96a52') : ''}${who !== 'p1' ? shape('p2','#627d69') : ''}</svg>
-    <p class="small">Außen = besser erlebt. Letzte 7 Tage.</p>${fold('Zahlen ansehen', `<table class="nums"><tr><th></th><th style="color:#a96a52">${esc(name('p1'))}</th><th style="color:#627d69">${esc(name('p2'))}</th></tr>${short.map((l,i) => `<tr><td>${l}</td><td>${dot(a[i],'#a96a52')}</td><td>${dot(c[i],'#627d69')}</td></tr>`).join('')}</table>`)}`);
+  const yes = (k,p) => { const v = span(0,7).map(d => data.days?.[d]?.[p]?.[k]).filter(x => x === 'J' || x === 'N'); return v.length ? `${v.filter(x => x === 'J').length} von ${v.length}` : '–'; };
+  const head = `<tr><th></th><th style="color:#a96a52">${esc(name('p1'))}</th><th style="color:#627d69">${esc(name('p2'))}</th></tr>`;
+  return card(`<h2>Radar</h2>${chips('data-radar', who, [['beide','Beide'],['p1',esc(name('p1'))],['p2',esc(name('p2'))]])}<svg viewBox="0 0 380 320" width="100%" role="img" aria-label="Radardiagramm">${[1,.5].map(f => `<circle cx="${C}" cy="160" r="${R*f}" fill="${f === 1 ? '#faf7f1' : 'none'}" stroke="#e8ddc9"/>`).join('')}${SQ.map((q,i) => { const [x,y] = pos(i,R), [tx,ty] = pos(i,R+16); return `<line x1="${C}" y1="160" x2="${x}" y2="${y}" stroke="#efe9df"/><text x="${tx}" y="${ty+4}" font-size="13" fill="#5d554a" text-anchor="${tx < C-10 ? 'end' : tx > C+10 ? 'start' : 'middle'}">${LBL[q[0]]}</text>`; }).join('')}${who !== 'p2' ? shape('p1','#a96a52') : ''}${who !== 'p1' ? shape('p2','#627d69') : ''}</svg>
+    <p class="small">Außen = besser erlebt. Nur die Fragen von 1 bis 5, letzte 7 Tage.</p>${fold('Zahlen ansehen', `<table class="nums">${head}${SQ.map((q,i) => `<tr><td>${LBL[q[0]]}</td><td>${pts(a[i])}</td><td>${pts(c[i])}</td></tr>`).join('')}</table>`)}
+    <h3>Ja-Nein-Fragen</h3><p class="small">An wie vielen Tagen war die Antwort „Ja“?</p><table class="nums">${head}${Q.filter(q => q[2] === 'j').map(q => `<tr><td>${LBL[q[0]]}</td><td>${yes(q[0],'p1')}</td><td>${yes(q[0],'p2')}</td></tr>`).join('')}</table>`);
 }
 function feedback(rows) {
   const all = Q.map(q => q[0]), now = score(span(0,7), all), before = score(span(7,7), all), n = span(0,7).filter(d => ['p1','p2'].some(p => score([d], all, [p]) !== null)).length;
@@ -424,11 +442,11 @@ function lookView() {
 // ===== Werkzeuge =====
 const TOOLS = [['atem','🫁','Beruhigung','#e4eef0'],['medi','🕯️','Meditation','#ebe6f2'],['pause','☕','Pause','#f6ecdd'],['detox','📵','Social-Media-Pause','#e4e9f0'],['achtsam','🌸','Achtsamkeit','#f7e6ea'],
   ['dank','🙏','Dankbarkeit','#fbf0d9'],['gelassen','🌊','Gelassenheit','#e0edf2'],['genug','🍃','Genügsamkeit','#e6efe2'],['ort','🏝️','Sicherer Ort','#e3f0ea'],
-  ['reden','💬','Kommunikation','#f3e4dc'],['mediator','🤝','Mediator','#efe5d6'],['abend','🗓️','Fester Abend','#eae4f0'],['album','📸','Album & Sicherung','#f3e7dd'],['angebote','🤱','Eltern-Angebote','#f6e4e4'],
-  ['spiel','🎲','Spiele','#fdeecb'],['listen','🛒','Einkauf & To-do','#e6ebf3'],['medien','📚','Lesen & Schauen','#e9e7df'],['lieder','🎶','Lieder & Spiele','#f8e8d8'],['stoa','🏛️','Stoisch denken','#ebe8e2']];
+  ['reden','💬','Kommunikation','#f3e4dc'],['mediator','🤝','Mediator','#efe5d6'],['abend','🗓️','Fester Abend','#eae4f0'],['album','🗺️','Reisetagebuch','#f3e7dd'],['angebote','🤱','Eltern-Angebote','#f6e4e4'],
+  ['spiel','🎲','Spiele','#fdeecb'],['listen','🛒','Einkauf & To-do','#e6ebf3'],['medien','📚','Lesen & Schauen','#e9e7df'],['lieder','🎶','Kinderlieder','#f8e8d8'],['kinderspiele','🪁','Kinderspiele','#e4f0e4'],['klang','🌙','Einschlafen','#e6e4f2'],['stoa','🏛️','Stoisch denken','#ebe8e2']];
 const toolName = k => TOOLS.find(t => t[0] === k)?.[2] || k;
-const GROUPS = [['Alltag & Wissen',['listen','lieder','angebote','medien']], ['Zur Ruhe kommen',['atem','medi','pause','achtsam','detox']],['Innere Haltung',['dank','gelassen','genug','ort','stoa']],['Wir zwei',['reden','mediator','abend','album','spiel']]];
-let tool = null, game = null, busy = false, timers = [], ac = null, nodes = [], lock = null;
+const GROUPS = [['Mit Baby',['klang','lieder','kinderspiele','album','angebote']], ['Alltag & Wissen',['listen','medien']], ['Zur Ruhe kommen',['atem','medi','pause','achtsam','detox']],['Innere Haltung',['dank','gelassen','genug','ort','stoa']],['Wir zwei',['reden','mediator','abend','spiel']]];
+let toolY = 0, tool = null, game = null, busy = false, timers = [], ac = null, nodes = [], lock = null;
 const later = (f, ms) => timers.push(setTimeout(f, ms));
 const pick = a => a[Math.floor(Math.random()*a.length)];
 const drafts = {}, ui = {};
@@ -510,7 +528,7 @@ function noise(kind) {
 }
 function stopAll() {
   timers.forEach(clearTimeout); timers = []; nodes.forEach(n => { try { n.stop(); } catch {} }); nodes = []; busy = false;
-  document.getElementById('full')?.remove(); lock?.release?.().catch(() => {}); lock = null;
+  document.getElementById('full')?.remove(); sleepOut = null; if ($('sleepleft')) $('sleepleft').textContent = ''; lock?.release?.().catch(() => {}); lock = null;
 }
 
 // --- Atmen
@@ -561,7 +579,7 @@ function meditate() {
 }
 // --- Gemerkte Einträge (nur auf diesem Handy)
 const list = k => store.get(k) || [];
-const keep = (k, t) => store.set(k, [...list(k), { d:today(), t }].slice(-60));
+const keep = (k, t) => store.set(k, [...list(k), { d:today(), t }]);
 const shortDate = d => new Date(d+'T12:00').toLocaleDateString('de-DE',{day:'numeric',month:'numeric'});
 const history = (k, title) => list(k).length ? fold(`${title} (${list(k).length})`, list(k).slice().reverse().map(e => `<p><span class="small">${shortDate(e.d)}</span> ${esc(e.t)}</p>`).join('')) : '';
 const drawCard = (key, title, items, label) => card(`<h3>${title}</h3><p class="draw">${esc(ui['draw_'+key] || 'Tippe und lass dich überraschen.')}</p>${row(act('draw:'+key, label))}`, 'sand');
@@ -574,9 +592,9 @@ const PAUSE = { '1 Minute':['Schultern hoch, halten, fallen lassen. Dreimal.','S
   '1 Stunde':['Schlafen. Wirklich. Alles andere wartet.','Allein einen Kaffee trinken gehen.','Sport oder ein langer Spaziergang.','Bittet Familie oder Freunde um eine Kinderwagen-Runde.','Ein Bad mit Ohrstöpseln, während der andere zuständig ist.'] };
 const MINDFUL = [['5-4-3-2-1','5 Dinge sehen, 4 fühlen, 3 hören, 2 riechen, 1 schmecken.'],['Ein Kind, eine Minute','Nur schauen: Hände, Atem, Gesicht.'],['Erster Schluck','Trink den ersten Schluck so, als wäre er neu.'],['Türschwelle','Jedes Mal, wenn du durch eine Tür gehst: ein bewusster Atemzug.'],['Drei Atemzüge','Bevor du ein Kind hochnimmst, atme dreimal.'],['Geräusche zählen','Wie viele verschiedene Geräusche hörst du in einer Minute?'],['Warme Hände','Beim Abwaschen nur Wasser, Schaum und Temperatur spüren.'],['Füße am Boden','Spür Ferse, Ballen, Zehen. Verlagere langsam das Gewicht.'],['Kurzer Körperscan','Wo ist es eng? Atme dorthin. Wo ist es weich?'],['Himmel','Eine Minute Wolken oder Sterne anschauen.'],['Gehmeditation','Zehn sehr langsame Schritte. Heben, schieben, setzen.'],['Atem zählen','Zähle Ausatmer bis 10. Verzählt? Fang freundlich neu an.'],['Duft','Riech bewusst: Kaffee, Babykopf, frische Luft.'],['Eine Farbe','Finde in zwei Minuten alles Blaue im Raum.'],['Wickeln in Ruhe','Einmal ganz ohne Eile: ansehen, erzählen, berühren.'],['Gefühlscheck','„Was fühle ich gerade, wo im Körper, wie stark von 1 bis 10?“']];
 const THANKS = ['Welcher Moment heute hat nur eine Sekunde gedauert und war schön?','Wem verdankst du, dass heute etwas leichter war?','Was kann dein Körper, worüber du froh bist?','Welches Geräusch in eurer Wohnung wirst du einmal vermissen?','Was hat dein Lieblingsmensch getan, ohne dass du fragen musstest?','Welcher Gegenstand erleichtert dir gerade das Leben?','Was war heute weniger schlimm als befürchtet?','Was hast du über eines der Kinder neu entdeckt?','Wofür wärst du vor fünf Jahren unendlich dankbar gewesen?','Was an deinem Essen heute kam von der Arbeit anderer Menschen?'];
-const KIND = ['Du musst das nicht schön finden, um es gut zu machen.','Dieser Moment geht vorbei.','Eins nach dem anderen.','Gut genug ist gut.','Du darfst müde sein und trotzdem lieben.','Nicht jede Nachricht braucht heute eine Antwort.','Du lernst gerade. Niemand konnte das vorher.','Wut ist ein Gefühl, keine Anweisung.'];
-const ENOUGH_NOW = ['Ein warmes Essen.','Ein Bett, in das du dich legen kannst.','Jemand, der mit dir wach ist.','Zwei Kinder, die dich gerade nicht vergleichen.','Wasser aus dem Hahn.','Ein Mensch, den du anrufen könntest.'];
-const DRAWS = { pause:() => { const k = pick(Object.keys(PAUSE)); return k + ': ' + pick(PAUSE[k]); }, mind:() => { const m = pick(MINDFUL); return m[0] + ': ' + m[1]; }, thanks:() => pick(THANKS), kind:() => pick(KIND), jar:() => list('dank').length ? (e => shortDate(e.d)+': '+e.t)(pick(list('dank'))) : 'Das Glas ist noch leer. Wirf unten etwas hinein.', have:() => pick(ENOUGH_NOW), evening:() => pick(EVENING[ui.energy || 'muede']), talk:() => pick(TALK) };
+const KIND = ['Du darfst heute langsam sein.','Nicht alles muss jetzt gelöst werden.','Deine Liebe zeigt sich auch in kleinen Dingen.','Müde ist nicht dasselbe wie schlecht.','Du bist nicht allein damit.','Auch dieser Tag darf unvollkommen sein.','Atme. Die Wäsche läuft nicht weg.','Du machst mehr, als du siehst.','Hilfe annehmen ist eine Stärke.','Ein Schritt ist auch ein Weg.','Du darfst Nein sagen.','Es ist okay, wenn heute nur Füttern und Schlafen klappt.','Sei mit dir so freundlich wie mit einer guten Freundin.','Nähe braucht keine Perfektion.','Morgen ist ein neuer Versuch.','Du musst niemandem beweisen, dass du es schaffst.','Ein weinendes Baby ist kein Urteil über dich.','Pausen gehören zur Arbeit dazu.','Das Chaos erzählt, dass hier gelebt wird.','Du darfst stolz auf kleine Siege sein.','Vergleiche nehmen dir Freude, die dir zusteht.','Was du heute nicht schaffst, darf warten.','Auch Eltern müssen erst wachsen.','Ein tiefer Atemzug ist schon Fürsorge.','Ihr seid ein Team, auch wenn es knirscht.','Du bist genau das Zuhause, das gebraucht wird.','Gefühle kommen und gehen wie Wetter.','Lächle dir im Spiegel kurz zu.','Heute zählt da sein mehr als glänzen.','Du hast schon schwere Tage geschafft.','Du musst das nicht schön finden, um es gut zu machen.','Dieser Moment geht vorbei.','Eins nach dem anderen.','Gut genug ist gut.','Du darfst müde sein und trotzdem lieben.','Nicht jede Nachricht braucht heute eine Antwort.','Du lernst gerade. Niemand konnte das vorher.','Wut ist ein Gefühl, keine Anweisung.'];
+const ENOUGH_NOW = ['Ein Dach, das dicht ist.','Warmes Wasser, sooft ihr wollt.','Saubere Kleidung für morgen.','Ein Atemzug, der von allein kommt.','Die Hand, die nach deiner greift.','Fünf Minuten Stille zwischendurch.','Eine Tasse, die noch warm ist.','Menschen, die an euch denken.','Das Licht am Fenster.','Ein Körper, der euch durch die Nacht getragen hat.','Ein Lachen, auch wenn es kurz war.','Brot im Schrank.','Eine Decke, unter die zwei passen.','Ein Name, den ihr mit Liebe ausgesucht habt.','Füße, die den Boden spüren.','Bäume vor der Tür oder in der Nähe.','Zeit, die ihr heute zusammen hattet.','Ein Lied, das euch beruhigt.','Der Geruch von eurem Kind.','Ein Arzt, den man anrufen kann.','Strom, Heizung, Kühlschrank.','Ein Partner, der auch müde ist und trotzdem bleibt.','Gebrauchte Sachen, die völlig reichen.','Ein Spaziergang, der nichts kostet.','Das, was ihr heute gelernt habt.','Ein einfaches Essen ohne Anspruch.','Eine Aufgabe, die erledigt ist.','Dass morgen noch ein Tag kommt.','Ein Kind braucht Nähe mehr als Neues.','Nicht mehr haben zu müssen, um wertvoll zu sein.','Die Ruhe, wenn beide kurz schlafen.','Ein gemeinsamer Blick, der ohne Worte reicht.','Ein Stuhl, auf dem du sitzen darfst.','Wolken, die man anschauen kann.','Euer eigenes Tempo.','Ein warmes Essen.','Ein Bett, in das du dich legen kannst.','Jemand, der mit dir wach ist.','Zwei Kinder, die dich gerade nicht vergleichen.','Wasser aus dem Hahn.','Ein Mensch, den du anrufen könntest.'];
+const DRAWS = { pause:() => pick(PAUSE[ui.pdur || '5 Minuten']), mind:() => { const m = pick(MINDFUL); return m[0] + ': ' + m[1]; }, thanks:() => pick(THANKS), kind:() => pick(KIND), jar:() => list('dank').length ? (e => shortDate(e.d)+': '+e.t)(pick(list('dank'))) : 'Das Glas ist noch leer. Wirf unten etwas hinein.', have:() => pick(ENOUGH_NOW), evening:() => pick(EVENING[ui.energy || 'muede']), talk:() => pick(TALK) };
 
 // --- Kommunikation
 const METHODS = [
@@ -597,7 +615,7 @@ const RULES = [['„aber“ → „und“','„Danke fürs Kochen, aber die Küc
 const AGREE = ['Ein Thema auf einmal.','Keine Grundsatzgespräche nachts um drei.','Stopp-Wort vereinbaren: 20 Minuten Pause, dann weiterreden.','Erst verstehen, dann antworten.','Kein Aufrechnen, wer mehr gemacht hat.','Nicht vor Besuch streiten.','Am Ende ein Satz, der verbindet.'];
 function redenBody() {
   const t = ui.rtab || 'gefuehl';
-  const tabs = chips('data-act', 'rtab:'+t, [['rtab:gefuehl','Gefühle ausdrücken'],['rtab:regeln','Gesprächsregeln'],['rtab:methoden','Übungen']]);
+  const tabs = `<div class="rtabs">${[['gefuehl','💗','Gefühle'],['regeln','🤝','Regeln'],['methoden','🗣️','Übungen']].map(x => `<button class="${t === x[0] ? 'on' : ''}" data-act="rtab:${x[0]}"><span>${x[1]}</span>${x[2]}</button>`).join('')}</div>`;
   if (t === 'gefuehl') { const f = ui.feel, n = ui.need, wish = val('wish'), s = f && n ? `Ich bin gerade ${f}, weil mir ${n} fehlt.${wish ? ` Kannst du ${wish}?` : ''}` : '';
     return tabs + card(`<h3>1 · Ich fühle mich …</h3>${chips('data-act', 'feel:'+f, FEEL.map(x => ['feel:'+x, x]))}<h3>2 · Ich brauche …</h3>${chips('data-act', 'need:'+n, NEED.map(x => ['need:'+x, x]))}<h3>3 · Meine Bitte: Kannst du …</h3>${inp('wish','z. B. heute die Abendrunde übernehmen')}${row(act('sentence','Satz zeigen'))}${ui.sent && s ? `<p class="draw">„${esc(s)}“</p>${row(act('tozettel','Als Zettel speichern'))}` : ''}`)
       + card(`<h3>Noch mehr Übungen</h3>${fold('Gefühlswetter','<p>Jeder sagt sein inneres Wetter: sonnig, neblig, Sturm. Ohne Begründung. Danach fragt der andere: „Was würde helfen?“</p>')}${fold('Ampel','<p>Grün: Ich habe Kraft. Gelb: wenig. Rot: Ich brauche jetzt Entlastung. Ein Wort reicht.</p>')}${fold('Rose, Dorn, Knospe','<p>Abends: etwas Schönes, etwas Schweres, etwas, worauf du dich freust.</p>')}${fold('Unter der Wut','<p>Frag dich: Was liegt darunter? Oft Angst, Überforderung oder der Wunsch, gesehen zu werden. Sag das statt des Vorwurfs.</p>')}`) + doneRow('reden'); }
@@ -607,9 +625,7 @@ function redenBody() {
 }
 
 // --- Fester Abend
-const EVENING = { muede:['Zusammen auf dem Sofa liegen, Handys in die Küche.','Gegenseitig 10 Minuten die Füße massieren.','Ein Hörbuch oder Album gemeinsam hören.','Alte Fotos vom Kennenlernen ansehen.','Tee kochen und jeder erzählt einen Moment der Woche.','Früh ins Bett und noch kuscheln.'],
-  okay:['Zusammen etwas Neues kochen.','Picknick auf dem Wohnzimmerboden.','Ein Brettspiel oder eines der Spiele hier.','Wohnzimmer-Kino mit Popcorn.','Briefe an euch in einem Jahr schreiben.','Blind verkosten: Schokolade, Käse, Saft.','Zusammen zu drei alten Lieblingsliedern tanzen.','Den nächsten Ausflug planen.'],
-  aus:['Essen gehen ins Lieblingslokal.','Spaziergang mit Eis oder Glühwein.','Kino oder Konzert.','Der Ort eures ersten Dates.','Sauna oder Schwimmen.','Gemeinsam einen Kurs ausprobieren.'] };
+const EVENING = { muede:['Beide Handys weg, Kerze an, jeder erzählt 5 Minuten.','Fußbad zu zweit mit Salz und warmem Wasser.','Ein Hörbuch im Dunkeln hören.','Gegenseitig den Nacken massieren, je 10 Minuten.','Eine Folge eurer Serie, danach 10 Minuten reden.','Brotzeit im Bett.','Die schönsten Handyfotos des Monats aussuchen.','Euch gegenseitig ein Kapitel vorlesen.','Zu zweit duschen oder baden, wenn die Kinder schlafen.','Auf dem Balkon oder am Fenster Sterne suchen.','Musik von dem Jahr hören, in dem ihr euch kennengelernt habt.','Früh ins Bett und sich drei schöne Dinge zuflüstern.'], okay:['Flammkuchen selbst belegen, jeder eine Hälfte für den anderen.','Ein Gericht aus eurem Traumurlaubsland kochen.','Cocktails oder Mocktails mixen und benoten.','Ein 500-Teile-Puzzle beginnen.','Eine Liste: 10 Ausflüge für 2027.','Fotobuch vom ersten Jahr beginnen.','Wohnzimmer umstellen oder eine Ecke gemütlich machen.','Kräuter oder Blumen für die Fensterbank einpflanzen.','Tanzstunde per Video im Wohnzimmer.','Gemeinsam etwas Kleines für die Kinder basteln.','Brief an eure Kinder zum 18. Geburtstag schreiben.','Quizduell: Wer kennt mehr Lieder am Anfang?','Feuerschale oder Kerzen im Garten, dazu Tee.','Eine Nachtrunde durch den Ort, einer mit Taschenlampe, wenn jemand aufpasst.'], aus:['Spaziergang am Friedrich-Wilhelm-Kanal in Groß Lindow.','Picknick am Großen Müllroser See.','Rundweg um den Müllroser See (rund 9 km).','Wanderung im Schlaubetal zur Ragower Mühle.','Kloster Neuzelle mit Barockgarten ansehen.','Über die Stadtbrücke von Frankfurt (Oder) nach Słubice zum Essen.','Bummel auf der Oderpromenade in Frankfurt (Oder).','Radtour auf dem Oder-Neiße-Radweg ab Brieskow-Finkenheerd.','Konzert oder Theater in Frankfurt (Oder): Programm vorher prüfen.','Ausflug nach Beeskow mit Burg und Altstadt.','Eisenhüttenstadt: Architektur der Planstadt entdecken.','Sonnenuntergang an den Oderwiesen.','Thermalbad oder Sauna in Bad Saarow.','Essen gehen in Müllrose und am Marktplatz bummeln.','Ein Tag im Spreewald mit Kahnfahrt (in der warmen Jahreszeit).'] };
 const TALK = ['Was war diese Woche dein schönster Moment?','Worin fühlst du dich als Elternteil gewachsen?','Was vermisst du von früher, und was davon holen wir zurück?','Wobei wünschst du dir mehr Hilfe?','Was hat dich zuletzt an mir beeindruckt?','Wohin reisen wir, wenn die beiden größer sind?','Welche Familientradition wollen wir erfinden?','Was soll ich öfter tun?','Worüber hast du zuletzt nachgedacht, ohne es zu sagen?','Wie geht es unserer Nähe, auf einer Skala von 1 bis 10?'];
 function nextDate() {
   const d = data.date; if (!d?.every || d.wd === undefined) return null;
@@ -622,7 +638,7 @@ const nextText = () => { const t = nextDate(); return t ? t.toLocaleDateString('
 function abendBody() {
   const d = data.date || {}, set = (k, list) => chips('data-act', `${k}:${d[k]}`, list.map(([v,l]) => [`${k}:${v}`, l]));
   return card(`<h3>Wie oft?</h3>${set('every', [['woche','wöchentlich'],['zwei','alle 2 Wochen'],['monat','monatlich']])}<h3>Welcher Tag?</h3>${set('wd', [[1,'Mo'],[2,'Di'],[3,'Mi'],[4,'Do'],[5,'Fr'],[6,'Sa'],[0,'So']])}<h3>Uhrzeit</h3>${set('time', [['18:00','18 Uhr'],['19:00','19 Uhr'],['20:00','20 Uhr'],['21:00','21 Uhr'],['10:00','Vormittags']])}<h3>Wie lang?</h3>${set('dur', [[15,'15 Min.'],[30,'30 Min.'],[60,'1 Std.'],[120,'2 Std.']])}<p class="draw">${nextText() ? 'Nächster Abend: ' + nextText() + (d.dur ? ` · ${d.dur} Min.` : '') : 'Wählt mindestens Häufigkeit und Tag.'}</p>`)
-    + card(`<h3>Was machen wir?</h3>${chips('data-act', 'energy:'+(ui.energy || 'muede'), [['energy:muede','Wir sind platt'],['energy:okay','Etwas Kraft'],['energy:aus','Babysitter da']])}<p class="draw">${esc(ui.draw_evening || 'Zieht eine Idee.')}</p>${row(act('draw:evening','Idee ziehen'))}`, 'sand')
+    + card(`<h3>Was machen wir?</h3>${chips('data-act', 'energy:'+(ui.energy || 'muede'), [['energy:muede','Wir sind platt'],['energy:okay','Etwas Kraft'],['energy:aus','Ausflug']])}<p class="draw">${esc(ui.draw_evening || 'Zieht eine Idee.')}</p>${row(act('draw:evening','Idee ziehen'))}${fold('Alle Ideen ansehen', EVENING[ui.energy || 'muede'].map(x => `<p>• ${x}</p>`).join(''))}${(ui.energy === 'aus') ? '<p class="small">Ausgehend von Groß Lindow. Öffnungszeiten und Wege vorher prüfen. Der Helenesee ist gesperrt, deshalb fehlt er hier.</p>' : ''}`, 'sand')
     + drawCard('talk','Gesprächsstarter',null,'Frage ziehen')
     + card(`<h3>Damit es wirklich klappt</h3>${fold('Klein anfangen','<p>20 Minuten, die stattfinden, sind besser als ein perfekter Abend, der ausfällt.</p>')}${fold('Wenn ein Kind schreit','<p>Kein Scheitern. Kümmert euch, und macht danach fünf Minuten weiter oder verschiebt auf morgen.</p>')}${fold('Tabuthemen','<p>Für diese Zeit: keine To-dos, keine Finanzen, kein Handy.</p>')}${fold('Wer plant?','<p>Wechselt euch ab. Wer dran ist, entscheidet, und der andere sagt ja.</p>')}${fold('Wer passt auf?','<p>Fragt Großeltern oder Freunde früh. Auch wellcome oder ein Babysitter können helfen, siehe „Eltern-Angebote“.</p>')}`) + doneRow('abend');
 }
@@ -639,10 +655,10 @@ function angeboteBody() {
 const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
 const MEDIA = [
   ['💞 Paar & Liebe', ['John Gottman: Die 7 Geheimnisse der glücklichen Ehe','Hans Jellouschek und Bettina Jellouschek-Otto: Familie werden – Paar bleiben','Stefanie Stahl: Jeder ist beziehungsfähig','Sue Johnson: Halt mich fest','Esther Perel: Was Liebe braucht','Guy Bodenmann: Was Paare stark macht'],
-    [['ZDF Terra X: Liebe, mit Leon Windscheid','https://www.zdf.de/dokus/terra-x-liebe-mit-leon-windscheid-100'],['Terra Xplore: Sind wir beziehungsunfähig?','https://www.zdf.de/glueckliche-beziehung-trotz-kindheitstrauma-100.html'],['John Gottman über glückliche Paare',yt('Gottman TEDx making marriage work')],['Stefanie Stahl über Beziehungen',yt('Stefanie Stahl Beziehung Vortrag')],['Esther Perel: Liebe und Nähe',yt('Esther Perel TED deutsch Untertitel')]]],
+    [['ZDF Terra X: Liebe','https://www.zdf.de/dokus/terra-x-liebe-mit-leon-windscheid-100'],['Terra Xplore: Sind wir beziehungsunfähig?','https://www.zdf.de/glueckliche-beziehung-trotz-kindheitstrauma-100.html'],['John Gottman über glückliche Paare',yt('Gottman TEDx making marriage work')],['Vortrag über Beziehungsmuster',yt('Stefanie Stahl Beziehung Vortrag')],['Esther Perel: Liebe und Nähe',yt('Esther Perel TED deutsch Untertitel')]]],
   ['💬 Reden & Streiten', ['Marshall Rosenberg: Gewaltfreie Kommunikation','Michael Lukas Moeller: Die Wahrheit beginnt zu zweit','Friedemann Schulz von Thun: Miteinander reden 1','Gary Chapman: Die 5 Sprachen der Liebe (beliebt, wenig belegt)'],
     [['Schulz von Thun: Vier-Ohren-Modell',yt('Schulz von Thun vier Ohren Modell erklärt')],['Gewaltfreie Kommunikation erklärt',yt('Rosenberg Gewaltfreie Kommunikation Einführung deutsch')],['Richtig streiten als Paar',yt('richtig streiten Paare Psychologie')],['Aktives Zuhören üben',yt('aktives Zuhören Paare Übung')]]],
-  ['🎭 Gefühle & Leon Windscheid', ['Leon Windscheid: Besser fühlen','Leon Windscheid: Besser fühlen – das Workbook','Leon Windscheid: Das Geheimnis der Psyche','Leon Windscheid: Das Riesenrad der Gefühle (Kinderbuch ab 5, für später)','Stefanie Stahl: Das Kind in dir muss Heimat finden','Brené Brown: Verletzlichkeit macht stark'],
+  ['🎭 Gefühle', ['Leon Windscheid: Besser fühlen','Leon Windscheid: Besser fühlen – das Workbook','Leon Windscheid: Das Geheimnis der Psyche','Leon Windscheid: Das Riesenrad der Gefühle (Kinderbuch ab 5, für später)','Stefanie Stahl: Das Kind in dir muss Heimat finden','Brené Brown: Verletzlichkeit macht stark','Lisa Feldman Barrett: Wie Gefühle entstehen','Russ Harris: Wer dem Glück hinterherrennt, läuft daran vorbei'],
     [['Gute Gefühle: Wie entstehen Gefühle?','https://www.zdf.de/video/shows/gute-gefuehle-mit-dr-leon-windscheid-100/show-gute-gefuehle-mit-dr-leon-windscheid-wie-enstehen-deine-gefuehle-100'],['Gute Gefühle: Wie geht gutes Fühlen?','https://www.zdf.de/video/shows/gute-gefuehle-mit-dr-leon-windscheid-100/show-gute-gefuehle-mit-dr-leon-windscheid-wie-geht-gutes-fuehlen-100'],['Alles perfekt – Bühnenshow (Gut genug?)','https://www.zdf.de/terra-xplore-alles-perfekt-die-show-100.html'],['Podcast: Betreutes Fühlen','https://podcasts.apple.com/podcast/id1478101145'],['Brené Brown über Empathie',yt('Brené Brown Empathie deutsch')]]],
   ['🌿 Gelassenheit', ['Marc Aurel: Selbstbetrachtungen','Epiktet: Handbüchlein der Moral','Seneca: Von der Kürze des Lebens','Kristin Neff: Selbstmitgefühl','Jon Kabat-Zinn: Gesund durch Meditation','Viktor Frankl: … trotzdem Ja zum Leben sagen'],
     [['Progressive Muskelentspannung',yt('progressive Muskelentspannung 10 Minuten deutsch')],['Bodyscan zum Einschlafen',yt('Bodyscan Schlaf deutsch 10 Minuten')],['Selbstmitgefühl üben',yt('Kristin Neff Selbstmitgefühl Übung deutsch')],['Stoizismus einfach erklärt',yt('Stoizismus einfach erklärt')]]],
@@ -709,6 +725,7 @@ let dice = '', mem = [], open_ = [], bubbles = 12, popped = 0, G = {};
 const winner = f => [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].map(l => f[l[0]] && f[l[0]] === f[l[1]] && f[l[0]] === f[l[2]] ? f[l[0]] : null).find(Boolean);
 function newGame(g) {
   stopAll(); game = g || null; dice = ''; open_ = []; popped = 0; G = {};
+  if (g === 'memory') G = { turn:0, score:[0,0] };
   if (g === 'memory') mem = [...'🍼🧸🌙⭐🐻🦆🎈🌷'].flatMap(e => [{e},{e}]).sort(() => Math.random() - .5);
   if (g === 'ttt') G = { f:Array(9).fill(''), t:'🍪' };
   if (g === 'emoji') G = { i:Math.floor(Math.random()*EMOJI.length), open:false };
@@ -716,7 +733,7 @@ function newGame(g) {
 }
 function flash(seq, i = 0) { if (i >= seq.length) { G.wait = false; G.msg = 'Du bist dran.'; return render(); }
   later(() => { G.lit = seq[i]; tone([262,330,392,523][seq[i]], .08, .02, .35); render(); later(() => { G.lit = null; render(); flash(seq, i+1); }, 420); }, 320); }
-const GAMES = [['Zu zweit',[['kennen','💘 Kennst du mich?'],['wer','👉 Wer von uns?'],['werbinich','🕵️ Wer bin ich?'],['lieber','🤔 Lieber dies oder das?'],['story','📖 Geschichte erfinden'],['wuerfel','🎲 Gesten-Würfel'],['ttt','❌ Keks gegen Muffin'],['blitz','⏱️ Kategorien-Blitz'],['emoji','🧩 Emoji-Rätsel']]],['Für dich allein',[['memory','🃏 Memory'],['simon','🌈 Farbfolge merken'],['reakt','⚡ Blitzreaktion'],['blasen','🫧 Blasen platzen']]]];
+const GAMES = [['Zu zweit',[['kennen','💘 Kennst du mich?'],['wer','👉 Wer von uns?'],['werbinich','🕵️ Wer bin ich?'],['lieber','🤔 Lieber dies oder das?'],['story','📖 Geschichte erfinden'],['wuerfel','🎲 Gesten-Würfel'],['ttt','❌ Keks gegen Muffin'],['blitz','⏱️ Kategorien-Blitz'],['emoji','🧩 Emoji-Rätsel'],['memory','🃏 Memory-Duell']]]];
 function gameView() {
   const back = row(b(false,'data-game=""','‹ Alle Spiele')), o = other();
   if (['kennen','wer','lieber','werbinich'].includes(game)) return swipeGame(back);
@@ -724,9 +741,9 @@ function gameView() {
   if (game === 'wuerfel') return card(`<h2>🎲 Kleine Gesten</h2><p class="big">🎲</p><p>${dice || 'Würfelt und macht, was kommt.'}</p>${row(b(true,'data-roll="1"','Würfeln'))}`) + back;
   if (game === 'ttt') { const w = winner(G.f), fullb = G.f.every(Boolean);
     return card(`<h2>Keks gegen Muffin</h2><p>${w ? w + ' gewinnt! 🎉' : fullb ? 'Unentschieden. Umarmung für beide.' : G.t + ' ist dran.'}</p><div class="mem three">${G.f.map((c,i) => b(false,`data-act="ttt:${i}"`, c || '&nbsp;')).join('')}</div>${row(b(false,'data-game="ttt"','Neue Runde'))}`) + back; }
-  if (game === 'blitz') return card(`<h2>Kategorien-Blitz</h2><p>Abwechselnd ein Wort mit dem Buchstaben. Wem in 30 Sekunden nichts einfällt, der holt das nächste Getränk.</p><p class="draw">${G.cat || 'Bereit?'}</p><p class="big" id="blitz">${G.left ?? 30}</p>${row(act('g:blitz', G.cat ? 'Neue Runde' : 'Start'))}`) + back;
+  if (game === 'blitz') return card(`<h2>Kategorien-Blitz</h2>${SOUNDHINT}<p>Abwechselnd ein Wort mit dem Buchstaben. Wem in 30 Sekunden nichts einfällt, der holt das nächste Getränk.</p><p class="draw">${G.cat || 'Bereit?'}</p><p class="big" id="blitz">${G.left ?? 30}</p>${row(act('g:blitz', G.cat ? 'Neue Runde' : 'Start'))}`) + back;
   if (game === 'emoji') { const e = EMOJI[G.i]; return card(`<h2>Welches Wort ist das?</h2><p class="big">${e[0]}</p><p class="draw">${G.open ? e[1] : 'Ratet gemeinsam.'}</p>${row(act('g:solve','Auflösen', false), act('g:nextemoji','Nächstes'))}`) + back; }
-  if (game === 'memory') return card(`<h2>Memory</h2><div class="mem">${mem.map((c,i) => b(false,`data-mem="${i}"`, c.done || open_.includes(i) ? c.e : '❔')).join('')}</div><p>${mem.every(c => c.done) ? 'Alle gefunden! 🎉' : ''}</p>${row(b(false,'data-game="memory"','Neu mischen'))}`) + back;
+  if (game === 'memory') return card(`<h2>Memory-Duell</h2><p><b>${esc(name(['p1','p2'][G.turn]))}</b> ist dran · ${esc(name('p1'))} ${G.score[0]} : ${G.score[1]} ${esc(name('p2'))}</p><div class="mem">${mem.map((c,i) => b(false,`data-mem="${i}"`, c.done || open_.includes(i) ? c.e : '❔')).join('')}</div><p>${mem.every(c => c.done) ? (G.score[0] === G.score[1] ? 'Unentschieden! 🎉' : esc(name(G.score[0] > G.score[1] ? 'p1' : 'p2')) + ' gewinnt! 🎉') : ''}</p>${row(b(false,'data-game="memory"','Neu mischen'))}`) + back;
   if (game === 'simon') return card(`<h2>Farbfolge merken</h2><p>${G.msg || 'Merk dir die Reihenfolge und tippe sie nach.'}</p><div class="simon">${COLORS.map((c,i) => `<button data-act="simon:${i}" style="background:${c}" class="${G.lit === i ? 'lit' : ''}" aria-label="Farbe ${i+1}"></button>`).join('')}</div>${row(act('g:simon', G.seq ? 'Neu starten' : 'Start'))}`) + back;
   if (game === 'reakt') return card(`<h2>Blitzreaktion</h2><button class="react ${G.go ? 'go' : ''}" data-act="react">${G.msg || 'Tippe zum Start, dann warte auf Grün.'}</button><p class="small">${G.best ? 'Beste Zeit heute: ' + G.best + ' ms' : ''}</p>`) + back;
   if (game === 'blasen') return card(`<h2>Blasen platzen</h2><div class="mem">${[...Array(bubbles)].map(() => `<button data-pop="1">🫧</button>`).join('')}</div><p>Geplatzt: <b id="popped">${popped}</b></p>${row(b(false,'data-game="blasen"','Neue Blasen'))}`) + back;
@@ -763,20 +780,19 @@ function addItem(k) { const v = $('in_'+k).value.trim(); $('in_'+k).value = ''; 
 // --- Tool-Seiten
 function toolBody() {
   if (tool === 'atem') { const m = ui.breath || 'kasten';
-    return card(`${chips('data-act','breath:'+m, [['breath:kasten','Kasten 4-4-4-4'],['breath:seufzer','Seufzer'],['breath:ruhig','4 ein, 6 aus']])}<div class="box4"><div id="bfill"></div>${m === 'kasten' ? '<i id="bdot"></i>' : ''}<span id="bcount"></span></div><h2 id="bword" style="text-align:center">Bereit?</h2>${row(b(true,'data-breathe="1"','Start'), b(false,'data-stop="1"','Stopp'))}<p class="small">Viele beruhigt das. In einer Studie (Balban 2023) hob die Seufzer-Atmung die Stimmung stärker als andere Muster. Wird dir schwindlig, atme normal weiter. Für den Ton den Lautlos-Modus ausschalten. Beim iPhone vibriert der Browser nicht.</p>`); }
-  if (tool === 'medi') return card(`<h3>Worauf möchtest du achten?</h3>${chips('data-act','med:'+(ui.med || 'atem'), MEDI.map(m => ['med:'+m[0], m[1]]))}<p class="small">${MEDI.find(m => m[0] === (ui.med || 'atem'))[2]}</p><h3>Klang</h3>${chips('data-act','sound:'+(ui.sound || 'regen'), SOUNDS.map(x => ['sound:'+x[0], x[1]]))}<h3>Bild</h3>${chips('data-act','vis:'+(ui.vis || 'kreis'), VIS.map(x => ['vis:'+x[0], x[1]]))}<h3>Dauer</h3>${chips('data-act','min:'+(ui.min || 5), [1,3,5,10,20].map(n => ['min:'+n, n+' Min.']))}${row(b(true,'data-meditate="1"','▶ Im Vollbild starten'))}<p class="small">Keine Stimme, nur Klang und Bild. Bleibt das Display an, läuft auch der Ton weiter.</p>`);
-  if (tool === 'pause') return drawCard('pause','Welche Pause heute?',null,'Pause ziehen') + card(Object.entries(PAUSE).map(([k,v]) => fold(`${k} <span class="count">${v.length}</span>`, v.map(t => `<p>• ${t}</p>`).join(''))).join('')) + card(`<h3>🆘 Wenn das Schreien zu viel wird</h3><p>Leg das Baby sicher auf den Rücken ins Bettchen, geh kurz aus dem Zimmer und atme. Schau nach ein paar Minuten wieder nach. <b>Niemals schütteln.</b> Hol dir Hilfe.</p>`, 'sage') + doneRow('pause');
+    return card(`${SOUNDHINT}${chips('data-act','breath:'+m, [['breath:kasten','Kasten 4-4-4-4'],['breath:seufzer','Seufzer'],['breath:ruhig','4 ein, 6 aus']])}<div class="box4"><div id="bfill"></div>${m === 'kasten' ? '<i id="bdot"></i>' : ''}<span id="bcount"></span></div><h2 id="bword" style="text-align:center">Bereit?</h2>${row(b(true,'data-breathe="1"','Start'), b(false,'data-stop="1"','Stopp'))}<p class="small">Viele beruhigt das. In einer Studie (Balban 2023) hob die Seufzer-Atmung die Stimmung stärker als andere Muster. Wird dir schwindlig, atme normal weiter. Für den Ton den Lautlos-Modus ausschalten. Beim iPhone vibriert der Browser nicht.</p>`); }
+  if (tool === 'medi') return card(`${SOUNDHINT}<h3>Worauf möchtest du achten?</h3>${chips('data-act','med:'+(ui.med || 'atem'), MEDI.map(m => ['med:'+m[0], m[1]]))}<p class="small">${MEDI.find(m => m[0] === (ui.med || 'atem'))[2]}</p><h3>Klang</h3>${chips('data-act','sound:'+(ui.sound || 'regen'), SOUNDS.map(x => ['sound:'+x[0], x[1]]))}<h3>Bild</h3>${chips('data-act','vis:'+(ui.vis || 'kreis'), VIS.map(x => ['vis:'+x[0], x[1]]))}<h3>Dauer</h3>${chips('data-act','min:'+(ui.min || 5), [1,3,5,10,20].map(n => ['min:'+n, n+' Min.']))}${row(b(true,'data-meditate="1"','▶ Im Vollbild starten'))}<p class="small">Keine Stimme, nur Klang und Bild. Bleibt das Display an, läuft auch der Ton weiter.</p>`);
+  if (tool === 'pause') return card(`<h3>Wie viel Zeit hast du?</h3>${chips('data-act','pdur:'+(ui.pdur || '5 Minuten'), Object.keys(PAUSE).map(k => ['pdur:'+k, k]))}<p class="draw">${esc(ui.draw_pause || '🎁 Zieh deine Überraschung.')}</p>${row(act('draw:pause','Pause ziehen'))}`, 'sand') + card(`<h3>🆘 Wenn das Schreien zu viel wird</h3><p>Leg das Baby sicher auf den Rücken ins Bettchen, geh kurz aus dem Zimmer und atme. Schau nach ein paar Minuten wieder nach. <b>Niemals schütteln.</b> Hol dir Hilfe.</p>`, 'sage') + doneRow('pause');
   if (tool === 'achtsam') return drawCard('mind','Übung des Augenblicks',null,'Übung ziehen') + card(`<h3>👶 Mit Kind</h3>${WITHKID.map(m => fold(m[0], `<p>${m[1]}</p>`)).join('')}`, 'sand') + card(`<p class="small">Achtsamkeit ist gut erforscht, diese kleinen Übungen einzeln nicht.</p>${MINDFUL.map(m => fold(m[0], `<p>${m[1]}</p>`)).join('')}`) + doneRow('achtsam');
-  if (tool === 'dank') return drawCard('thanks','Dank-Impuls',null,'Neue Frage') + card(`<h3>🫙 Euer Dankglas</h3><div class="jar">${list('dank').slice(-24).map((_,i) => `<i style="--h:${(i*47)%360}"></i>`).join('')}</div>${inp('dankin','Heute bin ich dankbar für …',2)}${row(act('save:dank','Ins Glas'), act('draw:jar','Zettel ziehen', false))}<p class="draw">${esc(ui.draw_jar || '')}</p>${history('dank','Alle Zettel')}<p class="small">Bleibt nur auf deinem Handy.</p>`)
-    + card(`<h3>💌 Dank an ${esc(name(other()))}</h3>${inp('thx','Danke, dass du …')}${row(act('thx','Als Zettel schicken'))}<p class="small">${esc(name(other()))} sieht ihn morgen früh.</p>`) + card(`${fold('Dank-ABC','<p>Nehmt einen Buchstaben und findet drei Dinge damit, für die ihr dankbar seid.</p>')}${fold('Das Gegenteil denken','<p>Stell dir vor, etwas Selbstverständliches wäre weg. Was fehlt dir sofort?</p>')}${fold('Dank-Spaziergang','<p>Bei jeder Straßenecke eine Sache nennen.</p>')}`);
+  if (tool === 'dank') return drawCard('thanks','Dank-Impuls',null,'Neue Frage') + card(`<h3>🫙 Euer Dankglas</h3><div class="jar">${list('dank').slice(-24).map((_,i) => `<i style="--h:${(i*47)%360}"></i>`).join('')}</div><p class="small" style="text-align:center">${list('dank').length} Einträge gesammelt</p>${inp('dankin','Heute bin ich dankbar für …',2)}${row(act('save:dank','Ins Glas'))}${list('dank').length ? `<details open><summary>Alle Einträge</summary>${list('dank').slice().reverse().map(e => `<p><span class="small">${longDate(e.d)}</span><br>${esc(e.t)}</p>`).join('')}</details>` : ''}<p class="small">Alles bleibt gespeichert, nur auf deinem Handy. Die Sicherung im Reisetagebuch nimmt es mit.</p>`)
+    + card(`${fold('Dank-ABC','<p>Nehmt einen Buchstaben und findet drei Dinge damit, für die ihr dankbar seid.</p>')}${fold('Das Gegenteil denken','<p>Stell dir vor, etwas Selbstverständliches wäre weg. Was fehlt dir sofort?</p>')}${fold('Dank-Spaziergang','<p>Bei jeder Straßenecke eine Sache nennen.</p>')}`);
   if (tool === 'gelassen') { const c = ui.circle || { in:[], out:[] };
     return card(`<h3>☁️ Sorgen ziehen lassen</h3>${inp('worry','Was kreist gerade?')}${row(act('cloud','Loslassen'))}<div class="sky">${ui.cloud ? `<span>${esc(ui.cloud)}</span>` : ''}</div><p class="small">Wird nirgends gespeichert.</p>`)
-      + card(`<h3>⭕ Was liegt bei dir?</h3>${inp('ctrl','Eine Sorge oder Aufgabe')}${row(act('ctrl:in','Kann ich ändern'), act('ctrl:out','Liegt nicht bei mir', false))}<div class="circles"><div><b>Anpacken</b>${c.in.map(t => `<p>${esc(t)}</p>`).join('')}</div><div><b>Loslassen</b>${c.out.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>`)
       + drawCard('kind','Ein freundlicher Satz',null,'Satz ziehen') + card(`<p class="small">Alltagshilfen, als Übung nicht eigens geprüft.</p>${fold('5-5-5','<p>Ist das in 5 Stunden, 5 Tagen, 5 Monaten noch wichtig?</p>')}${fold('Der Blick von außen','<p>Stell dir vor, jemand Wohlwollendes schaut euch zu. Was würde er sagen?</p>')}${fold('Gefühl benennen','<p>„Ich bin gerade gereizt.“ Benennen schafft etwas Abstand.</p>')}${fold('Zeitreise','<p>Erzähl die Szene so, wie ihr sie in zehn Jahren am Küchentisch erzählt.</p>')}`) + doneRow('gelassen'); }
   if (tool === 'genug') { const ok = store.get('genug_'+today()) || [], goals = ['Die Kinder sind versorgt','Wir haben etwas gegessen','Jemand hat geschlafen','Ich war einmal freundlich zu mir','Wir haben miteinander geredet'];
     return card(`<h3>✅ Heute reicht</h3>${goals.map((g,i) => `<div class="item"><button data-act="enough:${i}">${ok.includes(i) ? '☑️' : '⬜'}</button><span>${g}</span></div>`).join('')}${ok.length >= 3 ? '<div class="stamp">GENUG ✓</div>' : '<p class="small">Drei Haken genügen.</p>'}`)
       + card(`<h3>⏳ Wunsch-Wartezimmer</h3><p class="small">Kaufwünsche drei Tage parken. Dann neu entscheiden.</p>${inp('wunsch','z. B. zweiter Babywipper')}${row(act('save:wunsch','Parken'))}${(store.get('wunsch') || []).map((w,i) => { const days = Math.floor((Date.parse(today()) - Date.parse(w.d))/864e5); return `<div class="item"><span>${esc(w.t)}<br><small>${days >= 3 ? 'Wartezeit vorbei: Brauchst du es noch?' : `wartet seit ${days} ${days === 1 ? 'Tag' : 'Tagen'}`}</small></span><button data-act="unwish:${i}" aria-label="Streichen">✕</button></div>`; }).join('')}`)
-      + drawCard('have','Was schon da ist',null,'Zeig mir etwas') + card(`${fold('Eine Sache weniger','<p>Streicht eine Aufgabe oder Erwartung für diese Woche.</p>')}${fold('Vergleichsfasten','<p>Einen Tag keine Familienfotos in sozialen Netzwerken anschauen.</p>')}${fold('Aufbrauchen','<p>Kocht aus dem, was schon da ist.</p>')}${fold('Leihen statt kaufen','<p>Fragt Freunde oder Zwillingseltern nach Dingen, die ihr nur kurz braucht.</p>')}`) + doneRow('genug'); }
+      + drawCard('have','Was schon da ist',null,'Zeig mir etwas') + card(`${fold('Drei Dinge, die reichen','<p>Nennt abends drei Dinge, die heute genau richtig viel waren.</p>')}${fold('Das Gute-genug-Essen','<p>Ein Tag pro Woche mit dem einfachsten Gericht, das alle satt macht.</p>')}${fold('Schublade statt Laden','<p>Bevor ihr etwas bestellt, schaut einmal nach, was schon da ist.</p>')}${fold('Nein auf Vorrat','<p>Legt vorher fest, was ihr diesen Monat nicht mitmacht.</p>')}${fold('Eine Sache weniger','<p>Streicht eine Aufgabe oder Erwartung für diese Woche.</p>')}${fold('Vergleichsfasten','<p>Einen Tag keine Familienfotos in sozialen Netzwerken anschauen.</p>')}${fold('Aufbrauchen','<p>Kocht aus dem, was schon da ist.</p>')}${fold('Leihen statt kaufen','<p>Fragt Freunde oder Zwillingseltern nach Dingen, die ihr nur kurz braucht.</p>')}`) + doneRow('genug'); }
   if (tool === 'ort') return card(`<p>Schließ kurz die Augen. Stell dir einen Ort vor, an dem du sicher und ruhig bist.</p><p class="small">Was siehst du? Was hörst du? Wie riecht es? Wie warm ist es? Wer oder was ist bei dir?</p>${inp('ortin','Mein sicherer Ort ist …',5)}${row(act('save:ort','Speichern'))}${history('ort','Meine Orte')}<p class="small">Bleibt nur auf deinem Handy.</p>`);
   if (tool === 'reden') return redenBody();
   if (tool === 'mediator') return mediatorBody();
@@ -788,19 +804,35 @@ function toolBody() {
   if (tool === 'album') return albumBody();
   if (tool === 'detox') return detoxBody();
   if (tool === 'lieder') return liederBody();
+  if (tool === 'kinderspiele') return kinderspieleBody();
+  if (tool === 'klang') return klangBody();
   if (tool === 'medien') return medienBody();
   return '';
 }
 function toolsView() {
   if (!tool) return `<div class="toolhead">${scoreCard()}</div>` + GROUPS.map(g => `<h3 class="group">${g[0]}</h3><div class="grid tiles">${g[1].map(k => { const t = TOOLS.find(x => x[0] === k); return `<button data-tool="${k}" style="--tile:${t[3]}"><span>${t[1]}</span>${t[2]}</button>`; }).join('')}</div>`).join('') + stoa(1);
   const t = TOOLS.find(x => x[0] === tool);
-  return `<div class="banner" style="--tile:${t[3]}"><span>${t[1]}</span><h2>${t[2]}</h2></div>` + toolBody() + (['stoa','spiel','album','lieder'].includes(tool) ? '' : stoa(TOOLS.indexOf(t)))
+  return `<div class="banner" style="--tile:${t[3]}"><span>${t[1]}</span><h2>${t[2]}</h2></div>` + toolBody() + (['stoa','spiel','album','lieder','kinderspiele','klang'].includes(tool) ? '' : stoa(TOOLS.indexOf(t)))
     + row(b(false,'data-tool=""','‹ Alle Tools'));
 }
 function actClick(a) {
   const [cmd, x, y, z] = a.split(':'), rest = a.slice(cmd.length+1);
   if (cmd === 'k') { if (x === 'reset') put({ game:{ self:{ [me]:Object.fromEntries(KNOW.map((_,i) => [i,null])) }, guess:{ [me]:Object.fromEntries(KNOW.map((_,i) => [i,null])) } } }); else put({ game:{ [x]:{ [me]:{ [y]:Number(z) } } } }); return; }
   if (cmd === 'w') { put({ game:{ who:{ [me]: x === 'reset' ? Object.fromEntries(WHO.map((_,i) => [i,null])) : { [x]:y } } } }); return; }
+  if (cmd === 'play') { stopAll(); ui.song = SONGS.find(v => v[0] === x)?.[1]; playTune(x); return; }
+  if (cmd === 'hush') { stopAll(); return; }
+  if (cmd === 'sleep') { const on = nodes.length; ui.sleep = x; if (on) startSleep(); return; }
+  if (cmd === 'stimer') { ui.stimer = Number(x); if (nodes.length) sleepEnd = Date.now() + ui.stimer*6e4; return; }
+  if (cmd === 'sleepstart') { render(); startSleep(); return; }
+  if (cmd === 'lamp') { nightLight(); return; }
+  if (cmd === 'light') { ui.light = x; nightLight(); return; }
+  if (cmd === 'lampoff') { $('lamp')?.remove(); return; }
+  if (cmd === 'edit') { ui.edit = x; drafts['cap_'+x] = data.album?.[x]?.t || ''; return; }
+  if (cmd === 'capsave') { put({ album:{ [x]:{ t:val('cap_'+x) } } }); ui.edit = null; return; }
+  if (cmd === 'story') { story = { trip:Number(x), i:0 }; showStory(); return; }
+  if (cmd === 'step') { const t = trips()[story.trip]; story.i += Number(x); if (story.i >= t.length) { $('full')?.remove(); return; } story.i = Math.max(0, story.i); showStory(); return; }
+  if (cmd === 'storyoff') { $('full')?.remove(); return; }
+  if (cmd === 'pdur') { ui.pdur = rest; ui.draw_pause = ''; return; }
   if (cmd === 'wc') { ui.wc = x; return; }
   if (cmd === 'wstart') { G = { deck:deck(ui.wc || 'mix'), i:0, score:0 }; return; }
   if (cmd === 'wn') { G.score += Number(x); G.i++; return; }
@@ -812,10 +844,6 @@ function actClick(a) {
     store.set('detox', { label:o[1], end:end.getTime() }); return; }
   if (cmd === 'detoxstop') { store.set('detox', null); return; }
   if (cmd === 'detoxdone') { store.set('detox', null); used('detox'); return; }
-  if (cmd === 'songsave') { const title = val('songtitle'), text = val('songtext'), img = ui.songphoto; if (!title) return toast('Gib dem Eintrag einen Titel.'); const id = Date.now().toString(36);
-    const ok = () => { put({ songs:{ [id]:{ title, text, photo:!!img } } }); drafts.songtitle = drafts.songtext = ''; ui.songphoto = null; render(); };
-    if (img) photos.put(id, img).then(ok, () => toast('Foto konnte nicht gespeichert werden.')); else ok(); return; }
-  if (cmd === 'songdel') { if (confirm('Eintrag löschen?')) { put({ songs:{ [x]:null } }); photos.del(x); } return; }
   if (['ttt','g','simon','react'].includes(cmd)) return gameAct(cmd, x);
   if (cmd === 'breath' || cmd === 'med' || cmd === 'sound' || cmd === 'vis') { stopAll(); ui[cmd] = x; }
   else if (cmd === 'min') ui.min = Number(x);
@@ -845,7 +873,7 @@ function actClick(a) {
   else if (cmd === 'mirror') mA[x+'ok'] = !mA[x+'ok'];
 }
 function toolClick(d) {
-  if (d.tool !== undefined) { stopAll(); tool = d.tool || null; game = null; view = 'tools'; render(); scrollTo(0,0); return true; }
+  if (d.tool !== undefined) { stopAll(); if (view === 'tools' && !tool) toolY = scrollY; tool = d.tool || null; game = null; view = 'tools'; $('lamp')?.remove(); render(); scrollTo(0, tool ? 0 : toolY); return true; }
   if (d.breathe) { breathe(); return true; }
   if (d.meditate) { meditate(); return true; }
   if (d.stop) { stopAll(); render(); return true; }
@@ -863,7 +891,7 @@ function toolClick(d) {
   else if (d.guess !== undefined) put({ game:{ guess:{ [me]:{ [d.guess]:Number(d.v) } } } });
   else if (d.who !== undefined) put({ game:{ who:{ [me]:{ [d.who]:d.v } } } });
   else if (d.roll) dice = pick(DICE);
-  else if (d.mem !== undefined) { const i = Number(d.mem); if (mem[i].done || open_.includes(i)) return true; if (open_.length === 2) open_ = []; open_.push(i); if (open_.length === 2 && mem[open_[0]].e === mem[open_[1]].e) open_.forEach(x => mem[x].done = true); }
+  else if (d.mem !== undefined) { const i = Number(d.mem); if (mem[i].done || open_.includes(i)) return true; if (open_.length === 2) { if (mem[open_[0]].e !== mem[open_[1]].e) G.turn = 1 - G.turn; open_ = []; } open_.push(i); if (open_.length === 2 && mem[open_[0]].e === mem[open_[1]].e) { open_.forEach(x => mem[x].done = true); G.score[G.turn]++; open_ = []; } }
   else return false;
   render(); return true;
 }
@@ -919,11 +947,6 @@ const isImg = s => typeof s === 'string' && /^data:image\/(jpeg|png|webp);base64
 function fillPhotos() { document.querySelectorAll('img[data-photo]').forEach(async el => { try { const img = await photos.get(el.dataset.photo); if (isImg(img)) el.src = img; else el.alt = 'Foto nicht auf diesem Handy'; } catch { el.alt = 'Foto konnte nicht geladen werden'; } }); }
 const albumList = () => Object.entries(data.album || {}).filter(e => e[1]?.d).sort((a,c) => c[1].d.localeCompare(a[1].d) || c[0].localeCompare(a[0]));
 const longDate = d => new Date(d+'T12:00').toLocaleDateString('de-DE',{day:'numeric', month:'long', year:'numeric'});
-function albumBody() {
-  return card(`<h3>Neuer Moment</h3>${inp('albtext','Was war schön?',2)}<label class="filebtn">📷 Foto wählen (freiwillig)<input type="file" id="albfoto" accept="image/*" hidden></label>${ui.photo ? `<img class="preview" src="${ui.photo}" alt="Vorschau"><button class="textbtn" data-act="nophoto">Foto entfernen</button>` : ''}${row(act('albsave','Ins Album'))}`)
-    + (albumList().map(([id,x]) => `<div class="memory">${x.photo ? `<img data-photo="${esc(id)}" alt="">` : ''}<div><small>${esc(longDate(x.d))} · ${esc(name(x.by))}</small><p>${esc(x.t)}</p><button class="textbtn" data-act="albdel:${esc(id)}">Löschen</button></div></div>`).join('') || `<p class="stoa">Noch leer. Der erste Moment darf ganz klein sein.</p>`)
-    + card(`<h3>💾 Sicherung</h3><p class="small">Speichert alle Einträge und Fotos in einer Datei, auch deine privaten Notizen von diesem Handy. Leg sie an einem sicheren Ort ab, zum Beispiel in „Dateien“.</p>${row(act('backup','Sicherung speichern'))}<label class="filebtn">Sicherung wiederherstellen<input type="file" id="restore" accept=".json,application/json" hidden></label>${store.get('backup') ? `<p class="small">Zuletzt gesichert: ${longDate(store.get('backup'))}</p>` : ''}`, 'sage');
-}
 const shrink = file => new Promise((ok, no) => { const url = URL.createObjectURL(file), img = new Image();
   img.onload = () => { const f = Math.min(1, 900/Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width*f); c.height = Math.round(img.height*f); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', .7)); };
   img.onerror = () => { URL.revokeObjectURL(url); no(); }; img.src = url; });
@@ -946,20 +969,17 @@ async function restore(file) {
   put(s.data); toast('Wiederhergestellt.'); render();
 }
 document.addEventListener('change', async e => {
-  const t = e.target; if (!['albfoto','songfoto','restore'].includes(t.id)) return;
-  const file = t.files?.[0]; t.value = ''; t.blur(); if (!file) return;
-  if (t.id === 'restore') return restore(file);
-  try { ui[t.id === 'songfoto' ? 'songphoto' : 'photo'] = await shrink(file); } catch { toast('Dieses Bild konnte ich nicht lesen.'); }
-  document.activeElement?.blur?.();
-  render();
+  const t = e.target; if (!['albfoto','restore'].includes(t.id)) return;
+  const files = [...(t.files || [])]; t.value = ''; t.blur(); document.activeElement?.blur?.(); if (!files.length) return;
+  if (t.id === 'restore') return restore(files[0]);
+  toast('Lade Fotos …'); await addPhotos(files);
 });
 
 // --- Hell / Dunkel
-const darkQuery = matchMedia('(prefers-color-scheme: dark)');
-function applyTheme() { const t = store.get('theme') || 'auto', dark = t === 'dunkel' || (t === 'auto' && darkQuery.matches);
+function applyTheme() { const t = store.get('theme') || 'auto', h = new Date().getHours(), dark = t === 'dunkel' || (t === 'auto' && (h >= 19 || h < 7));
   document.documentElement.classList.toggle('dark', dark); document.querySelector('meta[name=theme-color]').content = dark ? '#171412' : '#f6f2eb'; }
-darkQuery.addEventListener?.('change', applyTheme); applyTheme();
-const themeBar = () => { const t = store.get('theme') || 'auto'; return `<div class="themes">${[['auto','🌗 Automatisch'],['hell','☀️ Hell'],['dunkel','🌙 Dunkel']].map(([v,l]) => b(t === v, `data-act="theme:${v}"`, l)).join('')}</div>`; };
+setInterval(applyTheme, 60000); document.addEventListener('visibilitychange', applyTheme); applyTheme();
+const themeBar = () => { const t = store.get('theme') || 'auto'; return `<div class="themes">${[['auto','🕖 Auto 19–7 Uhr'],['hell','☀️ Hell'],['dunkel','🌙 Dunkel']].map(([v,l]) => b(t === v, `data-act="theme:${v}"`, l)).join('')}</div>`; };
 
 // --- Besondere Tage
 const DATES = [['jahrestag','Jahrestag'],['hochzeit','Hochzeitstag'],['p1','Geburtstag Elternteil 1'],['p2','Geburtstag Elternteil 2'],['k1','Geburtstag erstes Kind'],['k2','Geburtstag zweites Kind']];
@@ -988,24 +1008,6 @@ function detoxBody() {
 
 // --- Achtsamkeit mit Kind
 const WITHKID = [['Hautkontakt-Minute','Baby auf die Brust legen und nur den Atem spüren. Nur wenn du wach bist; nicht auf dem Sofa damit einschlafen.'],['Kleine Hände','Schau dir eine Hand ganz genau an: Falten, Nägel, Griff.'],['Gemeinsam lauschen','Still werden und schauen, bei welchem Geräusch das Kind aufmerkt.'],['Dem Blick folgen','Schau dorthin, wohin dein Kind schaut. Was sieht es?'],['Summen','Summe leise beim Tragen und spür das Vibrieren in deiner Brust.'],['Langsame Massage','Mit warmen Händen über Beine und Füße streichen. Aufhören, wenn das Kind nicht mag.'],['Fensterblick','Zusammen eine Minute Bäume, Wolken oder Regen anschauen und leise erzählen.']];
-
-// --- Lieder & Spiele (alte, gemeinfreie Texte)
-const SONGS = [['🎵 Alle meine Entchen','Alle meine Entchen schwimmen auf dem See,\nschwimmen auf dem See,\nKöpfchen in das Wasser,\nSchwänzchen in die Höh’.'],
-  ['🎵 Summ, summ, summ','Summ, summ, summ!\nBienchen, summ herum!\nEi, wir tun dir nichts zuleide,\nflieg nur aus in Wald und Heide!\nSumm, summ, summ!\nBienchen, summ herum!'],
-  ['🎵 Kommt ein Vogel geflogen','Kommt ein Vogel geflogen,\nsetzt sich nieder auf mein’ Fuß,\nhat ein’ Zettel im Schnabel,\nvon der Mutter ein’ Gruß.'],
-  ['🌙 Schlaf, Kindlein, schlaf','Schlaf, Kindlein, schlaf!\nDer Vater hüt’ die Schaf,\ndie Mutter schüttelt’s Bäumelein,\nda fällt herab ein Träumelein.\nSchlaf, Kindlein, schlaf!'],
-  ['🌙 Der Mond ist aufgegangen','Der Mond ist aufgegangen,\ndie goldnen Sternlein prangen\nam Himmel hell und klar;\nder Wald steht schwarz und schweiget,\nund aus den Wiesen steiget\nder weiße Nebel wunderbar.'],
-  ['🌙 Guten Abend, gut’ Nacht','Guten Abend, gut’ Nacht,\nmit Rosen bedacht,\nmit Näglein besteckt,\nschlupf unter die Deck’.\nMorgen früh, wenn Gott will,\nwirst du wieder geweckt.'],
-  ['🖐️ Das ist der Daumen','Das ist der Daumen,\nder schüttelt die Pflaumen,\nder hebt sie auf,\nder trägt sie nach Haus,\nund der Kleine isst sie alle auf.\n\nSo geht’s: Beim Sprechen Finger für Finger sanft antippen.'],
-  ['🥨 Backe, backe Kuchen','Backe, backe Kuchen,\nder Bäcker hat gerufen.\nWer will guten Kuchen backen,\nder muss haben sieben Sachen:\nEier und Schmalz,\nButter und Salz,\nMilch und Mehl,\nSafran macht den Kuchen gehl.\nSchieb, schieb in’n Ofen ’nein.\n\nSo geht’s: Hände sanft zusammenklatschen.'],
-  ['🙈 Guck-guck','Gesicht hinter den Händen verstecken, dann „Guck-guck, da!“ Warten, wie das Kind schaut.'],
-  ['🐇 Häschen in der Grube','Häschen in der Grube\nsaß und schlief, saß und schlief.\n„Armes Häschen, bist du krank,\ndass du nicht mehr hüpfen kannst?\nHäschen, hüpf! Häschen, hüpf!“\n\nFür später, wenn die Kinder hüpfen können.']];
-function liederBody() {
-  const own = Object.entries(data.songs || {}).filter(e => e[1]?.title).sort((a,c) => a[1].title.localeCompare(c[1].title,'de'));
-  return card(`<h3>Alte Lieder und Spiele</h3><p class="small">Bei Babys immer sanft: Kopf stützen, nicht wippen oder werfen, niemals schütteln.</p>${SONGS.map(s => fold(s[0], `<p class="song">${s[1]}</p>`)).join('')}`)
-    + card(`<h3>📖 Aus eurem Buch</h3><p class="small">Tippt eure Lieblingsstücke ab oder fotografiert die Seite. Nur für euch beide.</p>${own.map(([id,x]) => fold(esc(x.title), `${x.text ? `<p class="song">${esc(x.text)}</p>` : ''}${x.photo ? `<img class="preview" data-photo="${esc(id)}" alt="">` : ''}<button class="textbtn" data-act="songdel:${esc(id)}">Löschen</button>`)).join('')}
-      ${inp('songtitle','Titel')}${inp('songtext','Text oder Spielanleitung (freiwillig)',3)}<label class="filebtn">📷 Seite fotografieren<input type="file" id="songfoto" accept="image/*" hidden></label>${ui.songphoto ? `<img class="preview" src="${ui.songphoto}" alt="Vorschau">` : ''}${row(act('songsave','Hinzufügen'))}`, 'sand');
-}
 
 // --- Wischkarten
 const swipeCard = (text, left, right, la, ra, sub = '') => `<div class="swipe" data-l="${la}" data-r="${ra}"><small>${sub}</small><p>${text}</p><div class="hints"><span>‹ ${left}</span><span>${right} ›</span></div></div><div class="row">${b(false,`data-act="${la}"`, left)}${b(false,`data-act="${ra}"`, right)}</div>`;
@@ -1049,8 +1051,202 @@ document.addEventListener('pointerup', () => release(true)); document.addEventLi
 let barY = 0;
 const bar = mini => $('nav').classList.toggle('mini', mini);
 addEventListener('scroll', () => { const y = scrollY; if (y < 12) { bar(false); barY = 0; } else if (y > barY + 40) { bar(true); barY = y; } else if (y < barY) barY = y; }, { passive:true });
-document.addEventListener('click', e => { const n = $('nav'); if (n.classList.contains('mini') && n.contains(e.target)) { e.preventDefault(); e.stopPropagation(); barY = scrollY; bar(false); } }, true);
+document.addEventListener('click', e => { const n = $('nav'); if (n.classList.contains('mini') && n.contains(e.target) && !e.target.closest('.back')) { e.preventDefault(); e.stopPropagation(); barY = scrollY; bar(false); } }, true);
 
+const SOUNDHINT = '<p class="soundhint">🔔 Kein Ton? Schalte am iPhone den Lautlos-Modus aus.</p>';
+
+// --- Kinderlieder zum Anhören (alte, gemeinfreie Lieder, als Spieluhr)
+const TUNES = {
+  entchen:[120,'C4 D4 E4 F4 G4:2 G4:2 A4 A4 A4 A4 G4:4 A4 A4 A4 A4 G4:4 F4 F4 F4 F4 E4:2 E4:2 G4 G4 G4 G4 C4:4'],
+  haenschen:[125,'G4 E4 E4:2 F4 D4 D4:2 C4 D4 E4 F4 G4 G4 G4:2 G4 E4 E4:2 F4 D4 D4:2 C4 E4 G4 G4 C4:4 D4 D4 D4 D4 D4 E4 F4:2 E4 E4 E4 E4 E4 F4 G4:2 G4 E4 E4:2 F4 D4 D4:2 C4 E4 G4 G4 C4:4'],
+  jakob:[118,'C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4:2 E4 F4 G4:2 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 C4 G3 C4:2 C4 G3 C4:2'],
+  kuckuck:[130,'G4 E4:2 G4 E4:2 D4 C4 D4 C4:3 D4 D4 E4 F4 D4:3 E4 E4 F4 G4 E4:3 G4 E4:2 G4 E4:2 F4 E4 D4 C4:3'],
+  summ:[100,'G4 F4 E4:2 D4 E4 F4 D4 C4:2 E4 F4 G4 E4 D4 E4 F4 D4 E4 F4 G4 E4 D4 E4 F4 D4 G4 F4 E4:2 D4 E4 F4 D4 C4:3'],
+  abend:[76,'E4:.5 E4:.5 G4:1.5 E4:.5 E4 G4:2 E4:.5 G4:.5 C5 B4:1.5 A4:.5 A4 G4:2 D4:.5 E4:.5 F4 D4 D4:.5 E4:.5 F4:2 D4:.5 F4:.5 B4:.5 A4:.5 G4 B4 C5:2 C4:.5 C4:.5 C5:2 A4:.5 F4:.5 G4:2 E4:.5 C4:.5 F4 G4 A4 G4:2 C4:.5 C4:.5 C5:2 A4:.5 F4:.5 G4:2 E4:.5 C4:.5 F4 E4 D4 C4:3'] };
+const FREQ = { G3:196, C4:261.6, D4:293.7, E4:329.6, F4:349.2, G4:392, A4:440, B4:493.9, C5:523.3 };
+function playTune(id, vol = .09, out) {
+  if (!audio()) return 0; const [bpm, notes] = TUNES[id], beat = 60/bpm; let t = ac.currentTime + .1;
+  notes.split(' ').forEach(n => { const [name_, len = 1] = n.split(':'), dur = beat*Number(len);
+    [[1,1],[3,.12]].forEach(([mult,share]) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = FREQ[name_]*2*mult;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol*share, t+.02); g.gain.exponentialRampToValueAtTime(.0001, t+Math.max(.35, dur*1.4));
+      o.connect(g).connect(out || ac.destination); o.start(t); o.stop(t+Math.max(.4, dur*1.5)); nodes.push(o); }); t += dur; });
+  return t - ac.currentTime;
+}
+const SONGS = [
+  ['entchen','Alle meine Entchen','Alle meine Entchen schwimmen auf dem See,\nschwimmen auf dem See,\nKöpfchen in das Wasser,\nSchwänzchen in die Höh’.'],
+  ['haenschen','Hänschen klein','Hänschen klein\nging allein\nin die weite Welt hinein.\nStock und Hut\nsteht ihm gut,\nist gar wohlgemut.\nAber Mutter weinet sehr,\nhat ja nun kein Hänschen mehr.\nDa besinnt\nsich das Kind,\nläuft nach Haus geschwind.'],
+  ['summ','Summ, summ, summ','Summ, summ, summ!\nBienchen, summ herum!\nEi, wir tun dir nichts zuleide,\nflieg nur aus in Wald und Heide!\nSumm, summ, summ!\nBienchen, summ herum!'],
+  ['kuckuck','Kuckuck, Kuckuck','Kuckuck, Kuckuck,\nruft’s aus dem Wald.\nLasset uns singen,\ntanzen und springen!\nFrühling, Frühling\nwird es nun bald.'],
+  ['jakob','Bruder Jakob','Bruder Jakob, Bruder Jakob,\nschläfst du noch? Schläfst du noch?\nHörst du nicht die Glocken?\nHörst du nicht die Glocken?\nDing, dang, dong. Ding, dang, dong.'],
+  ['abend','Guten Abend, gut’ Nacht','Guten Abend, gut’ Nacht,\nmit Rosen bedacht,\nmit Näglein besteckt,\nschlupf unter die Deck’.\nMorgen früh, wenn Gott will,\nwirst du wieder geweckt.'],
+  [null,'Schlaf, Kindlein, schlaf','Schlaf, Kindlein, schlaf!\nDer Vater hüt’ die Schaf,\ndie Mutter schüttelt’s Bäumelein,\nda fällt herab ein Träumelein.\nSchlaf, Kindlein, schlaf!'],
+  [null,'Der Mond ist aufgegangen','Der Mond ist aufgegangen,\ndie goldnen Sternlein prangen\nam Himmel hell und klar;\nder Wald steht schwarz und schweiget,\nund aus den Wiesen steiget\nder weiße Nebel wunderbar.'],
+  [null,'Kommt ein Vogel geflogen','Kommt ein Vogel geflogen,\nsetzt sich nieder auf mein’ Fuß,\nhat ein’ Zettel im Schnabel,\nvon der Mutter ein’ Gruß.'],
+  [null,'Backe, backe Kuchen','Backe, backe Kuchen,\nder Bäcker hat gerufen.\nWer will guten Kuchen backen,\nder muss haben sieben Sachen:\nEier und Schmalz,\nButter und Salz,\nMilch und Mehl,\nSafran macht den Kuchen gehl.']];
+const liederBody = () => card(SOUNDHINT + SONGS.map(s => `<details ${ui.song === s[1] ? 'open' : ''}><summary>${s[0] ? '🎵' : '🎤'} ${s[1]}</summary>${s[0] ? row(act('play:'+s[0], '▶ Abspielen'), b(false,'data-act="hush"','■ Stopp')) : '<p class="small">Nur zum Selbersingen.</p>'}<p class="song">${s[2]}</p></details>`).join('') + '<p class="small">Die Melodien spielt das Handy selbst als Spieluhr. Klingt eine falsch, sag Bescheid. Abspielen nur dort, wo ich die Melodie sicher kenne.</p>');
+
+// --- Alte Kinderspiele mit Anleitung
+const KIDGAMES = [['👶 Schon mit Baby', [
+  ['Guck-guck','Gesicht hinter den Händen oder einem Tuch verstecken, dann „Guck-guck, da!“. Kurz warten, wie das Kind schaut.'],
+  ['Das ist der Daumen','„Das ist der Daumen, der schüttelt die Pflaumen, der hebt sie auf, der trägt sie nach Haus, und der Kleine isst sie alle auf.“ Dabei Finger für Finger sanft antippen.'],
+  ['Backe, backe Kuchen','Beim Sprechen die Händchen sanft zusammenführen.'],
+  ['Hoppe, hoppe Reiter','Erst wenn das Kind sicher sitzt und den Kopf halten kann. Auf dem Schoß ganz sanft wippen, am Ende langsam zwischen den Knien absenken und dabei gut festhalten.']]],
+  ['🧒 Ab etwa 3 Jahren', [
+  ['Ringel, Reihe','Alle fassen sich an den Händen, gehen singend im Kreis und setzen sich beim letzten Wort hin.'],
+  ['Ich sehe was, was du nicht siehst','Einer sucht sich etwas aus und nennt nur die Farbe. Die anderen raten.'],
+  ['Häschen in der Grube','Ein Kind hockt in der Mitte und schläft, die anderen singen im Kreis. Bei „Häschen hüpf“ hüpft es los.'],
+  ['Topfschlagen','Ein Kind mit verbundenen Augen sucht krabbelnd mit einem Kochlöffel den Topf. Die anderen rufen „warm“ oder „kalt“.']]],
+  ['🏃 Ab etwa 5 Jahren', [
+  ['Blinde Kuh','Ein Kind mit verbundenen Augen fängt die anderen und errät, wen es hat. Vorher Stolperfallen wegräumen.'],
+  ['Stille Post','Im Kreis flüstert man sich einen Satz weiter. Der Letzte sagt laut, was angekommen ist.'],
+  ['Der Plumpsack geht um','Alle sitzen im Kreis. Einer läuft außen herum und lässt ein Tuch hinter jemandem fallen. Wer es merkt, läuft hinterher.'],
+  ['Ochs am Berg','Einer steht mit dem Rücken zur Gruppe und ruft „Ochs am Berg“. Solange dürfen die anderen schleichen. Wer sich beim Umdrehen bewegt, geht zurück.'],
+  ['Himmel und Hölle','Mit Kreide Kästchen von 1 bis Himmel malen. Stein werfen, auf einem Bein hüpfen, das Feld mit dem Stein auslassen.'],
+  ['Eierlaufen','Ein hart gekochtes Ei oder eine Kartoffel auf dem Löffel ins Ziel tragen.'],
+  ['Sackhüpfen','Im Sack bis zur Linie hüpfen. Am besten auf Rasen.'],
+  ['Reise nach Jerusalem','Ein Stuhl weniger als Mitspieler. Wenn die Musik stoppt, setzen sich alle. Wer steht, hilft bei der Musik.'],
+  ['Mein rechter Platz ist frei','„Mein rechter, rechter Platz ist frei, ich wünsche mir … herbei“, dazu ein Tier, wie das Kind kommen soll.'],
+  ['Murmeln','Eine kleine Mulde graben und die Murmeln hineinschnippen. Nur für Kinder, die nichts mehr in den Mund stecken.']]]];
+const kinderspieleBody = () => KIDGAMES.map(g => card(`<h3>${g[0]}</h3>${g[1].map(x => fold(x[0], `<p>${x[1]}</p>`)).join('')}`)).join('') + card('<p class="small">Die Altersangaben sind grobe Richtwerte. Ihr kennt eure Kinder am besten.</p>', 'sand');
+
+// --- Einschlafklänge und Nachtlicht
+const SLEEP = [['weiss','⚪ Weißes Rauschen'],['rosa','🌸 Rosa Rauschen'],['braun','🟤 Tiefes Rauschen'],['foen','💨 Föhn'],['sauger','🧹 Staubsauger'],['ventilator','🌀 Ventilator'],['schhh','🤫 Sch-sch'],['herz','💗 Herzschlag'],['auto','🚗 Autofahrt'],['regen','🌧️ Regen'],['meer','🌊 Meer'],['spieluhr','🎶 Spieluhr']];
+const LIGHTS = [['bernstein','Bernstein','#ff9a3c'],['rot','Rot','#ff4a2a'],['warm','Warmweiß','#ffd9a8'],['rosa','Rosé','#ff9bb0']];
+let sleepOut = null, sleepEnd = 0;
+function buffer(kind) {
+  const n = ac.sampleRate*4, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0); let last = 0, b0 = 0, b1 = 0, b2 = 0;
+  for (let i = 0; i < n; i++) { const w = Math.random()*2-1;
+    if (kind === 'braun') { last = (last + .02*w)/1.02; d[i] = last*3.5; }
+    else if (kind === 'rosa') { b0 = .99765*b0 + w*.099046; b1 = .963*b1 + w*.2965164; b2 = .57*b2 + w*1.0526913; d[i] = (b0+b1+b2+w*.1848)*.16; }
+    else d[i] = w*.5; }
+  return buf;
+}
+function startSleep() {
+  stopAll(); if (!audio()) return toast('Ton geht auf diesem Gerät nicht.');
+  const kind = ui.sleep || 'weiss', master = ac.createGain(); sleepOut = master; master.gain.value = (ui.vol ?? 30)/100; master.connect(ac.destination);
+  const src = (color, type, freq, gain, q = .7) => { const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = buffer(color); s.loop = true; f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.value = gain; s.connect(f).connect(g).connect(master); s.start(); nodes.push(s); return { f, g }; };
+  const osc = (freq, gain, type = 'sine') => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = freq; g.gain.value = gain; o.connect(g).connect(master); o.start(); nodes.push(o); };
+  const beat = (f, v, at) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f*.7, t+.25); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t+.02); g.gain.exponentialRampToValueAtTime(.0001, t+.25); o.connect(g).connect(master); o.start(t); o.stop(t+.3); };
+  if (kind === 'weiss') src('weiss','lowpass',9000,.6);
+  if (kind === 'rosa') src('rosa','lowpass',9000,.8);
+  if (kind === 'braun') src('braun','lowpass',1200,.8);
+  if (kind === 'foen') { src('weiss','bandpass',1100,.9,.5); src('braun','lowpass',500,.4); osc(118,.02); }
+  if (kind === 'sauger') { src('rosa','bandpass',650,1,.8); src('braun','lowpass',300,.5); osc(190,.025,'triangle'); osc(380,.01,'triangle'); }
+  if (kind === 'ventilator') wave(src('braun','lowpass',600,.7).g.gain, 7, .08);
+  if (kind === 'schhh') wave(src('weiss','highpass',1600,.3).g.gain, .8, .28);
+  if (kind === 'herz') { src('braun','lowpass',150,.3); every(() => { beat(70,.9,0); beat(60,.6,.28); }, 900); }
+  if (kind === 'auto') { wave(src('braun','lowpass',180,1.4).g.gain, .2, .25); osc(48,.05); }
+  if (kind === 'regen') src('weiss','lowpass',2500,.5);
+  if (kind === 'meer') wave(src('braun','lowpass',700,.6).g.gain, .1, .45);
+  if (kind === 'spieluhr') { const run = () => { const sec = playTune('abend', .14, master); later(run, (sec+2)*1000); }; run(); }
+  sleepEnd = Date.now() + (ui.stimer || 30)*6e4;
+  navigator.wakeLock?.request('screen').then(l => lock = l).catch(() => {});
+  const tick = () => { const left = sleepEnd - Date.now(); if (left <= 0) { stopAll(); render(); return; } if (left < 20000) master.gain.linearRampToValueAtTime(.0001, ac.currentTime + left/1000);
+    const s = Math.ceil(left/1000); if ($('sleepleft')) $('sleepleft').textContent = `Läuft noch ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; later(tick, 1000); };
+  later(tick, 50);
+}
+function nightLight() {
+  document.getElementById('lamp')?.remove();
+  const l = LIGHTS.find(x => x[0] === (ui.light || 'bernstein')), el = document.createElement('div'); el.id = 'lamp';
+  el.innerHTML = `<div id="glow" style="--lamp:${l[2]};opacity:${(ui.bright ?? 40)/100}"></div><div class="lampfoot"><input type="range" id="bright" min="5" max="100" value="${ui.bright ?? 40}" aria-label="Helligkeit"><div class="wrap">${LIGHTS.map(x => `<button class="${x === l ? 'on' : ''}" data-act="light:${x[0]}">${x[1]}</button>`).join('')}</div><button data-act="lampoff">Licht aus</button></div>`;
+  document.body.append(el); navigator.wakeLock?.request('screen').then(w => lock = w).catch(() => {});
+}
+document.addEventListener('input', e => { if (e.target.id === 'vol') { ui.vol = Number(e.target.value); if (sleepOut) sleepOut.gain.value = ui.vol/100; } if (e.target.id === 'bright') { ui.bright = Number(e.target.value); const g = $('glow'); if (g) g.style.opacity = ui.bright/100; } });
+const klangBody = () => card(`${SOUNDHINT}<h3>Klang</h3>${chips('data-act','sleep:'+(ui.sleep || 'weiss'), SLEEP.map(x => ['sleep:'+x[0], x[1]]))}<h3>Timer</h3>${chips('data-act','stimer:'+(ui.stimer || 30), [15,30,60,90].map(n => ['stimer:'+n, n+' Min.']))}<h3>Lautstärke</h3><input type="range" id="vol" min="5" max="100" value="${ui.vol ?? 30}" aria-label="Lautstärke">${row(act('sleepstart','▶ Start'), b(false,'data-stop="1"','■ Stopp'))}<p class="draw" id="sleepleft"></p>`)
+  + card(`<h3>💡 Nachtlicht</h3><p class="small">Der Bildschirm wird zur sanften Lampe. Helligkeit und Farbe stellst du direkt dort ein.</p>${row(act('lamp','Licht einschalten'))}`, 'sand')
+  + card(`<h3>Sicher beim Baby</h3><p>• Handy mindestens 2 Meter vom Bett entfernt, nie ins Bett.</p><p>• So leise wie möglich, höchstens wie ein ruhiges Gespräch.</p><p>• Nicht die ganze Nacht, nutzt den Timer.</p><p class="small">Angelehnt an Hinweise der US-Kinderärzte (AAP, 2023). Der Bildschirm muss an bleiben, sonst stoppt der Ton.</p>`, 'sage');
+
+// --- Reisetagebuch
+const HOME = { name:'Groß Lindow', lat:52.19, lon:14.53 };
+const PLACES = [HOME, { name:'Brieskow-Finkenheerd', lat:52.25, lon:14.57 }, { name:'Müllrose', lat:52.247, lon:14.42 }, { name:'Schlaubetal', lat:52.13, lon:14.47 }, { name:'Frankfurt (Oder)', lat:52.345, lon:14.55 }, { name:'Eisenhüttenstadt', lat:52.145, lon:14.64 }, { name:'Neuzelle', lat:52.09, lon:14.65 }, { name:'Beeskow', lat:52.17, lon:14.25 }, { name:'Bad Saarow', lat:52.29, lon:14.06 }, { name:'Cottbus', lat:51.76, lon:14.33 }, { name:'Lübbenau (Spreewald)', lat:51.87, lon:13.96 }, { name:'Berlin', lat:52.52, lon:13.405 }, { name:'Usedom', lat:53.95, lon:14.1 }];
+const km = (a, c) => { const r = Math.PI/180, x = (c.lon-a.lon)*r*Math.cos((a.lat+c.lat)/2*r), y = (c.lat-a.lat)*r; return Math.hypot(x,y)*6371; };
+const kmText = v => v < 1 ? Math.max(50, Math.round(v*20)*50) + ' m' : v.toFixed(v < 10 ? 1 : 0).replace('.', ',') + ' km';
+const hasGeo = x => Number.isFinite(x?.lat) && Number.isFinite(x?.lon);
+const placeName = x => x.place || (hasGeo(x) ? (p => km(p,x) < 4 ? p.name : '')([...PLACES].sort((a,c) => km(a,x)-km(c,x))[0]) : '');
+function exif(buf) {
+  const v = new DataView(buf); if (v.byteLength < 12 || v.getUint16(0) !== 0xFFD8) return {};
+  let o = 2;
+  while (o + 10 < v.byteLength) {
+    const marker = v.getUint16(o), len = v.getUint16(o+2); if ((marker & 0xFF00) !== 0xFF00 || marker === 0xFFDA) break;
+    if (marker === 0xFFE1 && v.getUint32(o+4) === 0x45786966) {
+      const base = o+10, le = v.getUint16(base) === 0x4949, u16 = p => v.getUint16(base+p, le), u32 = p => v.getUint32(base+p, le);
+      const ifd = p => { const tags = {}; for (let i = 0, n = u16(p); i < n; i++) { const e = p+2+i*12; tags[u16(e)] = e; } return tags; };
+      const text = e => { const n = u32(e+4), at = n > 4 ? u32(e+8) : e+8; let s = ''; for (let i = 0; i < n-1; i++) s += String.fromCharCode(v.getUint8(base+at+i)); return s; };
+      const deg = e => { const at = u32(e+8); return [0,1,2].reduce((s,i) => s + u32(at+i*8)/(u32(at+i*8+4) || 1)/60**i, 0); };
+      const out = {}, t0 = ifd(u32(4));
+      const sub = t0[0x8769] !== undefined ? ifd(u32(t0[0x8769]+8)) : {};
+      const when = sub[0x9003] !== undefined ? text(sub[0x9003]) : t0[0x0132] !== undefined ? text(t0[0x0132]) : '';
+      const m = when.match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d)/); if (m) { out.d = `${m[1]}-${m[2]}-${m[3]}`; out.time = `${m[4]}:${m[5]}`; }
+      if (t0[0x8825] !== undefined) { const g = ifd(u32(t0[0x8825]+8)); if (g[2] !== undefined && g[4] !== undefined) {
+        const lat = deg(g[2]) * (g[1] !== undefined && String.fromCharCode(v.getUint8(base+g[1]+8)) === 'S' ? -1 : 1), lon = deg(g[4]) * (g[3] !== undefined && String.fromCharCode(v.getUint8(base+g[3]+8)) === 'W' ? -1 : 1);
+        if (Number.isFinite(lat) && Number.isFinite(lon) && (lat || lon)) { out.lat = +lat.toFixed(5); out.lon = +lon.toFixed(5); } } }
+      return out;
+    }
+    o += 2 + len;
+  }
+  return {};
+}
+async function addPhotos(files) {
+  let n = 0, geo = 0, fail = 0;
+  for (const file of files.slice(0, 20)) {
+    try { let meta = {}; try { meta = exif(await file.slice(0, 262144).arrayBuffer()); } catch {}
+      const img = await shrink(file), id = Date.now().toString(36) + n; await photos.put(id, img);
+      put({ album:{ [id]:{ t:'', d:meta.d || today(), time:meta.time || '', lat:meta.lat ?? null, lon:meta.lon ?? null, by:me, photo:true } } }); n++; if (meta.lat !== undefined) geo++;
+    } catch { fail++; }
+  }
+  if (n) used('album');
+  ui.added = n ? `${n} ${n === 1 ? 'Foto' : 'Fotos'} gespeichert, ${geo} mit Ort.${geo < n ? ' Bei den anderen kannst du den Ort unten wählen.' : ''}` : '';
+  if (fail) toast(`${fail} Bild(er) konnte ich nicht lesen.`);
+  render();
+}
+const order = (a, c) => (a[1].d + (a[1].time || '99')).localeCompare(c[1].d + (c[1].time || '99')) || a[0].localeCompare(c[0]);
+const entries = () => Object.entries(data.album || {}).filter(e => e[1]?.d).sort(order);
+function trips() { const out = []; entries().forEach(e => { const last = out.at(-1), gap = last ? (Date.parse(e[1].d) - Date.parse(last.at(-1)[1].d))/864e5 : 99; if (gap <= 1) last.push(e); else out.push([e]); }); return out.reverse(); }
+const tripTitle = t => { const names = [...new Set(t.map(e => placeName(e[1])).filter(n => n && n !== HOME.name))]; return names.length ? names.slice(0,2).join(' & ') : t.some(e => hasGeo(e[1])) ? 'Unterwegs' : 'Momente'; };
+const tripDates = t => t[0][1].d === t.at(-1)[1].d ? longDate(t[0][1].d) : `${shortDate(t[0][1].d)} – ${longDate(t.at(-1)[1].d)}`;
+const tripKm = t => { const p = [HOME, ...t.map(e => e[1]).filter(hasGeo)]; return p.slice(1).reduce((s,x,i) => s + km(p[i], x), 0); };
+// Fein gezeichnete Karte: Punkte maßstäblich, Weg als gestrichelte Linie
+function routeMap(t, upto = Infinity) {
+  const stops = t.map((e,i) => ({ ...e[1], n:i+1 })).filter(hasGeo); if (!stops.length) return '';
+  const all = [HOME, ...stops], k = Math.cos(HOME.lat*Math.PI/180), xs = all.map(p => p.lon*k), ys = all.map(p => p.lat);
+  const cx = (Math.min(...xs)+Math.max(...xs))/2, cy = (Math.min(...ys)+Math.max(...ys))/2, span_ = Math.max(Math.max(...xs)-Math.min(...xs), (Math.max(...ys)-Math.min(...ys))*1.45, .03);
+  const P = p => [170 + (p.lon*k-cx)/span_*250, 115 - (p.lat-cy)/span_*250];
+  const path = [HOME, ...stops.filter(s => s.n <= upto)].map(P).reduce((d,[x,y],i,a) => { if (!i) return `M${x} ${y}`; const [px,py] = a[i-1]; return d + ` Q${(px+x)/2 - (y-py)*.14} ${(py+y)/2 + (x-px)*.14} ${x} ${y}`; }, '');
+  const labels = [], label = (p, name_) => { const [x,y] = P(p); if (!name_ || labels.some(([a,c]) => Math.abs(a-x) < 70 && Math.abs(c-y) < 18)) return ''; labels.push([x,y]); return `<text class="place" x="${x}" y="${y+22}" text-anchor="${x < 60 ? 'start' : x > 280 ? 'end' : 'middle'}">${esc(name_)}</text>`; };
+  const [hx,hy] = P(HOME);
+  return `<svg class="map" viewBox="0 0 340 230" role="img" aria-label="Karte eurer Reise">
+    ${[40,80,120,160,200].map(y => `<path class="contour" d="M-10 ${y} C 60 ${y-18}, 120 ${y+16}, 190 ${y-4} S 300 ${y+14}, 350 ${y-10}"/>`).join('')}
+    <g class="compass" transform="translate(314 28)"><circle r="13"/><path d="M0-11L3 0L0 11L-3 0Z"/><text y="-17" text-anchor="middle">N</text></g>
+    <path class="route" d="${path}"/>
+    <g class="home" transform="translate(${hx} ${hy})"><circle r="9"/><path d="M-5 1L0-4L5 1M-3 0V4H3V0"/></g>${label(HOME, HOME.name)}
+    ${stops.map(s => { const [x,y] = P(s); return `<g class="pin${s.n === upto ? ' now' : s.n > upto ? ' later' : ''}" transform="translate(${x} ${y})"><circle r="${s.n === upto ? 11 : 8.5}"/><text y="3.5" text-anchor="middle">${s.n}</text></g>${s.n <= upto ? label(s, placeName(s)) : ''}`; }).join('')}
+  </svg>`;
+}
+function albumBody() {
+  const editor = ([id,x]) => ui.edit === id ? `${inp('cap_'+id,'Was war schön?',2)}<select data-place="${esc(id)}"><option value="">${hasGeo(x) ? 'Ort ändern …' : 'Ort wählen …'}</option>${PLACES.map((p,i) => `<option value="${i}">${p.name}</option>`).join('')}<option value="here">Mein Standort jetzt</option></select>${row(act('capsave:'+esc(id),'Speichern'), b(false,`data-act="albdel:${esc(id)}"`,'Löschen'))}` : `<button class="textbtn" data-act="edit:${esc(id)}">${x.t ? 'Bearbeiten' : 'Text oder Ort ergänzen'}</button>`;
+  return card(`<h3>Eure Reise beginnt hier</h3><p class="small">Wählt mehrere Fotos aus. Aus Zeit und Ort entsteht ein Reisetagebuch, Start ist ${HOME.name}.</p><label class="filebtn">📷 Fotos hinzufügen<input type="file" id="albfoto" accept="image/*" multiple hidden></label>${ui.added ? `<p class="small">${ui.added}</p>` : ''}${fold('Damit der Ort mitkommt (iPhone)', '<p>Tippe in der Fotoauswahl oben auf <b>„Optionen“</b> und schalte <b>„Standort“</b> ein. Alternativ das Foto zuerst in „Dateien“ sichern und über „Datei auswählen“ laden.</p><p class="small">Ort und Fotos bleiben in eurer App. Es wird keine Karte aus dem Internet geladen.</p>')}`)
+    + (trips().map((t,ti) => `<section class="trip"><div class="triphead"><small>${tripDates(t)}</small><h2>${esc(tripTitle(t))}</h2><p>${t.length} ${t.length === 1 ? 'Moment' : 'Momente'}${tripKm(t) >= .3 && t.some(e => hasGeo(e[1])) ? ` · rund ${kmText(tripKm(t))}` : ''}</p></div>${routeMap(t)}${row(act('story:'+ti,'▶ Reise ansehen'))}
+      <ol class="log">${t.map(e => { const [id,x] = e; return `<li>${x.photo ? `<img data-photo="${esc(id)}" alt="">` : ''}<small>${shortDate(x.d)}${x.time ? ' · ' + esc(x.time) : ''}${placeName(x) ? ' · ' + esc(placeName(x)) : ''}</small>${x.t ? `<p>${esc(x.t)}</p>` : ''}${editor(e)}</li>`; }).join('')}</ol></section>`).join('') || '<p class="stoa">Noch keine Reise. Ein Spaziergang am Kanal zählt auch.</p>')
+    + card(`<h3>💾 Sicherung</h3><p class="small">Speichert alle Einträge und Fotos in einer Datei, auch deine privaten Notizen von diesem Handy.</p>${row(act('backup','Sicherung speichern'))}<label class="filebtn">Sicherung wiederherstellen<input type="file" id="restore" accept=".json,application/json" hidden></label>${store.get('backup') ? `<p class="small">Zuletzt gesichert: ${longDate(store.get('backup'))}</p>` : ''}`, 'sage');
+}
+let story = null;
+function showStory() {
+  document.getElementById('full')?.remove();
+  const t = trips()[story.trip]; if (!t) return;
+  const i = story.i, [id,x] = t[i], prev = [HOME, ...t.slice(0,i).map(e => e[1]).filter(hasGeo)].at(-1), where = placeName(x), when = x.time ? `um ${x.time} Uhr` : '';
+  let text = i === 0 ? `Los ging es am ${longDate(x.d)}${when ? ' ' + when : ''}` : x.d !== t[i-1][1].d ? `Am nächsten Tag${when ? ' ' + when : ''} ging es weiter` : `${when ? 'Um ' + x.time + ' Uhr' : 'Dann'} ging es weiter`;
+  if (where) text += ` in Richtung ${where}`; text += '.';
+  if (hasGeo(x)) { const dist = km(prev, x); if (dist >= .1) text += ` ${kmText(dist)} Luftlinie ${i === 0 ? 'von ' + HOME.name : 'seit dem letzten Halt'}.`; }
+  const el = document.createElement('div'); el.id = 'full'; el.className = 'story';
+  el.innerHTML = `<div class="storybar">${t.map((_,n) => `<i class="${n <= i ? 'on' : ''}"></i>`).join('')}</div><div class="storyin">${routeMap(t, i+1)}${x.photo ? `<img data-photo="${esc(id)}" alt="">` : ''}<p class="narr">${esc(text)}</p>${x.t ? `<p class="cap">„${esc(x.t)}“</p>` : ''}${hasGeo(x) ? `<a href="https://maps.apple.com/?ll=${Number(x.lat)},${Number(x.lon)}&q=Foto" target="_blank" rel="noopener">In Karten öffnen</a>` : ''}</div>
+    <div class="storyfoot"><button data-act="step:-1" ${i === 0 ? 'disabled' : ''}>‹</button><button data-act="storyoff">Schließen</button><button data-act="step:1">${i === t.length-1 ? '✓' : '›'}</button></div>`;
+  document.body.append(el); fillPhotos();
+}
+document.addEventListener('change', async e => {
+  const id = e.target.dataset?.place; if (!id) return; const v = e.target.value; e.target.blur();
+  if (v === 'here') navigator.geolocation?.getCurrentPosition(p => { put({ album:{ [id]:{ lat:+p.coords.latitude.toFixed(5), lon:+p.coords.longitude.toFixed(5), place:'' } } }); render(); }, () => toast('Standort nicht verfügbar.'));
+  else if (PLACES[v]) { const p = PLACES[v]; put({ album:{ [id]:{ lat:p.lat, lon:p.lon, place:p.name } } }); render(); }
+});
 function render() {
   if (busy) { dirty = true; return; }
   if (dragging) { dirty = true; return; }
@@ -1063,7 +1259,7 @@ function render() {
   if (view === 'video' || view === 'intro') html = views[view]();
   else if (loginNeeded) html = card(`<h2>Anmelden</h2><input id="mail" type="email" placeholder="E-Mail"><input id="pw" type="password" placeholder="Passwort"><p class="small">${esc(loginError)}</p><div class="row">${b(true,'data-login="1"','Anmelden')}</div>`);
   else html = ready ? views[view]() : 'Lädt …';
-  $('main').innerHTML = html + (['video','intro'].includes(view) ? '' : themeBar()) + '<p class="version">Version H12</p>';
+  $('main').innerHTML = html + (['video','intro'].includes(view) ? '' : themeBar()) + '<p class="version">Version H13</p>';
   fillPhotos();
   $('nav').style.display = ['video','intro'].includes(view) ? 'none' : '';
   $('nav').innerHTML = [['day','Heute'],['cal','Kalender'],['tools','🧰<br>Tools'],['week','Woche'],['look','Rückblick']].map(([v,l]) => b(view === v || (v === 'day' && (view === 'note' || view === 'dates')), `data-go="${v}"`, l)).join('')
@@ -1083,7 +1279,7 @@ document.addEventListener('click', e => {
   if (d.add) return addItem(d.add);
   if (d.tick) { put({ [d.tick]:{ [d.id]:{ done: !data[d.tick]?.[d.id]?.done } } }); return render(); }
   if (d.del) { put({ [d.del]:{ [d.id]:null } }); return render(); }
-  if (d.go) { stopAll(); tool = null; game = null; view = d.go; if (view === 'day') store.set('seen', 1); back = 0; if (view === 'note') sel = []; render(); scrollTo(0,0); return; }
+  if (d.go) { const toList = d.go === 'tools' && view === 'tools' && !!tool; if (d.go === 'tools' && view === 'tools' && !tool) return; stopAll(); $('lamp')?.remove(); tool = null; game = null; view = d.go; if (view === 'day') store.set('seen', 1); back = 0; if (view === 'note') sel = []; render(); scrollTo(0, toList ? toolY : 0); return; }
   if (d.login) { login($('mail').value.trim(), $('pw').value); return; }
   if (d.cal) { if (d.cal === 'tear') { const l = $('leaf'); l.classList.add('tear'); setTimeout(() => { store.set('torn', today()); back = 0; render(); }, 600); return; } back = d.cal === 'back' ? back+1 : 0; }
   if (d.range) range = Number(d.range);
