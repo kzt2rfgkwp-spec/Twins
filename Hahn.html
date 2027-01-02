@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Team Hahn</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Krümelfamilie</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -103,10 +103,20 @@ details{border-top:1px solid #f0eae0;padding:.55rem 0}summary{font-weight:700;cu
 .react{width:100%;height:180px;border-radius:22px;background:#c9644f;color:#fff;font-size:1.15rem;font-weight:700}.react.go{background:#5f8f6b}
 .steps{display:flex;gap:4px;margin-bottom:10px}.steps i{flex:1;height:6px;border-radius:9px;background:#efe9df}.steps i.on{background:#a96a52}
 .nums{width:100%;border-collapse:collapse;font-size:.9rem}.nums td,.nums th{padding:4px;border-top:1px solid #f0eae0;text-align:left}
+header{padding-top:calc(14px + env(safe-area-inset-top))}
+nav{bottom:calc(30px + env(safe-area-inset-bottom));z-index:30}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(30px + env(safe-area-inset-bottom));background:#f6f2eb;z-index:25}
+main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+.version{text-align:center;font-size:.7rem;color:#a59d92;margin:18px 0 0}
+section.area{border-radius:26px;padding:0 14px 12px;margin:0 0 22px;border:2px solid var(--c);background:var(--bg);box-shadow:none}
+.area.mich{--c:#a96a52;--bg:#fbeee7}.area.dich{--c:#627d69;--bg:#eaf2ea}.area.wir{--c:#5b7599;--bg:#e9eef7}
+.areahead{display:flex;gap:12px;align-items:center;background:var(--c);color:#fff;margin:0 -14px 6px;padding:12px 16px;border-radius:22px 22px 0 0}
+.areahead span{font-size:1.9rem}.areahead h2{color:#fff;font-size:1.3rem}.areahead p{margin:0;font-size:.82rem}.areahead small{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.area .q{border-top-color:#0000000f}.area .q button{background:#fff}.area .q button.on{background:var(--c);color:#fff}
 </style>
 </head>
 <body>
-<header><h1>Team Hahn · H9</h1></header>
+<header><h1>Krümelfamilie</h1></header>
 <main id="main">Lädt …</main>
 <nav id="nav"></nav>
 <script type="module">
@@ -220,19 +230,18 @@ function akkuCard() {
 }
 function questions() {
   const mine = data.days?.[today()]?.[me] || {};
-  let area = '';
-  return card(`<h2>Heute</h2><p class="small">Skala: 1 = gar nicht, 5 = voll und ganz, – = passt heute nicht. Auslassen ist in Ordnung.</p>` + Q.map(([k,text,kind,a]) => {
-    const head = a !== area ? `<h3>${area = a}</h3>` : '';
-    const opts = kind === 'j' ? [['J','Ja'],['N','Nein'],[0,'–']] : [1,2,3,4,5].map(n => [n,n]).concat([[0,'–']]);
-    return `${head}<div class="q"><b>${text}</b><div class="row">${opts.map(([v,l]) => b(mine[k] === v, `data-q="${k}" data-v="${v}"`, l)).join('')}</div>${mine[k] === 'N' || (kind === 's' && mine[k] && mine[k] <= 2) ? `<p class="help">${HELP[k]}</p>` : ''}</div>`;
-  }).join(''));
+  const kids = [data.names?.k1, data.names?.k2].filter(Boolean).join(' & ') || 'die beiden';
+  const AREAS = [['Ich für mich','mich','🙋','Nur du: Wie ging es dir selbst?'],['Ich für dich','dich','🎁',`Was du heute für ${esc(name(other()))} getan hast.`],['Wir und die beiden','wir','👨‍👩‍👧‍👦',`Ihr zusammen und ${esc(kids)}.`]];
+  const one = ([k,text,kind]) => { const opts = kind === 'j' ? [['J','Ja'],['N','Nein'],[0,'–']] : [1,2,3,4,5].map(n => [n,n]).concat([[0,'–']]);
+    return `<div class="q"><b>${text}</b><div class="row">${opts.map(([v,l]) => b(mine[k] === v, `data-q="${k}" data-v="${v}"`, l)).join('')}</div>${mine[k] === 'N' || (kind === 's' && mine[k] && mine[k] <= 2) ? `<p class="help">${HELP[k]}</p>` : ''}</div>`; };
+  return card(`<h2>Heute</h2><p class="small">Skala: 1 = gar nicht, 5 = voll und ganz, – = passt heute nicht. Auslassen ist in Ordnung.</p>`)
+    + AREAS.map(([a,cls,icon,hint], n) => { const list = Q.filter(q => q[3] === a); return `<section class="area ${cls}"><div class="areahead"><span>${icon}</span><div><small>Teil ${n+1} von 3</small><h2>${a}</h2><p>${hint}</p></div></div>${list.map(one).join('')}</section>`; }).join('');
 }
 function dayView() {
   if (!data.names?.p1) return namesCard();
   const got = data.notes?.[shift(morning(),-1)]?.[other()], mine = data.notes?.[today()]?.[me];
   return (LIVE ? '' : card(`<p class="small"><b>Probemodus:</b> Alles bleibt auf diesem Handy. Du bist <b>${esc(name(me))}</b>.</p><div class="row">${b(false,'data-switch="1"','Person wechseln')}</div>`))
     + bearCard() + akkuCard()
-    + card(`<div class="row">${b(false,'data-go="lists"','📝 Einkauf & To-do')}</div>`)
     + (data.date?.every && nextText() ? card(`<p>🗓️ Euer nächster Abend: <b>${nextText()}</b></p>`) : '')
     + card(`<h2>💌 Zettel</h2>${got ? `<p><b>${esc(name(other()))}:</b> ${esc(got)}</p>` : ''}<div class="row">${b(true,'data-go="note"', mine ? 'Zettel ändern' : 'Zettel für ' + esc(name(other())) + ' schreiben')}</div>`)
     + `<div id="qs">${questions()}</div>`;
@@ -310,7 +319,7 @@ const TOOLS = [['atem','🫁','Beruhigung','#e4eef0'],['medi','🕯️','Meditat
   ['reden','💬','Kommunikation','#f3e4dc'],['mediator','🤝','Mediator','#efe5d6'],['abend','🗓️','Fester Abend','#eae4f0'],['angebote','🤱','Eltern-Angebote','#f6e4e4'],
   ['spiel','🎲','Spiele','#fdeecb'],['listen','🛒','Einkauf & To-do','#e6ebf3'],['medien','📚','Lesen & Schauen','#e9e7df'],['stoa','🏛️','Stoisch denken','#ebe8e2']];
 const toolName = k => TOOLS.find(t => t[0] === k)?.[2] || k;
-const GROUPS = [['Zur Ruhe kommen',['atem','medi','pause','achtsam']],['Innere Haltung',['dank','gelassen','genug','ort','stoa']],['Wir zwei',['reden','mediator','abend','spiel']],['Alltag & Wissen',['listen','angebote','medien']]];
+const GROUPS = [['Alltag & Wissen',['listen','angebote','medien']], ['Zur Ruhe kommen',['atem','medi','pause','achtsam']],['Innere Haltung',['dank','gelassen','genug','ort','stoa']],['Wir zwei',['reden','mediator','abend','spiel']]];
 let tool = null, game = null, busy = false, timers = [], ac = null, nodes = [], lock = null;
 const later = (f, ms) => timers.push(setTimeout(f, ms));
 const pick = a => a[Math.floor(Math.random()*a.length)];
@@ -325,7 +334,7 @@ function toast(t) { document.querySelector('.toast')?.remove(); const el = docum
 
 // --- Punkte
 const PTS = { spiel:3 };
-const LEVELS = [[0,'🥚','Ei'],[50,'🐣','Küken'],[150,'🐥','Junger Hahn'],[350,'🐔','Hühnerhof'],[700,'🐓','Stolzer Hahn'],[1200,'🏆','Team-Legende']];
+const LEVELS = [[0,'✨','Krümel'],[50,'🍪','Keks'],[150,'🧁','Muffin'],[350,'🥨','Keksdose'],[700,'🎂','Backstube'],[1200,'🏆','Team-Legende']];
 const dayPoints = (d, p) => Object.entries(data.use?.[d]?.[p] || {}).reduce((s,[k,n]) => s + Math.min(n,2) * (PTS[k] || 10), 0);
 const totalPoints = p => Object.keys(data.use || {}).reduce((s,d) => s + dayPoints(d,p), 0);
 const weekPoints = p => span(0,7).reduce((s,d) => s + dayPoints(d,p), 0);
@@ -593,13 +602,13 @@ const winner = f => [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,
 function newGame(g) {
   stopAll(); game = g || null; dice = ''; open_ = []; popped = 0; G = {};
   if (g === 'memory') mem = [...'🍼🧸🌙⭐🐻🦆🎈🌷'].flatMap(e => [{e},{e}]).sort(() => Math.random() - .5);
-  if (g === 'ttt') G = { f:Array(9).fill(''), t:'🐓' };
+  if (g === 'ttt') G = { f:Array(9).fill(''), t:'🍪' };
   if (g === 'emoji') G = { i:Math.floor(Math.random()*EMOJI.length), open:false };
   if (g) used('spiel');
 }
 function flash(seq, i = 0) { if (i >= seq.length) { G.wait = false; G.msg = 'Du bist dran.'; return render(); }
   later(() => { G.lit = seq[i]; tone([262,330,392,523][seq[i]], .08, .02, .35); render(); later(() => { G.lit = null; render(); flash(seq, i+1); }, 420); }, 320); }
-const GAMES = [['Zu zweit',[['kennen','💘 Kennst du mich?'],['wer','👉 Wer von uns?'],['lieber','🤔 Lieber dies oder das?'],['story','📖 Geschichte erfinden'],['wuerfel','🎲 Gesten-Würfel'],['ttt','❌ Hahn gegen Küken'],['blitz','⏱️ Kategorien-Blitz'],['emoji','🧩 Emoji-Rätsel']]],['Für dich allein',[['memory','🃏 Memory'],['simon','🌈 Farbfolge merken'],['reakt','⚡ Blitzreaktion'],['blasen','🫧 Blasen platzen']]]];
+const GAMES = [['Zu zweit',[['kennen','💘 Kennst du mich?'],['wer','👉 Wer von uns?'],['lieber','🤔 Lieber dies oder das?'],['story','📖 Geschichte erfinden'],['wuerfel','🎲 Gesten-Würfel'],['ttt','❌ Keks gegen Muffin'],['blitz','⏱️ Kategorien-Blitz'],['emoji','🧩 Emoji-Rätsel']]],['Für dich allein',[['memory','🃏 Memory'],['simon','🌈 Farbfolge merken'],['reakt','⚡ Blitzreaktion'],['blasen','🫧 Blasen platzen']]]];
 function gameView() {
   const back = row(b(false,'data-game=""','‹ Alle Spiele')), o = other();
   if (game === 'kennen') { const mine = data.game?.self?.[me] || {}, guess = data.game?.guess?.[me] || {}, theirs = data.game?.self?.[o] || {};
@@ -613,7 +622,7 @@ function gameView() {
   if (game === 'story') return card(`<h2>Geschichte erfinden</h2><p class="draw">${G.q || 'Zieht einen Anfang und erzählt abwechselnd je einen Satz.'}</p>${row(act('g:story','Neuer Anfang'))}`) + back;
   if (game === 'wuerfel') return card(`<h2>🎲 Kleine Gesten</h2><p class="big">🎲</p><p>${dice || 'Würfelt und macht, was kommt.'}</p>${row(b(true,'data-roll="1"','Würfeln'))}`) + back;
   if (game === 'ttt') { const w = winner(G.f), fullb = G.f.every(Boolean);
-    return card(`<h2>Hahn gegen Küken</h2><p>${w ? w + ' gewinnt! 🎉' : fullb ? 'Unentschieden. Umarmung für beide.' : G.t + ' ist dran.'}</p><div class="mem three">${G.f.map((c,i) => b(false,`data-act="ttt:${i}"`, c || '&nbsp;')).join('')}</div>${row(b(false,'data-game="ttt"','Neue Runde'))}`) + back; }
+    return card(`<h2>Keks gegen Muffin</h2><p>${w ? w + ' gewinnt! 🎉' : fullb ? 'Unentschieden. Umarmung für beide.' : G.t + ' ist dran.'}</p><div class="mem three">${G.f.map((c,i) => b(false,`data-act="ttt:${i}"`, c || '&nbsp;')).join('')}</div>${row(b(false,'data-game="ttt"','Neue Runde'))}`) + back; }
   if (game === 'blitz') return card(`<h2>Kategorien-Blitz</h2><p>Abwechselnd ein Wort mit dem Buchstaben. Wem in 30 Sekunden nichts einfällt, der holt das nächste Getränk.</p><p class="draw">${G.cat || 'Bereit?'}</p><p class="big" id="blitz">${G.left ?? 30}</p>${row(act('g:blitz', G.cat ? 'Neue Runde' : 'Start'))}`) + back;
   if (game === 'emoji') { const e = EMOJI[G.i]; return card(`<h2>Welches Wort ist das?</h2><p class="big">${e[0]}</p><p class="draw">${G.open ? e[1] : 'Ratet gemeinsam.'}</p>${row(act('g:solve','Auflösen', false), act('g:nextemoji','Nächstes'))}`) + back; }
   if (game === 'memory') return card(`<h2>Memory</h2><div class="mem">${mem.map((c,i) => b(false,`data-mem="${i}"`, c.done || open_.includes(i) ? c.e : '❔')).join('')}</div><p>${mem.every(c => c.done) ? 'Alle gefunden! 🎉' : ''}</p>${row(b(false,'data-game="memory"','Neu mischen'))}`) + back;
@@ -623,7 +632,7 @@ function gameView() {
   return GAMES.map(g => card(`<h3>${g[0]}</h3><div class="grid">${g[1].map(x => { const [ic, ...n] = x[1].split(' '); return `<button data-game="${x[0]}"><span>${ic}</span>${n.join(' ')}</button>`; }).join('')}</div>`)).join('');
 }
 function gameAct(cmd, arg) {
-  if (cmd === 'ttt') { const i = Number(arg); if (!G.f[i] && !winner(G.f)) { G.f[i] = G.t; G.t = G.t === '🐓' ? '🐣' : '🐓'; } }
+  if (cmd === 'ttt') { const i = Number(arg); if (!G.f[i] && !winner(G.f)) { G.f[i] = G.t; G.t = G.t === '🍪' ? '🧁' : '🍪'; } }
   if (cmd === 'g') {
     if (arg === 'lieber') G.q = pick(RATHER);
     if (arg === 'story') G.q = `${pick(STORY[0])} ${pick(STORY[1])} ${pick(STORY[2])} …`;
@@ -765,7 +774,7 @@ function render() {
   if (view === 'video' || view === 'intro') html = views[view]();
   else if (loginNeeded) html = card(`<h2>Anmelden</h2><input id="mail" type="email" placeholder="E-Mail"><input id="pw" type="password" placeholder="Passwort"><p class="small">${esc(loginError)}</p><div class="row">${b(true,'data-login="1"','Anmelden')}</div>`);
   else html = ready ? views[view]() : 'Lädt …';
-  $('main').innerHTML = html;
+  $('main').innerHTML = html + '<p class="version">Version H10</p>';
   $('nav').style.display = ['video','intro'].includes(view) ? 'none' : '';
   $('nav').innerHTML = [['day','Heute'],['cal','Kalender'],['tools','🧰<br>Tools'],['week','Woche'],['look','Rückblick']].map(([v,l]) => b(view === v || (v === 'day' && view === 'note'), `data-go="${v}"`, l)).join('')
   if (view === 'tools' && tool) { const m = document.querySelector('nav [data-go=tools]'); m.innerHTML = '‹<br>Zurück'; m.classList.add('back'); m.setAttribute('aria-label','Zurück zu allen Tools'); };
