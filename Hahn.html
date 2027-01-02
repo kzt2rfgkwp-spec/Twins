@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Krümelfamilie</title>
+<meta name="theme-color" content="#f6f2eb">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Krümelfamilie">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -113,6 +118,97 @@ section.area{border-radius:26px;padding:0 14px 12px;margin:0 0 22px;border:2px s
 .areahead{display:flex;gap:12px;align-items:center;background:var(--c);color:#fff;margin:0 -14px 6px;padding:12px 16px;border-radius:22px 22px 0 0}
 .areahead span{font-size:1.9rem}.areahead h2{color:#fff;font-size:1.3rem}.areahead p{margin:0;font-size:.82rem}.areahead small{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
 .area .q{border-top-color:#0000000f}.area .q button{background:#fff}.area .q button.on{background:var(--c);color:#fff}
+.bubble{background:#fff;border-radius:18px 18px 18px 4px;padding:.6rem .9rem;margin:8px 24px 8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bubble small{display:block;font-weight:700;color:#627d69}.bubble.me{background:#f0e1d8;border-radius:18px 18px 4px 18px;margin:8px 0 8px 24px}.bubble.me small{color:#8f533d}
+.textbtn{background:none;border:0;padding:.3rem 0;font-size:.8rem;color:#8a8073;text-decoration:underline}
+.filebtn{display:block;text-align:center;background:#f3eee5;border-radius:99px;padding:.65rem 1rem;font-weight:600;margin:8px 0;cursor:pointer}
+.preview{width:100%;border-radius:18px;margin-top:6px}
+.memory{background:#fff;border-radius:22px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 14px #0000000d}.memory img{display:block;width:100%;min-height:60px;background:#f3eee5}.memory div{padding:10px 16px 8px}.memory small{color:#8a8073}.memory p{margin:.3rem 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.themes{display:flex;justify-content:center;gap:6px;margin-top:20px}.themes button{font-size:.72rem;padding:.35rem .7rem;background:none;border:1px solid #e8ddc9;border-radius:99px;color:#8a8073}.themes button.on{background:#f0e1d8;color:#8f533d}
+.themes+.version{margin-top:8px}
+.tiles button,.banner{background:var(--tile)}
+html.dark body{background:#171412;color:#d6d1cb}
+html.dark h1{color:#c0bab2}
+html.dark section{background:#262220;box-shadow:0 2px 10px #0000000a}
+html.dark .small{color:#b9b3ac}
+html.dark button{color:inherit;border:0;background:#443b2d}
+html.dark button.on{background:#a96a52;color:#fff}
+html.dark input,html.dark textarea{border:1px solid #544a38;background:#3a3327}
+html.dark .q{border-top:1px solid #473e30}
+html.dark .sage{background:#354432}
+html.dark .sand{background:#40382b}
+html.dark nav{background:#262220;box-shadow:0 6px 24px #0002}
+html.dark nav button{background:none}
+html.dark nav button.on{background:#4b3b32;color:#c28670}
+html.dark .slide{background:#262220}
+html.dark .dots span{background:#5c513e}
+html.dark .dots span.on{background:#a96a52}
+html.dark video{background:#525252}
+html.dark .days span{background:#483f30}
+html.dark .help{background:#40382b}
+html.dark input[type=range]{border:0;background:none}
+html.dark .bar{background:#483f30}
+html.dark .bar div{background:#627d69}
+html.dark #leaf{background:#262220;box-shadow:0 8px 30px #0000001a}
+html.dark .leafhead{background:#a96a52;color:#fff;border-bottom:4px dashed #262220}
+html.dark details{border-top:1px solid #473e30}
+html.dark .link{color:#c28670}
+html.dark .item{border-top:1px solid #473e30}
+html.dark .item button{background:none}
+html.dark .done{color:#ccc8c2}
+html.dark .box4{border:4px solid #544a38}
+html.dark #bfill{background:#a96a52}
+html.dark #bdot{background:#627d69}
+html.dark nav button[data-go=tools]{background:#4b3b32;color:#c28670;box-shadow:0 4px 12px #8f533d33;border:3px solid #262220}
+html.dark nav button[data-go=tools].on{background:#a96a52;color:#fff}
+html.dark nav button[data-go=tools].back{background:#5b5348;color:#fff}
+html.dark .toolhead{background:linear-gradient(140deg,#493b31,#4b4432 55%,#384931);box-shadow:0 8px 24px #0000000f}
+html.dark .lvl{background:#262220}
+html.dark .goal{background:#262220}
+html.dark .goal div{background:linear-gradient(90deg,#a96a52,#d9a93d)}
+html.dark .badges div{background:#26222088}
+html.dark .badges div.got{background:#262220}
+html.dark .group{color:#b9b2aa}
+html.dark .tiles button{border:0;box-shadow:0 4px 12px #0000000d}
+html.dark details{border-top:1px solid #473e30}
+html.dark .count{background:#443c2d}
+html.dark .stoa{color:#c3beb7}
+html.dark .stoa span{color:#ccc8c2}
+html.dark .toast{background:#5b5348;color:#fff}
+html.dark .jar{border:3px solid #625741;background:#262220}
+html.dark .jar i{background:hsl(var(--h) 60% 75%)}
+html.dark .sky{background:linear-gradient(#35464f,#29383e)}
+html.dark .sky span{background:#262220}
+html.dark .circles div{background:#37472f}
+html.dark .circles div+div{background:#2f4046}
+html.dark .stamp{border:4px double #627d69;color:#b0c1b5}
+html.dark .react{background:#c9644f;color:#fff}
+html.dark .react.go{background:#5f8f6b}
+html.dark .steps i{background:#483f30}
+html.dark .steps i.on{background:#a96a52}
+html.dark .nums td,html.dark .nums th{border-top:1px solid #473e30}
+html.dark body::after{background:#171412}
+html.dark .version{color:#ccc8c2}
+html.dark section.area{border:2px solid var(--c);background:var(--bg);box-shadow:none}
+html.dark .areahead{background:var(--c);color:#fff}
+html.dark .areahead h2{color:#fff}
+html.dark .area .q button{background:#262220}
+html.dark .area .q button.on{background:var(--c);color:#fff}
+html.dark .bubble{background:#262220}
+html.dark .bubble small{color:#b0c1b5}
+html.dark .bubble.me{background:#4b3b32}
+html.dark .bubble.me small{color:#c28670}
+html.dark .textbtn{background:none;border:0;color:#b9b2aa}
+html.dark .filebtn{background:#443c2d}
+html.dark .memory{background:#262220;box-shadow:0 4px 14px #0000000d}
+html.dark .memory img{background:#443c2d}
+html.dark .memory small{color:#b9b2aa}
+html.dark .themes button{background:none;border:1px solid #544a38;color:#b9b2aa}
+html.dark .themes button.on{background:#4b3b32;color:#c28670}
+html.dark .tiles button,html.dark .banner{background:var(--tile)}
+html.dark{color-scheme:dark;background:#171412}
+html.dark .tiles button,html.dark .banner{background:color-mix(in srgb,var(--tile) 16%,#27231f)}
+html.dark input,html.dark textarea{background:#221f1b;color:#eee9e1}
+html.dark svg [fill="#faf7f1"]{fill:#26221e}html.dark svg [stroke="#efe9df"],html.dark svg [stroke="#e8ddc9"]{stroke:#4a433a}html.dark svg text[fill="#5d554a"]{fill:#cfc6b8}html.dark #cursor{stroke:#eee9e1}html.dark svg ellipse[fill="#e8ddc9"]{fill:#453d33}
 </style>
 </head>
 <body>
@@ -162,7 +258,7 @@ const today = () => ago(3), morning = () => ago(5);
 const sunday = (day = today()) => shift(day, -new Date(day+'T12:00').getDay());
 const store = { get(k){ try { return JSON.parse(localStorage.getItem('zw_'+k)); } catch { return null; } }, set(k,v){ try { localStorage.setItem('zw_'+k, JSON.stringify(v)); } catch {} } };
 const LIVE = !!(FIREBASE.apiKey && UIDS[0] && UIDS[1]);
-let data = {}, me = 'p1', view = store.get('seen') ? 'day' : 'video', ready = false, loginNeeded = false, loginError = '', sel = [], dirty = false, save, login;
+let cloud = null, data = {}, me = 'p1', view = store.get('seen') ? 'day' : 'video', ready = false, loginNeeded = false, loginError = '', sel = [], dirty = false, save, login;
 const other = () => me === 'p1' ? 'p2' : 'p1';
 const name = p => data.names?.[p] || (p === 'p1' ? 'Elternteil 1' : 'Elternteil 2');
 const kids = () => [data.names?.k1, data.names?.k2].filter(Boolean).join(' und ') || 'euren zwei';
@@ -179,6 +275,8 @@ if (LIVE) {
   const db = F.initializeFirestore(app, { localCache: F.persistentLocalCache() }), ref = F.doc(db,'paar','daten');
   let stop;
   save = o => F.setDoc(ref, o, { merge:true }).catch(e => alert('Nicht gespeichert: ' + e.code));
+  const foto = id => F.doc(db,'paar','daten','fotos',id);
+  cloud = { put:(id,img) => F.setDoc(foto(id), { img }), get:async id => (await F.getDoc(foto(id))).data()?.img, del:id => F.deleteDoc(foto(id)) };
   login = (m,p) => Au.signInWithEmailAndPassword(auth, m, p).catch(() => { loginError = 'Anmeldung hat nicht geklappt.'; render(); });
   Au.onAuthStateChanged(auth, u => {
     stop?.(); loginNeeded = !u; ready = !u;
@@ -241,7 +339,7 @@ function dayView() {
   if (!data.names?.p1) return namesCard();
   const got = data.notes?.[shift(morning(),-1)]?.[other()], mine = data.notes?.[today()]?.[me];
   return (LIVE ? '' : card(`<p class="small"><b>Probemodus:</b> Alles bleibt auf diesem Handy. Du bist <b>${esc(name(me))}</b>.</p><div class="row">${b(false,'data-switch="1"','Person wechseln')}</div>`))
-    + bearCard() + akkuCard()
+    + bearCard() + askCard() + akkuCard()
     + (data.date?.every && nextText() ? card(`<p>🗓️ Euer nächster Abend: <b>${nextText()}</b></p>`) : '')
     + card(`<h2>💌 Zettel</h2>${got ? `<p><b>${esc(name(other()))}:</b> ${esc(got)}</p>` : ''}<div class="row">${b(true,'data-go="note"', mine ? 'Zettel ändern' : 'Zettel für ' + esc(name(other())) + ' schreiben')}</div>`)
     + `<div id="qs">${questions()}</div>`;
@@ -316,10 +414,10 @@ function lookView() {
 // ===== Werkzeuge =====
 const TOOLS = [['atem','🫁','Beruhigung','#e4eef0'],['medi','🕯️','Meditation','#ebe6f2'],['pause','☕','Pause','#f6ecdd'],['achtsam','🌸','Achtsamkeit','#f7e6ea'],
   ['dank','🙏','Dankbarkeit','#fbf0d9'],['gelassen','🌊','Gelassenheit','#e0edf2'],['genug','🍃','Genügsamkeit','#e6efe2'],['ort','🏝️','Sicherer Ort','#e3f0ea'],
-  ['reden','💬','Kommunikation','#f3e4dc'],['mediator','🤝','Mediator','#efe5d6'],['abend','🗓️','Fester Abend','#eae4f0'],['angebote','🤱','Eltern-Angebote','#f6e4e4'],
+  ['reden','💬','Kommunikation','#f3e4dc'],['mediator','🤝','Mediator','#efe5d6'],['abend','🗓️','Fester Abend','#eae4f0'],['album','📸','Album & Sicherung','#f3e7dd'],['angebote','🤱','Eltern-Angebote','#f6e4e4'],
   ['spiel','🎲','Spiele','#fdeecb'],['listen','🛒','Einkauf & To-do','#e6ebf3'],['medien','📚','Lesen & Schauen','#e9e7df'],['stoa','🏛️','Stoisch denken','#ebe8e2']];
 const toolName = k => TOOLS.find(t => t[0] === k)?.[2] || k;
-const GROUPS = [['Alltag & Wissen',['listen','angebote','medien']], ['Zur Ruhe kommen',['atem','medi','pause','achtsam']],['Innere Haltung',['dank','gelassen','genug','ort','stoa']],['Wir zwei',['reden','mediator','abend','spiel']]];
+const GROUPS = [['Alltag & Wissen',['listen','angebote','medien']], ['Zur Ruhe kommen',['atem','medi','pause','achtsam']],['Innere Haltung',['dank','gelassen','genug','ort','stoa']],['Wir zwei',['reden','mediator','abend','album','spiel']]];
 let tool = null, game = null, busy = false, timers = [], ac = null, nodes = [], lock = null;
 const later = (f, ms) => timers.push(setTimeout(f, ms));
 const pick = a => a[Math.floor(Math.random()*a.length)];
@@ -684,13 +782,14 @@ function toolBody() {
   if (tool === 'stoa') return STOA.map(s => card(`<p>${s[1]}</p><p class="small">🏛️ ${s[0]}, sinngemäß</p><p><b>${s[2]}</b></p>`)).join('') + row(b(true,'data-done="stoa"','Habe ich bedacht ✓'));
   if (tool === 'spiel') return gameView();
   if (tool === 'listen') return listsView();
+  if (tool === 'album') return albumBody();
   if (tool === 'medien') return medienBody();
   return '';
 }
 function toolsView() {
-  if (!tool) return `<div class="toolhead">${scoreCard()}</div>` + GROUPS.map(g => `<h3 class="group">${g[0]}</h3><div class="grid tiles">${g[1].map(k => { const t = TOOLS.find(x => x[0] === k); return `<button data-tool="${k}" style="background:${t[3]}"><span>${t[1]}</span>${t[2]}</button>`; }).join('')}</div>`).join('') + stoa(1);
+  if (!tool) return `<div class="toolhead">${scoreCard()}</div>` + GROUPS.map(g => `<h3 class="group">${g[0]}</h3><div class="grid tiles">${g[1].map(k => { const t = TOOLS.find(x => x[0] === k); return `<button data-tool="${k}" style="--tile:${t[3]}"><span>${t[1]}</span>${t[2]}</button>`; }).join('')}</div>`).join('') + stoa(1);
   const t = TOOLS.find(x => x[0] === tool);
-  return `<div class="banner" style="background:${t[3]}"><span>${t[1]}</span><h2>${t[2]}</h2></div>` + toolBody() + (['stoa','spiel'].includes(tool) ? '' : stoa(TOOLS.indexOf(t)))
+  return `<div class="banner" style="--tile:${t[3]}"><span>${t[1]}</span><h2>${t[2]}</h2></div>` + toolBody() + (['stoa','spiel','album'].includes(tool) ? '' : stoa(TOOLS.indexOf(t)))
     + row(b(false,'data-tool=""','‹ Alle Tools'));
 }
 function actClick(a) {
@@ -703,6 +802,15 @@ function actClick(a) {
   else if (cmd === 'sentence') { if (!ui.feel || !ui.need) toast('Wähle erst Gefühl und Bedürfnis.'); else { ui.sent = true; used('reden'); } }
   else if (cmd === 'tozettel' || cmd === 'thx') { const text = cmd === 'thx' ? val('thx') : `Ich bin gerade ${ui.feel}, weil mir ${ui.need} fehlt.${val('wish') ? ` Kannst du ${val('wish')}?` : ''}`; if (!text) return;
     const old = data.notes?.[today()]?.[me]; put({ notes:{ [today()]:{ [me]: [old, text].filter(Boolean).join(' ') } } }); drafts.thx = ''; toast('Liegt im Zettel. Morgen früh sichtbar.'); if (cmd === 'thx') used('dank'); }
+  else if (cmd === 'ask') { const t = val('ask_'+x); if (!t) return toast('Schreib erst ein paar Worte.'); put({ ask:{ [x]:{ [me]:t } } }); drafts['ask_'+x] = ''; ui.askEdit = null; ui.yopen = x !== today(); }
+  else if (cmd === 'askedit') { ui.askEdit = x; drafts['ask_'+x] = data.ask?.[x]?.[me] || ''; ui.yopen = x !== today(); }
+  else if (cmd === 'nophoto') ui.photo = null;
+  else if (cmd === 'albsave') { const t = val('albtext'), img = ui.photo; if (!t && !img) return toast('Schreib etwas oder wähle ein Foto.'); const id = Date.now().toString(36);
+    const save_ = () => { put({ album:{ [id]:{ t, d:today(), by:me, photo:!!img } } }); drafts.albtext = ''; ui.photo = null; used('album'); render(); };
+    if (img) photos.put(id, img).then(save_, () => toast('Foto konnte nicht gespeichert werden.')); else save_(); }
+  else if (cmd === 'albdel') { if (!confirm('Diesen Moment löschen?')) return; put({ album:{ [x]:null } }); photos.del(x); }
+  else if (cmd === 'backup') backup();
+  else if (cmd === 'theme') { store.set('theme', x); applyTheme(); }
   else if (cmd === 'rule') put({ rules:{ [x]: !data.rules?.[x] } });
   else if (cmd === 'save') { const id = { dank:'dankin', ort:'ortin', wunsch:'wunsch' }[x], t = val(id); if (!t) return; keep(x, t); drafts[id] = ''; used(x === 'wunsch' ? 'genug' : x); }
   else if (cmd === 'unwish') store.set('wunsch', list('wunsch').filter((_,i) => i !== Number(x)));
@@ -764,6 +872,73 @@ function scrub(e) {
 }
 document.addEventListener('pointerdown', scrub); document.addEventListener('pointermove', scrub);
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset?.enter) addItem(e.target.dataset.enter); });
+// --- Frage des Tages: erst antworten, dann aufdecken
+const askText = day => { const i = Math.round((Date.parse(day) - Date.parse(data.start || today()))/864e5); return ASK[((i % ASK.length) + ASK.length) % ASK.length]; };
+function askBlock(day) {
+  const a = data.ask?.[day] || {}, mine = a[me], theirs = a[other()], o = esc(name(other())), id = 'ask_' + day, edit = ui.askEdit === day;
+  const form = `${inp(id, 'Deine Antwort …', 3)}${row(act('ask:'+day, mine ? 'Speichern' : 'Antwort abschicken'))}`;
+  if (!mine) return `<p class="draw">${askText(day)}</p><p class="small">${theirs ? `🔒 ${o} hat schon geantwortet. Schreib deine Antwort, dann siehst du sie.` : `Ihr seht die Antwort des anderen erst, wenn ihr selbst geantwortet habt.`}</p>${form}`;
+  return `<p class="draw">${askText(day)}</p>` + (edit ? form : `<div class="bubble me"><small>Du</small>${esc(mine)}</div>${theirs ? `<div class="bubble"><small>${o}</small>${esc(theirs)}</div>` : `<p class="small">⏳ Wartet auf ${o}.</p>`}<button class="textbtn" data-act="askedit:${day}">Meine Antwort ändern</button>`);
+}
+function askCard() {
+  const y = shift(today(), -1), a = data.ask?.[y] || {};
+  return card(`<h2>💭 Frage des Tages</h2>${askBlock(today())}${a.p1 || a.p2 ? `<details ${ui.yopen ? 'open' : ''}><summary>Gestern</summary>${askBlock(y)}</details>` : ''}`, 'sand');
+}
+
+// --- Album
+const photoCache = {};
+const idb = (mode, f) => new Promise((ok, no) => { const o = indexedDB.open('zw_fotos', 1); o.onupgradeneeded = () => o.result.createObjectStore('f'); o.onerror = () => no(o.error);
+  o.onsuccess = () => { const tx = o.result.transaction('f', mode), r = f(tx.objectStore('f')); tx.oncomplete = () => { ok(r.result); o.result.close(); }; tx.onerror = tx.onabort = () => { no(tx.error); o.result.close(); }; }; });
+const photos = {
+  put: (id, img) => { photoCache[id] = img; return cloud ? cloud.put(id, img) : idb('readwrite', s => s.put(img, id)); },
+  get: async id => photoCache[id] ||= await (cloud ? cloud.get(id) : idb('readonly', s => s.get(id))),
+  del: id => { delete photoCache[id]; return (cloud ? cloud.del(id) : idb('readwrite', s => s.delete(id))).catch(() => {}); } };
+const isImg = s => typeof s === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+function fillPhotos() { document.querySelectorAll('img[data-photo]').forEach(async el => { try { const img = await photos.get(el.dataset.photo); if (isImg(img)) el.src = img; else el.alt = 'Foto nicht auf diesem Handy'; } catch { el.alt = 'Foto konnte nicht geladen werden'; } }); }
+const albumList = () => Object.entries(data.album || {}).filter(e => e[1]?.d).sort((a,c) => c[1].d.localeCompare(a[1].d) || c[0].localeCompare(a[0]));
+const longDate = d => new Date(d+'T12:00').toLocaleDateString('de-DE',{day:'numeric', month:'long', year:'numeric'});
+function albumBody() {
+  return card(`<h3>Neuer Moment</h3>${inp('albtext','Was war schön?',2)}<label class="filebtn">📷 Foto wählen (freiwillig)<input type="file" id="albfoto" accept="image/*" hidden></label>${ui.photo ? `<img class="preview" src="${ui.photo}" alt="Vorschau"><button class="textbtn" data-act="nophoto">Foto entfernen</button>` : ''}${row(act('albsave','Ins Album'))}`)
+    + (albumList().map(([id,x]) => `<div class="memory">${x.photo ? `<img data-photo="${esc(id)}" alt="">` : ''}<div><small>${esc(longDate(x.d))} · ${esc(name(x.by))}</small><p>${esc(x.t)}</p><button class="textbtn" data-act="albdel:${esc(id)}">Löschen</button></div></div>`).join('') || `<p class="stoa">Noch leer. Der erste Moment darf ganz klein sein.</p>`)
+    + card(`<h3>💾 Sicherung</h3><p class="small">Speichert alle Einträge und Fotos in einer Datei, auch deine privaten Notizen von diesem Handy. Leg sie an einem sicheren Ort ab, zum Beispiel in „Dateien“.</p>${row(act('backup','Sicherung speichern'))}<label class="filebtn">Sicherung wiederherstellen<input type="file" id="restore" accept=".json,application/json" hidden></label>${store.get('backup') ? `<p class="small">Zuletzt gesichert: ${longDate(store.get('backup'))}</p>` : ''}`, 'sage');
+}
+const shrink = file => new Promise((ok, no) => { const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => { const f = Math.min(1, 900/Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width*f); c.height = Math.round(img.height*f); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', .7)); };
+  img.onerror = () => { URL.revokeObjectURL(url); no(); }; img.src = url; });
+const PRIVATE = k => /^(dank|ort|wunsch|torn|genug_\d{4}-\d\d-\d\d)$/.test(k);
+async function backup() {
+  const local = {}; Object.keys(localStorage).forEach(k => { if (k.startsWith('zw_') && PRIVATE(k.slice(3))) local[k.slice(3)] = store.get(k.slice(3)); });
+  const pics = {}; let missing = 0;
+  for (const [id,x] of albumList()) if (x.photo) { try { const img = await photos.get(id); if (img) pics[id] = img; else missing++; } catch { missing++; } }
+  const file = new File([JSON.stringify({ app:'kruemelfamilie', date:today(), data, local, photos:pics })], `Kruemelfamilie Sicherung ${today()}.json`, { type:'application/json' });
+  const done = () => { store.set('backup', today()); toast(missing ? `Gesichert. ${missing} Foto(s) fehlen.` : 'Sicherung erstellt.'); render(); };
+  if (navigator.canShare?.({ files:[file] })) { try { await navigator.share({ files:[file] }); done(); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.append(a); a.click(); a.remove(); done();
+}
+async function restore(file) {
+  let s; try { s = JSON.parse(await file.text()); } catch {}
+  if (s?.app !== 'kruemelfamilie' || !s.data) return alert('Das ist keine Sicherung der Krümelfamilie.');
+  if (!confirm(`Sicherung vom ${longDate(s.date)} einspielen? Vorhandene Einträge mit gleichem Datum werden überschrieben.`)) return;
+  try { for (const [id,img] of Object.entries(s.photos || {})) if (/^[a-z0-9]+$/.test(id) && isImg(img)) await photos.put(id, img); } catch { alert('Nicht alle Fotos konnten gespeichert werden.'); }
+  Object.entries(s.local || {}).forEach(([k,v]) => { if (PRIVATE(k)) store.set(k, v); });
+  put(s.data); toast('Wiederhergestellt.'); render();
+}
+document.addEventListener('change', async e => {
+  const t = e.target; if (t.id !== 'albfoto' && t.id !== 'restore') return;
+  const file = t.files?.[0]; t.value = ''; t.blur(); if (!file) return;
+  if (t.id === 'restore') return restore(file);
+  try { ui.photo = await shrink(file); } catch { toast('Dieses Bild konnte ich nicht lesen.'); }
+  document.activeElement?.blur?.();
+  render();
+});
+
+// --- Hell / Dunkel
+const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme() { const t = store.get('theme') || 'auto', dark = t === 'dunkel' || (t === 'auto' && darkQuery.matches);
+  document.documentElement.classList.toggle('dark', dark); document.querySelector('meta[name=theme-color]').content = dark ? '#171412' : '#f6f2eb'; }
+darkQuery.addEventListener?.('change', applyTheme); applyTheme();
+const themeBar = () => { const t = store.get('theme') || 'auto'; return `<div class="themes">${[['auto','🌗 Automatisch'],['hell','☀️ Hell'],['dunkel','🌙 Dunkel']].map(([v,l]) => b(t === v, `data-act="theme:${v}"`, l)).join('')}</div>`; };
+
 function render() {
   if (busy) { dirty = true; return; }
   if (dragging) { dirty = true; return; }
@@ -774,7 +949,8 @@ function render() {
   if (view === 'video' || view === 'intro') html = views[view]();
   else if (loginNeeded) html = card(`<h2>Anmelden</h2><input id="mail" type="email" placeholder="E-Mail"><input id="pw" type="password" placeholder="Passwort"><p class="small">${esc(loginError)}</p><div class="row">${b(true,'data-login="1"','Anmelden')}</div>`);
   else html = ready ? views[view]() : 'Lädt …';
-  $('main').innerHTML = html + '<p class="version">Version H10</p>';
+  $('main').innerHTML = html + (['video','intro'].includes(view) ? '' : themeBar()) + '<p class="version">Version H11</p>';
+  fillPhotos();
   $('nav').style.display = ['video','intro'].includes(view) ? 'none' : '';
   $('nav').innerHTML = [['day','Heute'],['cal','Kalender'],['tools','🧰<br>Tools'],['week','Woche'],['look','Rückblick']].map(([v,l]) => b(view === v || (v === 'day' && view === 'note'), `data-go="${v}"`, l)).join('')
   if (view === 'tools' && tool) { const m = document.querySelector('nav [data-go=tools]'); m.innerHTML = '‹<br>Zurück'; m.classList.add('back'); m.setAttribute('aria-label','Zurück zu allen Tools'); };
